@@ -1,0 +1,54 @@
+.general-markdown-wrapper .github-markdown-body p .katex {
+  font-size: 1em !important;
+}
+
+@media screen and (max-width: 768px) {
+  .general-markdown-wrapper .github-markdown-body p .katex {
+    font-size: 1em !important;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .general-markdown-wrapper .github-markdown-body p .katex-display {
+    overflow: hidden;
+    overflow-x: auto;
+  }
+
+  .general-markdown-wrapper .github-markdown-body p .katex-display .katex {
+    font-size: 12px !important;
+  }
+}
+
+/* 锚点链接样式 */
+.general-markdown-wrapper .github-markdown-body .header-anchor-custom {
+  cursor: pointer;
+  opacity: 0;
+  /* margin-left: -1em; */
+  text-decoration: none;
+}
+
+/* 鼠标悬停效果 */
+.general-markdown-wrapper .github-markdown-body h1:hover,
+.general-markdown-wrapper .github-markdown-body h2:hover,
+.general-markdown-wrapper .github-markdown-body h3:hover,
+.general-markdown-wrapper .github-markdown-body h4:hover,
+.general-markdown-wrapper .github-markdown-body h5:hover,
+.general-markdown-wrapper .github-markdown-body h6:hover {
+  color: inherit; /* 保持标题颜色不变 */
+}
+
+.general-markdown-wrapper .github-markdown-body h1:hover .header-anchor-custom,
+.general-markdown-wrapper .github-markdown-body h2:hover .header-anchor-custom,
+.general-markdown-wrapper .github-markdown-body h3:hover .header-anchor-custom,
+.general-markdown-wrapper .github-markdown-body h4:hover .header-anchor-custom,
+.general-markdown-wrapper .github-markdown-body h5:hover .header-anchor-custom,
+.general-markdown-wrapper .github-markdown-body h6:hover .header-anchor-custom {
+  opacity: 1;
+}
+
+.general-markdown-wrapper .github-markdown-body .mermaid svg {
+  margin: 0 auto;
+}
+.general-markdown-wrapper .github-markdown-body .mermaid {
+  text-align: center;
+}

@@ -1,0 +1,119 @@
+{
+  "source": "SCRIPT_COMMANDS",
+  "children": [
+    {
+      "type": "article",
+      "businessId": "Script-Commands_script-commands-overview",
+      "titleZh": "概述",
+      "titleEn": "Overview",
+      "hiddenInTree": false
+    },
+    {
+      "type": "article",
+      "businessId": "Script-Commands_getting-data",
+      "titleZh": "数据获取",
+      "titleEn": "Getting Data",
+      "hiddenInTree": false
+    },
+    {
+      "type": "article",
+      "businessId": "Script-Commands_setting-objects",
+      "titleZh": "对象设置",
+      "titleEn": "Setting Objects",
+      "hiddenInTree": false
+    },
+    {
+      "type": "article",
+      "businessId": "Script-Commands_simulation",
+      "titleZh": "仿真",
+      "titleEn": "Simulation",
+      "hiddenInTree": false
+    },
+    {
+      "type": "article",
+      "businessId": "Script-Commands_data-visualization",
+      "titleZh": "数据可视化",
+      "titleEn": "Data Visualization",
+      "hiddenInTree": false
+    },
+    {
+      "type": "article",
+      "businessId": "Script-Commands_miscellaneous",
+      "titleZh": "杂项",
+      "titleEn": "Miscellaneous",
+      "hiddenInTree": false
+    },
+    {
+      "type": "dir",
+      "businessId": "Basic_Syntax",
+      "titleZh": "基本语法",
+      "titleEn": "Basic Syntax",
+      "defaultArticleId": "Script-Commands_basic-syntax-overview",
+      "children": [
+        {
+          "type": "article",
+          "businessId": "Script-Commands_basic-syntax-overview",
+          "titleZh": "概述",
+          "titleEn": "Overview",
+          "hiddenInTree": true
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_script-variables",
+          "titleZh": "变量和常量",
+          "titleEn": "Script Variables",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_functions",
+          "titleZh": "函数",
+          "titleEn": "Functions",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_data-input-and-output",
+          "titleZh": "数据的导入和导出",
+          "titleEn": "Data Input and Output",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_program-control-flow",
+          "titleZh": "程序控制流程",
+          "titleEn": "Program Control Flow",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_basic-operations",
+          "titleZh": "基本操作",
+          "titleEn": "Basic Operations",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_basic-maths",
+          "titleZh": "基础数学",
+          "titleEn": "Basic Maths",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_advanced-maths",
+          "titleZh": "高等数学",
+          "titleEn": "Advanced Maths",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_matrix-calculations",
+          "titleZh": "矩阵运算",
+          "titleEn": "Matrix Calculations",
+          "hiddenInTree": false
+        }
+      ]
+    }
+  ]
+}

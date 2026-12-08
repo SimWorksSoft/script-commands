@@ -1,0 +1,16 @@
+// https://github.com/markdownlint/markdownlint/blob/main/docs/RULES.md
+{
+	"config": {
+		"MD013": false,
+		"MD024": false,
+		"MD025": false,
+		"MD036": false,
+		"MD055": false
+	},
+	"noProgress": true,
+	"outputFormatters": [
+		[
+			"./scripts/markdownlint-formatter-zh.js"
+		]
+	]
+}

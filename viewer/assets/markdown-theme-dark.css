@@ -1,0 +1,74 @@
+.dark .github-markdown-body {
+  color: #e0e0e0;
+  background-color: transparent;
+}
+
+.dark .github-markdown-body a {
+  color: #4da6ff;
+}
+
+.dark .github-markdown-body blockquote {
+  color: #aaa;
+  border-left-color: #555;
+}
+
+.dark .github-markdown-body kbd {
+  color: #ccc;
+  background-color: #333;
+  border-color: #555;
+  box-shadow: inset 0 -1px 0 #555;
+}
+
+.dark .github-markdown-body hr {
+  background-color: #444;
+}
+
+.dark .github-markdown-body h1,
+.dark .github-markdown-body h2,
+.dark .github-markdown-body h3,
+.dark .github-markdown-body h4,
+.dark .github-markdown-body h5,
+.dark .github-markdown-body h6 {
+  border-bottom-color: #444;
+}
+
+.dark .github-markdown-body code:not(.hljs code) {
+  background-color: #3a3a3a;
+  color: #ff9966;
+}
+
+.dark .github-markdown-body pre.hljs {
+  background-color: #2d2d2d;
+  color: #cccccc;
+}
+
+.dark .github-markdown-body table tr {
+  background-color: #1a1a1a;
+}
+
+.dark .github-markdown-body table tr:nth-child(2n) {
+  background-color: #2a2a2a;
+}
+
+.dark .github-markdown-body table th,
+.dark .github-markdown-body table td {
+  border-color: #444;
+}
+
+.dark .github-markdown-body table th {
+  background-color: #333;
+}
+/* 深色模式下的highlight.js样式 */
+.dark .general-markdown-wrapper .github-markdown-body pre.hljs {
+  background-color: #909fad;
+  color: #e6edf3;
+}
+
+/* 深色模式下的mermaid样式 */
+.dark .github-markdown-body .mermaid svg {
+  background-color: var(--ui-color-neutral-50);
+}
+
+/* .dark .github-markdown-body .mermaid .legend text {
+  fill: #e0e0e0 !important;
+} */

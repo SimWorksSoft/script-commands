@@ -1,0 +1,28 @@
+{
+	"name": "simworks-docs-script-commands",
+	"version": "1.0.0",
+	"description": "",
+	"scripts": {
+		"start": "node viewer/server.js",
+		"lint": "markdownlint-cli2 \"src/**/*.md\"",
+		"fix": "markdownlint-cli2 --fix \"src/**/*.md\""
+	},
+	"author": "",
+	"license": "ISC",
+	"dependencies": {
+		"@iktakahiro/markdown-it-katex": "4.0.1",
+		"@jsonlee_12138/markdown-it-mermaid": "0.0.6",
+		"express": "^4.21.2",
+		"highlight.js": "11.12.0",
+		"katex": "0.16.44",
+		"markdown-it": "14.3.2",
+		"markdown-it-anchor": "9.2.1",
+		"markdown-it-attrs": "4.5.0",
+		"markdown-it-footnote": "4.0.0",
+		"markdown-it-replace-link": "1.2.2",
+		"mermaid": "11.12.3"
+	},
+	"devDependencies": {
+		"markdownlint-cli2": "^0.12.1"
+	}
+}
