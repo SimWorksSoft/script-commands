@@ -6,6 +6,7 @@
 
 基本语法部分对软件脚本语言的数据类型、流程控制结构、用户自定义函数等基本要素进行了介绍，并对各类内置数学、物理函数的用法进行了说明。
 
+
 ## 变量和常量
 
 本节介绍基本数据类型和操作规则。我们提供了多种功能强大的数据类型和相应的操作指令，供用户处理不同类型的数据。此外，为了方便使用，还预定义了一些常用的数学和物理常数以及特殊字符。
@@ -59,4 +60,19 @@
 ```bash
 npm install
 npm start
+```
+
+默认入口：
+
+http://127.0.0.1:4175/knowledge-base/Script-Commands_script-commands-overview?source=SCRIPT_COMMANDS
+
+- 启动时读取 `src/catalog.json` 与 `src/**/*.md`
+- 保存 `.md` / `catalog.json` 后自动刷新
+- 可通过 `?lang=en-US` 切换英文；`PORT` 环境变量可改端口（默认 `4175`）
+
+## 文档校验
+
+```bash
+npm run lint
+npm run fix
 ```

@@ -37,6 +37,12 @@
   color: #ff9966;
 }
 
+/* 链接内行内 code（如求解器 [`FDTD`](...)）跟随链接蓝色，避免与代码高亮橙色混淆；不加粗 */
+.dark .github-markdown-body a code:not(.hljs code) {
+  color: #4da6ff;
+  font-weight: 400;
+}
+
 .dark .github-markdown-body pre.hljs {
   background-color: #2d2d2d;
   color: #cccccc;
@@ -72,3 +78,18 @@
 /* .dark .github-markdown-body .mermaid .legend text {
   fill: #e0e0e0 !important;
 } */
+
+.dark .github-markdown-body .cmd-index {
+  background: color-mix(in oklab, var(--color-primary) 10%, #0d0d0d);
+  border-color: color-mix(in oklab, var(--color-primary) 22%, #333);
+}
+
+.dark .github-markdown-body .cmd-index a {
+  background: #111;
+  border-color: color-mix(in oklab, var(--color-primary) 28%, #333);
+}
+
+.dark .github-markdown-body .cmd-index a:hover {
+  background: color-mix(in oklab, var(--color-primary) 16%, #111);
+  border-color: color-mix(in oklab, var(--color-primary) 45%, #333);
+}

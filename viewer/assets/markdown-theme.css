@@ -686,3 +686,53 @@
 .footnotes-sep {
   display: none;
 }
+
+/* Compact command index used on overview / alphabetical pages */
+.github-markdown-body .cmd-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
+  margin: 0.75rem 0 1.35rem;
+  padding: 0.75rem 0.85rem;
+  background: color-mix(in oklab, var(--color-primary) 4%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-primary) 12%, var(--ui-border, #e5e7eb));
+  border-radius: 0.6rem;
+}
+
+.github-markdown-body .cmd-index > p {
+  display: contents;
+  margin: 0;
+}
+
+.github-markdown-body .cmd-index a {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.15rem 0.55rem;
+  color: var(--color-primary);
+  background: var(--ui-bg, #fff);
+  border: 1px solid color-mix(in oklab, var(--color-primary) 18%, var(--ui-border, #e5e7eb));
+  border-radius: 999px;
+  text-decoration: none;
+  line-height: 1.45;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.github-markdown-body .cmd-index a:hover {
+  background: color-mix(in oklab, var(--color-primary) 10%, var(--ui-bg, #fff));
+  border-color: color-mix(in oklab, var(--color-primary) 40%, var(--ui-border, #e5e7eb));
+  text-decoration: none;
+}
+
+.github-markdown-body .cmd-index a code {
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font-size: 0.84em;
+  font-weight: 500;
+  white-space: nowrap;
+}

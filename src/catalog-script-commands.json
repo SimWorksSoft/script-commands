@@ -10,6 +10,13 @@
     },
     {
       "type": "article",
+      "businessId": "Script-Commands_alphabetical-list",
+      "titleZh": "字母序列表",
+      "titleEn": "Alphabetical List",
+      "hiddenInTree": false
+    },
+    {
+      "type": "article",
       "businessId": "Script-Commands_getting-data",
       "titleZh": "数据获取",
       "titleEn": "Getting Data",

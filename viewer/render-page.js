@@ -148,6 +148,11 @@ function getLabels(lang, libraryTitle) {
 				knowledgeBase: 'Knowledge Base',
 				zh: '中文',
 				en: 'English',
+				language: 'Language',
+				theme: 'Theme',
+				themeLight: 'Light',
+				themeDark: 'Dark',
+				themeSystem: 'System',
 				title: libraryTitle || 'Knowledge Base',
 			}
 		: {
@@ -162,6 +167,11 @@ function getLabels(lang, libraryTitle) {
 				knowledgeBase: '知识库',
 				zh: '中文',
 				en: 'English',
+				language: '语言',
+				theme: '主题',
+				themeLight: '浅色',
+				themeDark: '深色',
+				themeSystem: '跟随系统',
 				title: libraryTitle || '知识库',
 			}
 }
@@ -298,7 +308,23 @@ function renderPage(opts) {
   <link rel="stylesheet" href="/katex@0.16.25/katex.min.css" />
   <link rel="stylesheet" href="/viewer-assets/page.css" />
   <link rel="stylesheet" href="/viewer-assets/markdown-theme.css" />
+  <link rel="stylesheet" href="/viewer-assets/markdown-theme-dark.css" />
   <link rel="stylesheet" href="/viewer-assets/theme.css" />
+  <script>
+    (function () {
+      try {
+        var key = 'kb-viewer-color-mode';
+        var pref = localStorage.getItem(key) || 'system';
+        var dark =
+          pref === 'dark' ||
+          (pref !== 'light' &&
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', !!dark);
+        document.documentElement.dataset.theme = pref;
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   ${
@@ -338,9 +364,28 @@ function renderPage(opts) {
         </div>
         <div class="kb-main-header">
           <nav class="breadcrumb" id="kb-breadcrumb" aria-label="Breadcrumb">${partial.breadcrumbHtml}</nav>
-          <div class="lang-switch" id="lang-switch">
-            <a href="${partial.zhHref}" class="${isEn ? '' : 'active'}" data-lang="zh">${labels.zh}</a>
-            <a href="${partial.enHref}" class="${isEn ? 'active' : ''}" data-lang="en">${labels.en}</a>
+          <div class="kb-header-actions">
+            <div class="kb-dropdown" id="theme-switch" data-dropdown>
+              <button type="button" class="kb-dropdown-trigger" id="theme-switch-trigger" aria-expanded="false" aria-haspopup="listbox" aria-label="${escapeHtml(labels.theme)}">
+                <span class="kb-dropdown-value" id="theme-switch-label">${escapeHtml(labels.themeSystem)}</span>
+                <svg class="kb-dropdown-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kb-dropdown-menu" id="theme-switch-menu" role="listbox" hidden>
+                <button type="button" class="kb-dropdown-item" role="option" data-theme="light">${escapeHtml(labels.themeLight)}</button>
+                <button type="button" class="kb-dropdown-item" role="option" data-theme="dark">${escapeHtml(labels.themeDark)}</button>
+                <button type="button" class="kb-dropdown-item" role="option" data-theme="system">${escapeHtml(labels.themeSystem)}</button>
+              </div>
+            </div>
+            <div class="kb-dropdown" id="lang-switch" data-dropdown>
+              <button type="button" class="kb-dropdown-trigger" id="lang-switch-trigger" aria-expanded="false" aria-haspopup="listbox" aria-label="${escapeHtml(labels.language)}">
+                <span class="kb-dropdown-value" id="lang-switch-label">${escapeHtml(isEn ? labels.en : labels.zh)}</span>
+                <svg class="kb-dropdown-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="kb-dropdown-menu" id="lang-switch-menu" role="listbox" hidden>
+                <a class="kb-dropdown-item${isEn ? '' : ' active'}" role="option" href="${partial.zhHref}" data-lang="zh">${escapeHtml(labels.zh)}</a>
+                <a class="kb-dropdown-item${isEn ? ' active' : ''}" role="option" href="${partial.enHref}" data-lang="en">${escapeHtml(labels.en)}</a>
+              </div>
+            </div>
           </div>
         </div>
         <div class="kb-content-row">

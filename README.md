@@ -4,7 +4,7 @@ This repository is the release library for SimWorks script commands documentatio
 
 # Basic Syntax Overview
 
-The basic syntax part introduces the fundamental elements of the software script language such as data types, flow control structures, user-defined functions, and the details about the usage of the built-in mathematical and physical functions.
+The basic syntax part introduces the fundamental elements of the software script language such as data types, flow control structures, user-defined functions, and the details about the usage of the built-in mathematical and physical functions. 
 
 ## Script Variables
 
@@ -59,4 +59,19 @@ The section introduces the functions used in linear algebra and solving equation
 ```bash
 npm install
 npm start
+```
+
+Default entry:
+
+http://127.0.0.1:4175/knowledge-base/Script-Commands_script-commands-overview?source=SCRIPT_COMMANDS
+
+- On start, the viewer reads `src/catalog.json` and `src/**/*.md`
+- Saving `.md` / `catalog.json` triggers auto refresh
+- Use `?lang=en-US` to switch to English; set `PORT` to change the port (default `4175`)
+
+## Document Validation
+
+```bash
+npm run lint
+npm run fix
 ```

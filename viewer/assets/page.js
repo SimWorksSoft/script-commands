@@ -9,6 +9,9 @@
 	var breadcrumbEl = document.getElementById('kb-breadcrumb')
 	var mainEl = document.getElementById('kb-main')
 	var langSwitch = document.getElementById('lang-switch')
+	var themeSwitch = document.getElementById('theme-switch')
+	var themeLabel = document.getElementById('theme-switch-label')
+	var langLabel = document.getElementById('lang-switch-label')
 	var sidebar = document.getElementById('sidebar')
 	var navToken = 0
 	var tocObserver = null
@@ -18,17 +21,172 @@
 	/** @type {Map<string, object>} */
 	var partialCache = new Map()
 	var contentVersion = null
+	var THEME_KEY = 'kb-viewer-color-mode'
+
+	function closeDropdown(root) {
+		if (!root) return
+		root.classList.remove('is-open')
+		var trigger = root.querySelector('.kb-dropdown-trigger')
+		var menu = root.querySelector('.kb-dropdown-menu')
+		if (trigger) trigger.setAttribute('aria-expanded', 'false')
+		if (menu) menu.hidden = true
+	}
+
+	function openDropdown(root) {
+		if (!root) return
+		document.querySelectorAll('.kb-dropdown.is-open').forEach(function (el) {
+			if (el !== root) closeDropdown(el)
+		})
+		root.classList.add('is-open')
+		var trigger = root.querySelector('.kb-dropdown-trigger')
+		var menu = root.querySelector('.kb-dropdown-menu')
+		if (trigger) trigger.setAttribute('aria-expanded', 'true')
+		if (menu) menu.hidden = false
+	}
+
+	function toggleDropdown(root) {
+		if (!root) return
+		if (root.classList.contains('is-open')) closeDropdown(root)
+		else openDropdown(root)
+	}
+
+	;(function initDropdowns() {
+		document.querySelectorAll('.kb-dropdown[data-dropdown]').forEach(function (root) {
+			var trigger = root.querySelector('.kb-dropdown-trigger')
+			if (!trigger) return
+			trigger.addEventListener('click', function (e) {
+				e.preventDefault()
+				e.stopPropagation()
+				toggleDropdown(root)
+			})
+		})
+		document.addEventListener('click', function (e) {
+			document.querySelectorAll('.kb-dropdown.is-open').forEach(function (root) {
+				if (!root.contains(e.target)) closeDropdown(root)
+			})
+		})
+		document.addEventListener('keydown', function (e) {
+			if (e.key === 'Escape') {
+				document.querySelectorAll('.kb-dropdown.is-open').forEach(closeDropdown)
+			}
+		})
+	})()
+
+	function resolveDark(pref) {
+		if (pref === 'dark') return true
+		if (pref === 'light') return false
+		return !!(
+			window.matchMedia &&
+			window.matchMedia('(prefers-color-scheme: dark)').matches
+		)
+	}
+
+	function themeOptionLabel(mode) {
+		if (!themeSwitch) return mode
+		var item = themeSwitch.querySelector('[data-theme="' + mode + '"]')
+		return (item && item.textContent.trim()) || mode
+	}
+
+	function applyTheme(pref) {
+		var mode = pref === 'light' || pref === 'dark' || pref === 'system' ? pref : 'system'
+		var dark = resolveDark(mode)
+		document.documentElement.classList.toggle('dark', dark)
+		document.documentElement.dataset.theme = mode
+		try {
+			localStorage.setItem(THEME_KEY, mode)
+		} catch (err) {}
+		if (themeSwitch) {
+			themeSwitch.querySelectorAll('[data-theme]').forEach(function (btn) {
+				btn.classList.toggle('active', btn.getAttribute('data-theme') === mode)
+			})
+		}
+		if (themeLabel) themeLabel.textContent = themeOptionLabel(mode)
+	}
+
+	;(function initTheme() {
+		var pref = 'system'
+		try {
+			pref = localStorage.getItem(THEME_KEY) || 'system'
+		} catch (err) {}
+		applyTheme(pref)
+		if (themeSwitch) {
+			themeSwitch.addEventListener('click', function (e) {
+				var btn = e.target && e.target.closest && e.target.closest('[data-theme]')
+				if (!btn || !themeSwitch.contains(btn)) return
+				e.preventDefault()
+				applyTheme(btn.getAttribute('data-theme'))
+				closeDropdown(themeSwitch)
+			})
+		}
+		if (window.matchMedia) {
+			var mq = window.matchMedia('(prefers-color-scheme: dark)')
+			var onChange = function () {
+				var current = 'system'
+				try {
+					current = localStorage.getItem(THEME_KEY) || 'system'
+				} catch (err) {}
+				if (current === 'system') applyTheme('system')
+			}
+			if (mq.addEventListener) mq.addEventListener('change', onChange)
+			else if (mq.addListener) mq.addListener(onChange)
+		}
+	})()
+
+	if (langSwitch) {
+		langSwitch.addEventListener('click', function (e) {
+			var link = e.target && e.target.closest && e.target.closest('a[data-lang]')
+			if (!link || !langSwitch.contains(link)) return
+			if (langLabel) langLabel.textContent = link.textContent.trim()
+			langSwitch.querySelectorAll('[data-lang]').forEach(function (item) {
+				item.classList.toggle('active', item === link)
+			})
+			closeDropdown(langSwitch)
+		})
+	}
 
 	function articleUrl(businessId, opts) {
 		var q = new URLSearchParams({ source: source })
 		if (isEn) q.set('lang', 'en-US')
 		if (opts && opts.partial) q.set('partial', '1')
-		return (
+		var url =
 			'/knowledge-base/' +
 			encodeURIComponent(businessId) +
 			'?' +
 			q.toString()
-		)
+		if (opts && opts.hash) {
+			var hash = String(opts.hash)
+			if (hash.charAt(0) !== '#') hash = '#' + hash
+			url += hash
+		}
+		return url
+	}
+
+	function scrollToHash(hash) {
+		if (!hash) return
+		var raw = String(hash)
+		if (raw.charAt(0) !== '#') raw = '#' + raw
+		var id
+		try {
+			id = decodeURIComponent(raw.slice(1))
+		} catch (err) {
+			id = raw.slice(1)
+		}
+		if (!id) return
+		var target =
+			document.getElementById(id) ||
+			document.querySelector('[id="' + CSS.escape(id) + '"]')
+		if (!target) return
+		var scroller = mainEl || window
+		if (scroller === window) {
+			target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+			return
+		}
+		var top =
+			target.getBoundingClientRect().top -
+			scroller.getBoundingClientRect().top +
+			scroller.scrollTop -
+			12
+		scroller.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
 	}
 
 	function cacheKey(businessId) {
@@ -144,7 +302,8 @@
 		})
 	}
 
-	function applyPartial(data, push) {
+	function applyPartial(data, push, opts) {
+		opts = opts || {}
 		currentId = data.businessId
 		cfg.businessId = data.businessId
 		document.title = data.pageTitle
@@ -160,13 +319,19 @@
 		ensureExpanded(data.expandedKeys || [])
 		setSelected(data.businessId)
 		afterContentSwap()
-		if (mainEl) mainEl.scrollTop = 0
-		window.scrollTo(0, 0)
+		if (opts.hash) {
+			requestAnimationFrame(function () {
+				scrollToHash(opts.hash)
+			})
+		} else {
+			if (mainEl) mainEl.scrollTop = 0
+			window.scrollTo(0, 0)
+		}
 		if (push) {
 			history.pushState(
-				{ businessId: data.businessId },
+				{ businessId: data.businessId, hash: opts.hash || '' },
 				data.pageTitle,
-				articleUrl(data.businessId),
+				articleUrl(data.businessId, { hash: opts.hash || '' }),
 			)
 		}
 	}
@@ -191,7 +356,20 @@
 	function navigateTo(businessId, opts) {
 		opts = opts || {}
 		if (!businessId) return Promise.resolve()
-		if (businessId === currentId && !opts.force) return Promise.resolve()
+		var hash = opts.hash || ''
+		if (businessId === currentId && !opts.force) {
+			if (hash) {
+				if (opts.push !== false) {
+					history.pushState(
+						{ businessId: businessId, hash: hash },
+						document.title,
+						articleUrl(businessId, { hash: hash }),
+					)
+				}
+				scrollToHash(hash)
+			}
+			return Promise.resolve()
+		}
 
 		var token = ++navToken
 		if (activeAbort) activeAbort.abort()
@@ -204,9 +382,9 @@
 		markPending(businessId)
 		if (opts.push !== false) {
 			history.pushState(
-				{ businessId: businessId },
+				{ businessId: businessId, hash: hash },
 				document.title,
-				articleUrl(businessId),
+				articleUrl(businessId, { hash: hash }),
 			)
 		}
 		if (articleEl) articleEl.classList.add('is-loading')
@@ -215,12 +393,12 @@
 		return fetchPartial(businessId, activeAbort && activeAbort.signal)
 			.then(function (data) {
 				if (token !== navToken) return
-				applyPartial(data, false)
+				applyPartial(data, false, { hash: hash })
 			})
 			.catch(function (err) {
 				if (err && err.name === 'AbortError') return
 				if (token !== navToken) return
-				window.location.href = articleUrl(businessId)
+				window.location.href = articleUrl(businessId, { hash: hash })
 			})
 			.finally(function () {
 				if (token === navToken) {
@@ -325,28 +503,18 @@
 
 	if (articleEl) {
 		articleEl.addEventListener('click', function (e) {
-			var badge = e.target.closest('a.badge')
-			if (!badge || badge.target === '_blank') return
+			var link = e.target.closest('a[href]')
+			if (!link || link.target === '_blank') return
+			var href = link.getAttribute('href') || ''
+			if (!href || href.charAt(0) === '#') return
 			try {
-				var url = new URL(badge.getAttribute('href'), location.origin)
+				var url = new URL(href, location.origin)
+				if (url.origin !== location.origin) return
 				var match = url.pathname.match(/\/knowledge-base\/([^/]+)/)
 				if (!match) return
 				e.preventDefault()
 				var id = decodeURIComponent(match[1])
-				navigateTo(id).then(function () {
-					if (!url.hash) return
-					setTimeout(function () {
-						var target = document.querySelector(
-							decodeURIComponent(url.hash),
-						)
-						if (target) {
-							target.scrollIntoView({
-								behavior: 'smooth',
-								block: 'start',
-							})
-						}
-					}, 50)
-				})
+				navigateTo(id, { hash: url.hash || '' })
 			} catch (err) {}
 		})
 	}
@@ -541,16 +709,23 @@
 			(location.pathname.match(/\/knowledge-base\/([^/?#]+)/) || [])[1]
 		if (!id) return
 		id = decodeURIComponent(id)
-		if (id === currentId) return
-		navigateTo(id, { push: false })
+		var hash =
+			(e.state && e.state.hash) || location.hash || ''
+		navigateTo(id, { push: false, hash: hash })
 	})
 
+	var initialHash = location.hash || ''
 	history.replaceState(
-		{ businessId: currentId },
+		{ businessId: currentId, hash: initialHash },
 		document.title,
-		articleUrl(currentId),
+		articleUrl(currentId, { hash: initialHash }),
 	)
 	afterContentSwap()
+	if (initialHash) {
+		requestAnimationFrame(function () {
+			scrollToHash(initialHash)
+		})
+	}
 
 	;(function liveReload() {
 		var retryMs = 1500
