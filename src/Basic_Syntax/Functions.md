@@ -2,7 +2,7 @@
 title: Functions
 description: The section introduces the function, including user-defined functions and advanced built-in analysis functions used to process the complicated physical problems.
 keywords: User-defined function,Analysis function,Farfield,Farfieldeql,Function handle,Chromaticity,Chromaticity function,Chromatchuv 
-businessId: Script-Commands_functions
+businessId: functions
 language: en-US
 sort: 262
 published: true

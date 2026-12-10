@@ -2,7 +2,7 @@
 title: 数据可视化
 description: This section introduces the functions providing various kinds of methods to visualize data. 
 keywords: Data visualization,Plot figure,Image,Graphics,Surf,Vectorplot,Smith chart,Add xlabel,Set ylabel,Close all
-businessId: Script-Commands_data-visualization
+businessId: data-visualization
 language: zh-CN 
 sort: 24
 published: true

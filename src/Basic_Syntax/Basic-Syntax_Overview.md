@@ -2,7 +2,7 @@
 title: 概述
 description: 本页面是对软件脚本库中的变量、函数、程序流程控制、数学运算等基本部分所含模块的简介。
 keywords: 脚本,基本语法,变量,函数,流程控制,数学运算,数值计算
-businessId: Script-Commands_basic-syntax-overview
+businessId: basic-syntax-overview
 language: zh-CN
 sort: 260
 ---

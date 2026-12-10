@@ -2,7 +2,7 @@
 title: Basic Operations
 description: This section introduces the basic operations including various operations on variables, file operations and data type conversion.
 keywords: Basic operation,File operation,Type conversion,System command,Time counting,Change directory(cd),Class,Find
-businessId: Script-Commands_basic-operations
+businessId: basic-operations
 language: en-US
 sort: 265
 published: true

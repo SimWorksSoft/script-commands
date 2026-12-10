@@ -2,7 +2,7 @@
 title: Basic Maths
 description: This section describes the elementary math functions used to process complex number, implement vector, trigonometric and logarithmic operations, compare value, generate matrix, and convert coordinate.
 keywords: Basic math,Elementary math functions,Vector operation,Trigonometric,Logarithmic,Matrix generation,Coordinate conversion,Abs,Dot,Max,Min,Sin,Cos
-businessId: Script-Commands_basic-maths
+businessId: basic-maths
 language: en-US
 sort: 266
 published: true

@@ -2,7 +2,7 @@
 title: Script Commands Overview
 description: Summarizes the script commands of SimWorks Finite Difference Solutions and SimWorks Interconnect. Scripting is the built-in programming language for writing modeling, simulation, analysis, and plotting as reproducible code. Browse by functional category, or jump to the Alphabetical List to look up a command by name.
 keywords: Script commands,SimWorks Finite Difference Solutions,SimWorks Interconnect,Script function library,Category index
-businessId: Script-Commands_script-commands-overview
+businessId: script-commands-overview
 language: en-US
 sort: 20
 published: true
@@ -109,6 +109,16 @@ Functions for querying object properties and result data, checking whether desir
 <div class="cmd-index" data-cmd-index>
 
 [`get`](data_getting.md#get) [`getattribute`](data_getting.md#getattribute) [`getcommands`](data_getting.md#getcommands) [`getdata`](data_getting.md#getdata) [`getdataset`](data_getting.md#getdataset) [`getdipolepower`](data_getting.md#getdipolepower) [`getelectric`](data_getting.md#getelectric) [`getemeanalysis`](data_getting.md#getemeanalysis) [`getemesweep`](data_getting.md#getemesweep) [`getmagnetic`](data_getting.md#getmagnetic) [`getnamed`](data_getting.md#getnamed) [`getnumber`](data_getting.md#getnumber) [`getparameter`](data_getting.md#getparameter) [`getparentdata`](data_getting.md#getparentdata) [`getports`](data_getting.md#getports) [`getprogrampath`](data_getting.md#getprogrampath) [`getrawdata`](data_getting.md#getrawdata) [`getresult`](data_getting.md#getresult) [`getresultdata`](data_getting.md#getresultdata) [`getsolverdata`](data_getting.md#getsolverdata) [`getsourceintensity`](data_getting.md#getsourceintensity) [`getsourcelist`](data_getting.md#getsourcelist) [`getsourcenorm`](data_getting.md#getsourcenorm) [`getsourcepower`](data_getting.md#getsourcepower) [`getsweepoptdata`](data_getting.md#getsweepoptdata) [`getunits`](data_getting.md#getunits) [`getworkpath`](data_getting.md#getworkpath) [`havedata`](data_getting.md#havedata) [`havesweepoptdata`](data_getting.md#havesweepoptdata) [`ishomogeneity`](data_getting.md#ishomogeneity) [`selectparent`](data_getting.md#selectparent) [`setemeanalysis`](data_getting.md#setemeanalysis)
+
+</div>
+
+## [Object Properties](object-properties-list.md)
+
+The properties that `get` returns and `set` accepts for every object type and every INTERCONNECT element, including the variants that depend on the solver dimension and on element options.
+
+<div class="cmd-index" data-cmd-index>
+
+[`Structures`](object-properties-list.md#structures) [`Groups`](object-properties-list.md#groups) [`Solvers and mesh`](object-properties-list.md#solvers-and-mesh) [`Sources`](object-properties-list.md#sources) [`Ports`](object-properties-list.md#ports) [`Monitors`](object-properties-list.md#monitors) [`Doping objects`](object-properties-list.md#doping-objects) [`Interconnect elements`](object-properties-list.md#interconnect-elements)
 
 </div>
 

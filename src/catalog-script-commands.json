@@ -3,119 +3,126 @@
   "children": [
     {
       "type": "article",
-      "businessId": "Script-Commands_script-commands-overview",
+      "businessId": "script-commands-overview",
       "titleZh": "脚本命令概述",
       "titleEn": "Script Commands Overview",
       "hiddenInTree": false
     },
     {
       "type": "article",
-      "businessId": "Script-Commands_alphabetical-list",
+      "businessId": "alphabetical-list",
       "titleZh": "字母序列表",
       "titleEn": "Alphabetical List",
       "hiddenInTree": false
     },
     {
       "type": "article",
-      "businessId": "Script-Commands_getting-data",
+      "businessId": "getting-data",
       "titleZh": "数据获取",
       "titleEn": "Getting Data",
       "hiddenInTree": false
     },
     {
       "type": "article",
-      "businessId": "Script-Commands_setting-objects",
+      "businessId": "object-properties-list",
+      "titleZh": "对象属性",
+      "titleEn": "Object Properties",
+      "hiddenInTree": false
+    },
+    {
+      "type": "article",
+      "businessId": "setting-objects",
       "titleZh": "对象设置",
       "titleEn": "Setting Objects",
       "hiddenInTree": false
     },
     {
       "type": "article",
-      "businessId": "Script-Commands_simulation",
+      "businessId": "simulation",
       "titleZh": "仿真",
       "titleEn": "Simulation",
       "hiddenInTree": false
     },
     {
       "type": "article",
-      "businessId": "Script-Commands_data-visualization",
+      "businessId": "data-visualization",
       "titleZh": "数据可视化",
       "titleEn": "Data Visualization",
       "hiddenInTree": false
     },
     {
       "type": "article",
-      "businessId": "Script-Commands_miscellaneous",
+      "businessId": "miscellaneous",
       "titleZh": "杂项",
       "titleEn": "Miscellaneous",
       "hiddenInTree": false
     },
     {
       "type": "dir",
-      "businessId": "Basic_Syntax",
+      "businessId": "basic-syntax",
       "titleZh": "基本语法",
       "titleEn": "Basic Syntax",
-      "defaultArticleId": "Script-Commands_basic-syntax-overview",
+      "defaultArticleId": "basic-syntax-overview",
       "children": [
         {
           "type": "article",
-          "businessId": "Script-Commands_basic-syntax-overview",
+          "businessId": "basic-syntax-overview",
           "titleZh": "概述",
           "titleEn": "Overview",
           "hiddenInTree": true
         },
         {
           "type": "article",
-          "businessId": "Script-Commands_script-variables",
+          "businessId": "script-variables",
           "titleZh": "变量和常量",
           "titleEn": "Script Variables",
           "hiddenInTree": false
         },
         {
           "type": "article",
-          "businessId": "Script-Commands_functions",
+          "businessId": "functions",
           "titleZh": "函数",
           "titleEn": "Functions",
           "hiddenInTree": false
         },
         {
           "type": "article",
-          "businessId": "Script-Commands_data-input-and-output",
+          "businessId": "data-input-and-output",
           "titleZh": "数据的导入和导出",
           "titleEn": "Data Input and Output",
           "hiddenInTree": false
         },
         {
           "type": "article",
-          "businessId": "Script-Commands_program-control-flow",
+          "businessId": "program-control-flow",
           "titleZh": "程序控制流程",
           "titleEn": "Program Control Flow",
           "hiddenInTree": false
         },
         {
           "type": "article",
-          "businessId": "Script-Commands_basic-operations",
+          "businessId": "basic-operations",
           "titleZh": "基本操作",
           "titleEn": "Basic Operations",
           "hiddenInTree": false
         },
         {
           "type": "article",
-          "businessId": "Script-Commands_basic-maths",
+          "businessId": "basic-maths",
           "titleZh": "基础数学",
           "titleEn": "Basic Maths",
           "hiddenInTree": false
         },
         {
           "type": "article",
-          "businessId": "Script-Commands_advanced-maths",
+          "businessId": "advanced-maths",
           "titleZh": "高等数学",
           "titleEn": "Advanced Maths",
           "hiddenInTree": false
         },
         {
           "type": "article",
-          "businessId": "Script-Commands_matrix-calculations",
+          "businessId": "matrix-calculations",
           "titleZh": "矩阵运算",
           "titleEn": "Matrix Calculations",
           "hiddenInTree": false

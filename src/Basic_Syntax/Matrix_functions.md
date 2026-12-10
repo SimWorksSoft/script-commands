@@ -2,7 +2,7 @@
 title: Matrix Calculations
 description: The section introduces the functions used in linear algebra and solving equations.
 keywords: Matrix calculation,Linear algebra,Solve equation,Determinant,Singular value decomposition(svd),Eigenvalue 
-businessId: Script-Commands_matrix-calculations
+businessId: matrix-calculations
 language: en-US
 sort: 268
 published: true

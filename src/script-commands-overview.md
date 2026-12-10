@@ -2,7 +2,7 @@
 title: 脚本命令概述
 description: 汇总 SimWorks Finite Difference Solutions 与 SimWorks Interconnect 的脚本命令。脚本是产品内置的编程语言，用于将建模、仿真、分析和绘图写成可重复执行的代码；可按功能分类浏览，也可跳转字母序列表按命令名称查找。
 keywords: 脚本命令,SimWorks Finite Difference Solutions,SimWorks Interconnect,脚本函数库,分类速查
-businessId: Script-Commands_script-commands-overview
+businessId: script-commands-overview
 language: zh-CN
 sort: 20
 published: true
@@ -108,6 +108,16 @@ dateCreated: 2023-04-11T01:55:45.825Z
 <div class="cmd-index" data-cmd-index>
 
 [`get`](data_getting_zh.md#get) [`getattribute`](data_getting_zh.md#getattribute) [`getcommands`](data_getting_zh.md#getcommands) [`getdata`](data_getting_zh.md#getdata) [`getdataset`](data_getting_zh.md#getdataset) [`getdipolepower`](data_getting_zh.md#getdipolepower) [`getelectric`](data_getting_zh.md#getelectric) [`getemeanalysis`](data_getting_zh.md#getemeanalysis) [`getemesweep`](data_getting_zh.md#getemesweep) [`getmagnetic`](data_getting_zh.md#getmagnetic) [`getnamed`](data_getting_zh.md#getnamed) [`getnumber`](data_getting_zh.md#getnumber) [`getparameter`](data_getting_zh.md#getparameter) [`getparentdata`](data_getting_zh.md#getparentdata) [`getports`](data_getting_zh.md#getports) [`getprogrampath`](data_getting_zh.md#getprogrampath) [`getrawdata`](data_getting_zh.md#getrawdata) [`getresult`](data_getting_zh.md#getresult) [`getresultdata`](data_getting_zh.md#getresultdata) [`getsolverdata`](data_getting_zh.md#getsolverdata) [`getsourceintensity`](data_getting_zh.md#getsourceintensity) [`getsourcelist`](data_getting_zh.md#getsourcelist) [`getsourcenorm`](data_getting_zh.md#getsourcenorm) [`getsourcepower`](data_getting_zh.md#getsourcepower) [`getsweepoptdata`](data_getting_zh.md#getsweepoptdata) [`getunits`](data_getting_zh.md#getunits) [`getworkpath`](data_getting_zh.md#getworkpath) [`havedata`](data_getting_zh.md#havedata) [`havesweepoptdata`](data_getting_zh.md#havesweepoptdata) [`ishomogeneity`](data_getting_zh.md#ishomogeneity) [`selectparent`](data_getting_zh.md#selectparent) [`setemeanalysis`](data_getting_zh.md#setemeanalysis)
+
+</div>
+
+# [对象属性](object-properties-list_zh.md)
+
+汇总 `get` 返回、`set` 可写的全部属性：按对象类型与 INTERCONNECT 元件逐个列出，并区分求解器维度、元件选项不同时产生的变体。
+
+<div class="cmd-index" data-cmd-index>
+
+[`Structures`](object-properties-list_zh.md#structures) [`Groups`](object-properties-list_zh.md#groups) [`Solvers and mesh`](object-properties-list_zh.md#solvers-and-mesh) [`Sources`](object-properties-list_zh.md#sources) [`Ports`](object-properties-list_zh.md#ports) [`Monitors`](object-properties-list_zh.md#monitors) [`Doping objects`](object-properties-list_zh.md#doping-objects) [`Interconnect elements`](object-properties-list_zh.md#interconnect-elements)
 
 </div>
 
