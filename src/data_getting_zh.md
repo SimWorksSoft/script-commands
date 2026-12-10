@@ -2,7 +2,7 @@
 title: 数据获取
 description: This section introduces the functions that can be used to get properties and result data from objects.
 keywords: Get simulation result,Access property,Get electric data,Get magnetic data,Get sweep result,Get optimization result
-businessId: getting-data
+businessId: Script-Commands_getting-data
 language: zh-CN
 sort: 21
 published: true
@@ -94,7 +94,7 @@ select, addrect, set
 
 ### Return the properties of each object
 
-The properties that `get` returns for every object type and every INTERCONNECT element, including the variants that depend on the solver dimension and on element options, are listed on the [Object properties](object-properties-list_zh.md) page. `set` accepts the same names.
+The properties that `get` returns for every object type and every INTERCONNECT element, including the variants that depend on the solver dimension and on element options, are listed on the [Object Properties List](object-properties-list_zh.md) page. `set` accepts the same names.
 
 ## getnamed
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)

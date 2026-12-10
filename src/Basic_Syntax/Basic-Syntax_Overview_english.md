@@ -2,7 +2,7 @@
 title: Overview
 description: This page briefly introduces the modules of basic objects in the script library including variable, function, program flow control, and mathematical calculation.     
 keywords: Script,Basic syntax,Variable,Function,Flow control,Mathematical calculation,Numerical calculation
-businessId: basic-syntax-overview
+businessId: Script-Commands_basic-syntax-overview
 language: en-US
 sort: 260
 ---

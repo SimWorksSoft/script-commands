@@ -1,5 +1,5 @@
 ---
-title: 对象属性
+title: 对象属性列表
 description: 列出每个对象类型与每个 INTERCONNECT 元件由 get 返回的属性。
 keywords: 对象属性,属性列表,get,set,FDTD,FDFD,FDE,EME,RCWA,FDCharge,INTERCONNECT
 businessId: object-properties-list

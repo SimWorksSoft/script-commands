@@ -2,7 +2,7 @@
 title: Miscellaneous
 description: This section introduces important operations in the script workspace. In the script workspace, the existing variables are displayed and some basic operations can be performed on these variables.
 keywords: Script workspace,Script variable,Miscellaneous,Operation menu,Visualizer data,Edit variable
-businessId: miscellaneous
+businessId: Script-Commands_miscellaneous
 language: en-US
 sort: 25
 published: true

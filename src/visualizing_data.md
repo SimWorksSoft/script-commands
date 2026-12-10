@@ -2,7 +2,7 @@
 title: Data Visualization
 description: This section introduces the functions providing various kinds of methods to visualize data. 
 keywords: Data visualization,Plot figure,Image,Graphics,Surf,Vectorplot,Smith chart,Add xlabel,Set ylabel,Close all
-businessId: data-visualization
+businessId: Script-Commands_data-visualization
 language: en-US 
 sort: 24
 published: true

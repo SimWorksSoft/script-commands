@@ -2,7 +2,7 @@
 title: 字母序列表
 description: 按字母顺序列出全部脚本命令，便于快速查找。
 keywords: 字母序列表,脚本命令,命令索引,Alphabetical list
-businessId: alphabetical-list
+businessId: Script-Commands_alphabetical-list
 language: zh-CN
 sort: 19
 published: true

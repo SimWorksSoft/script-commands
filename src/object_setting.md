@@ -2,7 +2,7 @@
 title: Setting Objects
 description: This section introduces the functions that can be used to add and manipulate objects such as structures, sources, monitors, groups, material, and variables.
 keywords: Set object,Add object,Manipulate structures,Select plane sources,Add index monitors,Add analysis groups,Set material,Add rectangle,Add mode port
-businessId: setting-objects
+businessId: Script-Commands_setting-objects
 language: en-US
 sort: 22
 published: true

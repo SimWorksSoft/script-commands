@@ -2,7 +2,7 @@
 title: Alphabetical List
 description: Alphabetical list of all script commands for quick lookup.
 keywords: Alphabetical list,script commands,command index
-businessId: alphabetical-list
+businessId: Script-Commands_alphabetical-list
 language: en-US
 sort: 19
 published: true

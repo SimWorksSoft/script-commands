@@ -2,7 +2,7 @@
 title: 脚本命令概述
 description: 汇总 SimWorks Finite Difference Solutions 与 SimWorks Interconnect 的脚本命令。脚本是产品内置的编程语言，用于将建模、仿真、分析和绘图写成可重复执行的代码；可按功能分类浏览，也可跳转字母序列表按命令名称查找。
 keywords: 脚本命令,SimWorks Finite Difference Solutions,SimWorks Interconnect,脚本函数库,分类速查
-businessId: script-commands-overview
+businessId: Script-Commands_script-commands-overview
 language: zh-CN
 sort: 20
 published: true
@@ -111,7 +111,7 @@ dateCreated: 2023-04-11T01:55:45.825Z
 
 </div>
 
-# [对象属性](object-properties-list_zh.md)
+# [对象属性列表](object-properties-list_zh.md)
 
 汇总 `get` 返回、`set` 可写的全部属性：按对象类型与 INTERCONNECT 元件逐个列出，并区分求解器维度、元件选项不同时产生的变体。
 

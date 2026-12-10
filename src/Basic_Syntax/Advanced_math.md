@@ -2,7 +2,7 @@
 title: Advanced Maths
 description: This section introduces the functions used in the numerical integration, difference, interpolation, and Fourier analysis.
 keywords: Advanced math,Numerical integration,Difference,Interpolation,Fourier analysis,Fast Fourier transform(fft),Chirp z transform(czt)
-businessId: advanced-maths
+businessId: Script-Commands_advanced-maths
 language: en-US
 sort: 267
 published: true

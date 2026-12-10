@@ -2,7 +2,7 @@
 title: 仿真
 description: This section introduces the functions that can be used to control simulation.
 keywords: Simulation control,Job management,Add Finite Difference Time Domain(FDTD) solver,Add Finite Difference Eigenmode(FDE) solver,Run job
-businessId: simulation
+businessId: Script-Commands_simulation
 language: zh-CN
 sort: 23
 published: true
@@ -301,7 +301,7 @@ Once the EME solver enters Analysis mode, this command is used to execute sweep 
 - Propagation sweep : Sweeps across the length of a cell group span.
 - Wavelength sweep : Performs a wavelength sweep.
 - Mode convergence sweep : Sweeps the number of modes.
-For specific parameter settings, please refer to the [EME analysis window](https://simworks.net/zh-CN/knowledge-base/eme-simulation-control-panel).
+For specific parameter settings, please refer to the [EME analysis window](https://simworks.net/zh-CN/knowledge-base/User-Manual_setting-eme-simulation-control-panel).
 
 **Syntax**
 

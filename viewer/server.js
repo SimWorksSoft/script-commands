@@ -7,7 +7,7 @@ const { extractTocFromMarkdown } = require('./markdown/slug.cjs')
 
 const PORT = Number(process.env.PORT) || 4175
 const SRC_ROOT = path.resolve(__dirname, '..', 'src')
-const ENTRY_BUSINESS_ID = 'script-commands-overview'
+const ENTRY_BUSINESS_ID = 'Script-Commands_script-commands-overview'
 const KNOWN_SOURCES = new Set(['SCRIPT_COMMANDS'])
 const RELOAD_DEBOUNCE_MS = 250
 

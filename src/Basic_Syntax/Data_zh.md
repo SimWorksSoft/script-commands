@@ -2,7 +2,7 @@
 title: 变量和常量
 description: This section introduces various powerful data types and corresponding operations provided for users to process different kinds of data. Furthermore, some commonly-used mathematical and physical constants and special characters are predefined for convenient usage.
 keywords: Matrix,String,Struct,Cell,Dataset,Script variables,Data type,Pi,Operation rule,Light speed,Physical constant,Mathematical constant,Special character,Predefined character
-businessId: script-variables
+businessId: Script-Commands_script-variables
 language: zh-CN
 sort: 261
 published: true

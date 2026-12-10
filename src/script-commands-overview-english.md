@@ -2,7 +2,7 @@
 title: Script Commands Overview
 description: Summarizes the script commands of SimWorks Finite Difference Solutions and SimWorks Interconnect. Scripting is the built-in programming language for writing modeling, simulation, analysis, and plotting as reproducible code. Browse by functional category, or jump to the Alphabetical List to look up a command by name.
 keywords: Script commands,SimWorks Finite Difference Solutions,SimWorks Interconnect,Script function library,Category index
-businessId: script-commands-overview
+businessId: Script-Commands_script-commands-overview
 language: en-US
 sort: 20
 published: true
@@ -112,7 +112,7 @@ Functions for querying object properties and result data, checking whether desir
 
 </div>
 
-## [Object Properties](object-properties-list.md)
+## [Object Properties List](object-properties-list.md)
 
 The properties that `get` returns and `set` accepts for every object type and every INTERCONNECT element, including the variants that depend on the solver dimension and on element options.
 

@@ -1,5 +1,5 @@
 ---
-title: Object Properties
+title: Object Properties List
 description: Lists the properties that get returns for every object type and every INTERCONNECT element.
 keywords: Object properties,property list,get,set,FDTD,FDFD,FDE,EME,RCWA,FDCharge,INTERCONNECT
 businessId: object-properties-list

@@ -2,7 +2,7 @@
 title: 数据的导入和导出 
 description: This section describes the functions about the data initialization, import and export such as clear, clc, savematlabmatfile, and loadmatlabmatfile.
 keywords: Data input,Data output,Initialization,Clear,Delete,Save matlab matfile,Save project,Load matlab matfile,Read data
-businessId: data-input-and-output
+businessId: Script-Commands_data-input-and-output
 language: zh-CN
 sort: 263
 published: true

@@ -2,7 +2,7 @@
 title: 基础数学
 description: This section describes the elementary math functions used to process complex number, implement vector, trigonometric and logarithmic operations, compare value, generate matrix, and convert coordinate.
 keywords: Basic math,Elementary math functions,Vector operation,Trigonometric,Logarithmic,Matrix generation,Coordinate conversion,Abs,Dot,Max,Min,Sin,Cos
-businessId: basic-maths
+businessId: Script-Commands_basic-maths
 language: zh-CN
 sort: 266
 published: true
