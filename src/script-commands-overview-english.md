@@ -1,7 +1,7 @@
 ---
-title: Overview
-description: This page summarizes script functions available in the software. The software offers a variety of built-in script functions that meet to the needs of numerical calculations. 
-keywords: Script function library,Numerical calculation,Simulation script,Matrix calculation,Data visualization 
+title: Script Commands Overview
+description: Summarizes the script commands of SimWorks Finite Difference Solutions and SimWorks Interconnect. Scripting is the built-in programming language for writing modeling, simulation, analysis, and plotting as reproducible code. Browse by functional category, or jump to the Alphabetical List to look up a command by name.
+keywords: Script commands,SimWorks Finite Difference Solutions,SimWorks Interconnect,Script function library,Category index
 businessId: Script-Commands_script-commands-overview
 language: en-US
 sort: 20
@@ -12,9 +12,9 @@ editor: markdown
 dateCreated: 2023-04-11T01:55:45.825Z
 ---
 
-**This page summarizes script functions available in the software.**
+**This page summarizes the script functions of SimWorks Finite Difference Solutions and SimWorks Interconnect.**
 
-**The software offers a variety of built-in script functions that meet to the needs of numerical calculations.**
+Scripting is the built-in programming language used to write the full workflow of modeling, simulation, analysis, and plotting as reproducible code.
 
 Browse by category below, or see the full [Alphabetical List](alphabetical_list.md).
 

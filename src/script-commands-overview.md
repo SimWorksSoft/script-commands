@@ -1,8 +1,8 @@
 ---
-title: 概述
-description: 本页面是对软件各类脚本函数的汇总，为适应数值计算的需要，软件内置了丰富的脚本函数。
-keywords: 脚本函数库,数值计算,仿真脚本,矩阵计算,数据可视化
-businessId: Script-Commands_script-commands-overview 
+title: 脚本命令概述
+description: 汇总 SimWorks Finite Difference Solutions 与 SimWorks Interconnect 的脚本命令。脚本是产品内置的编程语言，用于将建模、仿真、分析和绘图写成可重复执行的代码；可按功能分类浏览，也可跳转字母序列表按命令名称查找。
+keywords: 脚本命令,SimWorks Finite Difference Solutions,SimWorks Interconnect,脚本函数库,分类速查
+businessId: Script-Commands_script-commands-overview
 language: zh-CN
 sort: 20
 published: true
@@ -12,12 +12,11 @@ editor: markdown
 dateCreated: 2023-04-11T01:55:45.825Z
 ---
 
-**本页面是对软件脚本函数的汇总**。
+**本页汇总 SimWorks Finite Difference Solutions 与 SimWorks Interconnect 的脚本函数。**
 
-**为适应数值计算的需要，软件内置了丰富的脚本函数。**
+脚本是产品内置的编程语言，用来把建模、仿真和分析这一整套流程写成可重复执行的代码。
 
-可按功能分类浏览，也可查看完整的[字母序列表](alphabetical_list_zh.md)。
-
+下面按功能分类浏览，也可查看完整的[字母序列表](alphabetical_list_zh.md)。
 # 基本语法
 
 基本语法包括变量与常量、数据导入导出、程序控制、基本操作、函数以及各类数学运算。各子类命令如下。
