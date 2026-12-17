@@ -6,7 +6,7 @@
       "businessId": "Script-Commands_script-commands-overview",
       "titleZh": "脚本命令概述",
       "titleEn": "Script Commands Overview",
-      "hiddenInTree": false
+      "hiddenInTree": true
     },
     {
       "type": "article",
@@ -16,50 +16,1404 @@
       "hiddenInTree": false
     },
     {
-      "type": "article",
+      "type": "dir",
       "businessId": "Script-Commands_getting-data",
       "titleZh": "数据获取",
       "titleEn": "Getting Data",
+      "defaultArticleId": "Script-Commands_getting-data",
+      "children": [
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getting-data",
+          "titleZh": "数据获取",
+          "titleEn": "Getting Data",
+          "hiddenInTree": true
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_get",
+          "titleZh": "get",
+          "titleEn": "get",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getnamed",
+          "titleZh": "getnamed",
+          "titleEn": "getnamed",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getunits",
+          "titleZh": "getunits",
+          "titleEn": "getunits",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getnumber",
+          "titleZh": "getnumber",
+          "titleEn": "getnumber",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getworkpath",
+          "titleZh": "getworkpath",
+          "titleEn": "getworkpath",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getprogrampath",
+          "titleZh": "getprogrampath",
+          "titleEn": "getprogrampath",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_havedata",
+          "titleZh": "havedata",
+          "titleEn": "havedata",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getdata",
+          "titleZh": "getdata",
+          "titleEn": "getdata",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getrawdata",
+          "titleZh": "getrawdata",
+          "titleEn": "getrawdata",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getdataset",
+          "titleZh": "getdataset",
+          "titleEn": "getdataset",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getsolverdata",
+          "titleZh": "getsolverdata",
+          "titleEn": "getsolverdata",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getelectric",
+          "titleZh": "getelectric",
+          "titleEn": "getelectric",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getmagnetic",
+          "titleZh": "getmagnetic",
+          "titleEn": "getmagnetic",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getdipolepower",
+          "titleZh": "getdipolepower",
+          "titleEn": "getdipolepower",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getsourcepower",
+          "titleZh": "getsourcepower",
+          "titleEn": "getsourcepower",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getsourceintensity",
+          "titleZh": "getsourceintensity",
+          "titleEn": "getsourceintensity",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getsourcenorm",
+          "titleZh": "getsourcenorm",
+          "titleEn": "getsourcenorm",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getsourcelist",
+          "titleZh": "getsourcelist",
+          "titleEn": "getsourcelist",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_selectparent",
+          "titleZh": "selectparent",
+          "titleEn": "selectparent",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getparentdata",
+          "titleZh": "getparentdata",
+          "titleEn": "getparentdata",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_ishomogeneity",
+          "titleZh": "ishomogeneity",
+          "titleEn": "ishomogeneity",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getparameter",
+          "titleZh": "getparameter",
+          "titleEn": "getparameter",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getattribute",
+          "titleZh": "getattribute",
+          "titleEn": "getattribute",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getcommands",
+          "titleZh": "getcommands",
+          "titleEn": "getcommands",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_havesweepoptdata",
+          "titleZh": "havesweepoptdata",
+          "titleEn": "havesweepoptdata",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getsweepoptdata",
+          "titleZh": "getsweepoptdata",
+          "titleEn": "getsweepoptdata",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getemeanalysis",
+          "titleZh": "getemeanalysis",
+          "titleEn": "getemeanalysis",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getemesweep",
+          "titleZh": "getemesweep",
+          "titleEn": "getemesweep",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getports",
+          "titleZh": "getports",
+          "titleEn": "getports",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getresult",
+          "titleZh": "getresult",
+          "titleEn": "getresult",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getresultdata",
+          "titleZh": "getresultdata",
+          "titleEn": "getresultdata",
+          "hiddenInTree": false
+        }
+      ]
+    },
+    {
+      "type": "article",
+      "businessId": "Script-Commands_object-properties-list",
+      "titleZh": "对象属性列表按对象分类",
+      "titleEn": "Object Properties List by Object",
       "hiddenInTree": false
     },
     {
       "type": "article",
-      "businessId": "object-properties-list",
-      "titleZh": "对象属性列表",
-      "titleEn": "Object Properties List",
-      "hiddenInTree": false
-    },
-    {
-      "type": "article",
-      "businessId": "Script-Commands_setting-objects",
-      "titleZh": "对象设置",
-      "titleEn": "Setting Objects",
-      "hiddenInTree": false
-    },
-    {
-      "type": "article",
-      "businessId": "Script-Commands_simulation",
-      "titleZh": "仿真",
-      "titleEn": "Simulation",
-      "hiddenInTree": false
-    },
-    {
-      "type": "article",
-      "businessId": "Script-Commands_data-visualization",
-      "titleZh": "数据可视化",
-      "titleEn": "Data Visualization",
-      "hiddenInTree": false
-    },
-    {
-      "type": "article",
-      "businessId": "Script-Commands_miscellaneous",
-      "titleZh": "杂项",
-      "titleEn": "Miscellaneous",
+      "businessId": "Script-Commands_object-properties-alphabetical",
+      "titleZh": "对象属性字母表",
+      "titleEn": "Object Properties Alphabetical List",
       "hiddenInTree": false
     },
     {
       "type": "dir",
-      "businessId": "Basic_Syntax",
+      "businessId": "Script-Commands_setting-objects",
+      "titleZh": "对象设置",
+      "titleEn": "Setting Objects",
+      "defaultArticleId": "Script-Commands_setting-objects",
+      "children": [
+        {
+          "type": "article",
+          "businessId": "Script-Commands_setting-objects",
+          "titleZh": "对象设置",
+          "titleEn": "Setting Objects",
+          "hiddenInTree": true
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addpoly",
+          "titleZh": "addpoly",
+          "titleEn": "addpoly",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addrect",
+          "titleZh": "addrect",
+          "titleEn": "addrect",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addtriangle",
+          "titleZh": "addtriangle",
+          "titleEn": "addtriangle",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addellipse",
+          "titleZh": "addellipse",
+          "titleEn": "addellipse",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addcircle",
+          "titleZh": "addcircle",
+          "titleEn": "addcircle",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addsector",
+          "titleZh": "addsector",
+          "titleEn": "addsector",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addcirclering",
+          "titleZh": "addcirclering",
+          "titleEn": "addcirclering",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addellipsering",
+          "titleZh": "addellipsering",
+          "titleEn": "addellipsering",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addsphere",
+          "titleZh": "addsphere",
+          "titleEn": "addsphere",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addpyramid",
+          "titleZh": "addpyramid",
+          "titleEn": "addpyramid",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addcone",
+          "titleZh": "addcone",
+          "titleEn": "addcone",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addlinearwaveguide",
+          "titleZh": "addlinearwaveguide",
+          "titleEn": "addlinearwaveguide",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addarcwaveguide",
+          "titleZh": "addarcwaveguide",
+          "titleEn": "addarcwaveguide",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addlineartaper",
+          "titleZh": "addlineartaper",
+          "titleEn": "addlineartaper",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addsidewalllinear",
+          "titleZh": "addsidewalllinear",
+          "titleEn": "addsidewalllinear",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addsidewallarc",
+          "titleZh": "addsidewallarc",
+          "titleEn": "addsidewallarc",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addsidewallbezier",
+          "titleZh": "addsidewallbezier",
+          "titleEn": "addsidewallbezier",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addequation",
+          "titleZh": "addequation",
+          "titleEn": "addequation",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_add2drect",
+          "titleZh": "add2drect",
+          "titleEn": "add2drect",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addvertex",
+          "titleZh": "addvertex",
+          "titleEn": "addvertex",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_delvertex",
+          "titleZh": "delvertex",
+          "titleEn": "delvertex",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_add2dpolygon",
+          "titleZh": "add2dpolygon",
+          "titleEn": "add2dpolygon",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addphotoniccrystal",
+          "titleZh": "addphotoniccrystal",
+          "titleEn": "addphotoniccrystal",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addplanarsolid",
+          "titleZh": "addplanarsolid",
+          "titleEn": "addplanarsolid",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addimportnk",
+          "titleZh": "addimportnk",
+          "titleEn": "addimportnk",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_importnk",
+          "titleZh": "importnk",
+          "titleEn": "importnk",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_importnk2",
+          "titleZh": "importnk2",
+          "titleEn": "importnk2",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addgroup",
+          "titleZh": "addgroup",
+          "titleEn": "addgroup",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addstructuregroup",
+          "titleZh": "addstructuregroup",
+          "titleEn": "addstructuregroup",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addassemblygroup",
+          "titleZh": "addassemblygroup",
+          "titleEn": "addassemblygroup",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addanalysisgroup",
+          "titleZh": "addanalysisgroup",
+          "titleEn": "addanalysisgroup",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addtogroup",
+          "titleZh": "addtogroup",
+          "titleEn": "addtogroup",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_removefromgroup",
+          "titleZh": "removefromgroup",
+          "titleEn": "removefromgroup",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addsetupvariable",
+          "titleZh": "addsetupvariable",
+          "titleEn": "addsetupvariable",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addparametervariable",
+          "titleZh": "addparametervariable",
+          "titleEn": "addparametervariable",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addresultvariable",
+          "titleZh": "addresultvariable",
+          "titleEn": "addresultvariable",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addobject",
+          "titleZh": "addobject",
+          "titleEn": "addobject",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addelement",
+          "titleZh": "addelement",
+          "titleEn": "addelement",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_setposition",
+          "titleZh": "setposition",
+          "titleEn": "setposition",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_flipelement",
+          "titleZh": "flipelement",
+          "titleEn": "flipelement",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_rotateelement",
+          "titleZh": "rotateelement",
+          "titleEn": "rotateelement",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_connect",
+          "titleZh": "connect",
+          "titleEn": "connect",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_disconnect",
+          "titleZh": "disconnect",
+          "titleEn": "disconnect",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_createcompound",
+          "titleZh": "createcompound",
+          "titleEn": "createcompound",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_autoarrange",
+          "titleZh": "autoarrange",
+          "titleEn": "autoarrange",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_setexpression",
+          "titleZh": "setexpression",
+          "titleEn": "setexpression",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addport-interconnect",
+          "titleZh": "addport (Interconnect)",
+          "titleEn": "addport (Interconnect)",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_adddipole",
+          "titleZh": "adddipole",
+          "titleEn": "adddipole",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addplane",
+          "titleZh": "addplane",
+          "titleEn": "addplane",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addtfsf",
+          "titleZh": "addtfsf",
+          "titleEn": "addtfsf",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addmodesource",
+          "titleZh": "addmodesource",
+          "titleEn": "addmodesource",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addgaussiansource",
+          "titleZh": "addgaussiansource",
+          "titleEn": "addgaussiansource",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addportgroup",
+          "titleZh": "addportgroup",
+          "titleEn": "addportgroup",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addport-fdtd",
+          "titleZh": "addport (FDTD)",
+          "titleEn": "addport (FDTD)",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addmodeport",
+          "titleZh": "addmodeport",
+          "titleEn": "addmodeport",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addemeport",
+          "titleZh": "addemeport",
+          "titleEn": "addemeport",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addimportsource",
+          "titleZh": "addimportsource",
+          "titleEn": "addimportsource",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_setsourcesignal",
+          "titleZh": "setsourcesignal",
+          "titleEn": "setsourcesignal",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addimportgeneration",
+          "titleZh": "addimportgeneration",
+          "titleEn": "addimportgeneration",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addpowermonitor",
+          "titleZh": "addpowermonitor",
+          "titleEn": "addpowermonitor",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addfieldmonitor",
+          "titleZh": "addfieldmonitor",
+          "titleEn": "addfieldmonitor",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addemeprofile",
+          "titleZh": "addemeprofile",
+          "titleEn": "addemeprofile",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addtimemonitor",
+          "titleZh": "addtimemonitor",
+          "titleEn": "addtimemonitor",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addindexmonitor",
+          "titleZh": "addindexmonitor",
+          "titleEn": "addindexmonitor",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addemeindex",
+          "titleZh": "addemeindex",
+          "titleEn": "addemeindex",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_updateindexmonitor",
+          "titleZh": "updateindexmonitor",
+          "titleEn": "updateindexmonitor",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addmonitor2dataset",
+          "titleZh": "addmonitor2dataset",
+          "titleEn": "addmonitor2dataset",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addmaterial",
+          "titleZh": "addmaterial",
+          "titleEn": "addmaterial",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_setmaterial",
+          "titleZh": "setmaterial",
+          "titleEn": "setmaterial",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getmaterial",
+          "titleZh": "getmaterial",
+          "titleEn": "getmaterial",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getmaterialmodel",
+          "titleZh": "getmaterialmodel",
+          "titleEn": "getmaterialmodel",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addsweep",
+          "titleZh": "addsweep",
+          "titleEn": "addsweep",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_insertsweep",
+          "titleZh": "insertsweep",
+          "titleEn": "insertsweep",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_deletesweep",
+          "titleZh": "deletesweep",
+          "titleEn": "deletesweep",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_setsweep",
+          "titleZh": "setsweep",
+          "titleEn": "setsweep",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getsweep",
+          "titleZh": "getsweep",
+          "titleEn": "getsweep",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addsweepparameter",
+          "titleZh": "addsweepparameter",
+          "titleEn": "addsweepparameter",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_removesweepparameter",
+          "titleZh": "removesweepparameter",
+          "titleEn": "removesweepparameter",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addsweepresult",
+          "titleZh": "addsweepresult",
+          "titleEn": "addsweepresult",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_removesweepresult",
+          "titleZh": "removesweepresult",
+          "titleEn": "removesweepresult",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_loadfullportmodes",
+          "titleZh": "loadfullportmodes",
+          "titleEn": "loadfullportmodes",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_removeallportmodes",
+          "titleZh": "removeallportmodes",
+          "titleEn": "removeallportmodes",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_set",
+          "titleZh": "set",
+          "titleEn": "set",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_setnamed",
+          "titleZh": "setnamed",
+          "titleEn": "setnamed",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_select",
+          "titleZh": "select",
+          "titleEn": "select",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_selectpartial",
+          "titleZh": "selectpartial",
+          "titleEn": "selectpartial",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_selectall",
+          "titleZh": "selectall",
+          "titleEn": "selectall",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_shiftselect",
+          "titleZh": "shiftselect",
+          "titleEn": "shiftselect",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_shiftselectpartial",
+          "titleZh": "shiftselectpartial",
+          "titleEn": "shiftselectpartial",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_unselectall",
+          "titleZh": "unselectall",
+          "titleEn": "unselectall",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_pin",
+          "titleZh": "pin",
+          "titleEn": "pin",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_unpin",
+          "titleZh": "unpin",
+          "titleEn": "unpin",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_disable",
+          "titleZh": "disable",
+          "titleEn": "disable",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_enable",
+          "titleZh": "enable",
+          "titleEn": "enable",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_copy",
+          "titleZh": "copy",
+          "titleEn": "copy",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_switchtotopview",
+          "titleZh": "switchtotopview",
+          "titleEn": "switchtotopview",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_switchtobottomview",
+          "titleZh": "switchtobottomview",
+          "titleEn": "switchtobottomview",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_switchtofrontview",
+          "titleZh": "switchtofrontview",
+          "titleEn": "switchtofrontview",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_switchtobackview",
+          "titleZh": "switchtobackview",
+          "titleEn": "switchtobackview",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_switchtoleftview",
+          "titleZh": "switchtoleftview",
+          "titleEn": "switchtoleftview",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_switchtorightview",
+          "titleZh": "switchtorightview",
+          "titleEn": "switchtorightview",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_switchtozxview",
+          "titleZh": "switchtoZXview",
+          "titleEn": "switchtoZXview",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_switchtozyview",
+          "titleZh": "switchtoZYview",
+          "titleEn": "switchtoZYview",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_switchtoxyview",
+          "titleZh": "switchtoXYview",
+          "titleEn": "switchtoXYview",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_setemeanalysis",
+          "titleZh": "setemeanalysis",
+          "titleEn": "setemeanalysis",
+          "hiddenInTree": false
+        }
+      ]
+    },
+    {
+      "type": "dir",
+      "businessId": "Script-Commands_simulation",
+      "titleZh": "仿真",
+      "titleEn": "Simulation",
+      "defaultArticleId": "Script-Commands_simulation",
+      "children": [
+        {
+          "type": "article",
+          "businessId": "Script-Commands_simulation",
+          "titleZh": "仿真",
+          "titleEn": "Simulation",
+          "hiddenInTree": true
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addfdtd",
+          "titleZh": "addfdtd",
+          "titleEn": "addfdtd",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addfde",
+          "titleZh": "addfde",
+          "titleEn": "addfde",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addfdfd",
+          "titleZh": "addfdfd",
+          "titleEn": "addfdfd",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addeme",
+          "titleZh": "addeme",
+          "titleEn": "addeme",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addfdcharge",
+          "titleZh": "addfdcharge",
+          "titleEn": "addfdcharge",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addrcwa",
+          "titleZh": "addrcwa",
+          "titleEn": "addrcwa",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addmesh",
+          "titleZh": "addmesh",
+          "titleEn": "addmesh",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_run",
+          "titleZh": "run",
+          "titleEn": "run",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_switchtorun",
+          "titleZh": "switchtorun",
+          "titleEn": "switchtorun",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_switchtodesign",
+          "titleZh": "switchtodesign",
+          "titleEn": "switchtodesign",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_solvemode",
+          "titleZh": "solvemode",
+          "titleEn": "solvemode",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_runsetup",
+          "titleZh": "runsetup",
+          "titleEn": "runsetup",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_runanalysis",
+          "titleZh": "runanalysis",
+          "titleEn": "runanalysis",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_runsweep",
+          "titleZh": "runsweep",
+          "titleEn": "runsweep",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_emepropagate",
+          "titleZh": "emepropagate",
+          "titleEn": "emepropagate",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_emesweep",
+          "titleZh": "emesweep",
+          "titleEn": "emesweep",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_getresourceinfo",
+          "titleZh": "getresourceinfo",
+          "titleEn": "getresourceinfo",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_clearjobs",
+          "titleZh": "clearjobs",
+          "titleEn": "clearjobs",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_listjobs",
+          "titleZh": "listjobs",
+          "titleEn": "listjobs",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_addjob",
+          "titleZh": "addjob",
+          "titleEn": "addjob",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_runjobs",
+          "titleZh": "runjobs",
+          "titleEn": "runjobs",
+          "hiddenInTree": false
+        }
+      ]
+    },
+    {
+      "type": "dir",
+      "businessId": "Script-Commands_data-visualization",
+      "titleZh": "数据可视化",
+      "titleEn": "Data Visualization",
+      "defaultArticleId": "Script-Commands_data-visualization",
+      "children": [
+        {
+          "type": "article",
+          "businessId": "Script-Commands_data-visualization",
+          "titleZh": "数据可视化",
+          "titleEn": "Data Visualization",
+          "hiddenInTree": true
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_visualize",
+          "titleZh": "visualize",
+          "titleEn": "visualize",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_add2visualizer",
+          "titleZh": "add2visualizer",
+          "titleEn": "add2visualizer",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_plot",
+          "titleZh": "plot",
+          "titleEn": "plot",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_plotyy",
+          "titleZh": "plotyy",
+          "titleEn": "plotyy",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_image",
+          "titleZh": "image",
+          "titleEn": "image",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_surf",
+          "titleZh": "surf",
+          "titleEn": "surf",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_mesh",
+          "titleZh": "mesh",
+          "titleEn": "mesh",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_vectorplot",
+          "titleZh": "vectorplot",
+          "titleEn": "vectorplot",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_polar",
+          "titleZh": "polar",
+          "titleEn": "polar",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_smithchart",
+          "titleZh": "smithchart",
+          "titleEn": "smithchart",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_surfsph",
+          "titleZh": "surfsph",
+          "titleEn": "surfsph",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_figure",
+          "titleZh": "figure",
+          "titleEn": "figure",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_subplot",
+          "titleZh": "subplot",
+          "titleEn": "subplot",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_xlabel",
+          "titleZh": "xlabel",
+          "titleEn": "xlabel",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_ylabel",
+          "titleZh": "ylabel",
+          "titleEn": "ylabel",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_title",
+          "titleZh": "title",
+          "titleEn": "title",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_legend",
+          "titleZh": "legend",
+          "titleEn": "legend",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_xlim",
+          "titleZh": "xlim",
+          "titleEn": "xlim",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_ylim",
+          "titleZh": "ylim",
+          "titleEn": "ylim",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_y2lim",
+          "titleZh": "y2lim",
+          "titleEn": "y2lim",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_ylabel2",
+          "titleZh": "ylabel2",
+          "titleEn": "ylabel2",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_rlim",
+          "titleZh": "rlim",
+          "titleEn": "rlim",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_thetalim",
+          "titleZh": "thetalim",
+          "titleEn": "thetalim",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_zlabel",
+          "titleZh": "zlabel",
+          "titleEn": "zlabel",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_holdon",
+          "titleZh": "holdon",
+          "titleEn": "holdon",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_holdoff",
+          "titleZh": "holdoff",
+          "titleEn": "holdoff",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_close",
+          "titleZh": "close",
+          "titleEn": "close",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_closeall",
+          "titleZh": "closeall",
+          "titleEn": "closeall",
+          "hiddenInTree": false
+        }
+      ]
+    },
+    {
+      "type": "dir",
+      "businessId": "Script-Commands_miscellaneous",
+      "titleZh": "杂项",
+      "titleEn": "Miscellaneous",
+      "defaultArticleId": "Script-Commands_miscellaneous",
+      "children": [
+        {
+          "type": "article",
+          "businessId": "Script-Commands_miscellaneous",
+          "titleZh": "杂项",
+          "titleEn": "Miscellaneous",
+          "hiddenInTree": true
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_print",
+          "titleZh": "print",
+          "titleEn": "print",
+          "hiddenInTree": false
+        }
+      ]
+    },
+    {
+      "type": "dir",
+      "businessId": "Script-Commands_basic-syntax-overview",
       "titleZh": "基本语法",
       "titleEn": "Basic Syntax",
       "defaultArticleId": "Script-Commands_basic-syntax-overview",
@@ -72,60 +1426,2024 @@
           "hiddenInTree": true
         },
         {
-          "type": "article",
+          "type": "dir",
           "businessId": "Script-Commands_script-variables",
           "titleZh": "变量和常量",
           "titleEn": "Script Variables",
-          "hiddenInTree": false
+          "defaultArticleId": "Script-Commands_script-variables",
+          "children": [
+            {
+              "type": "article",
+              "businessId": "Script-Commands_script-variables",
+              "titleZh": "变量和常量",
+              "titleEn": "Script Variables",
+              "hiddenInTree": true
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_number",
+              "titleZh": "number",
+              "titleEn": "number",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_matrix",
+              "titleZh": "matrix",
+              "titleEn": "matrix",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_string",
+              "titleZh": "string",
+              "titleEn": "string",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_struct",
+              "titleZh": "struct",
+              "titleEn": "struct",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_rmfield",
+              "titleZh": "rmfield",
+              "titleEn": "rmfield",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_cell",
+              "titleZh": "cell",
+              "titleEn": "cell",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_num2str",
+              "titleZh": "num2str",
+              "titleEn": "num2str",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_str2num",
+              "titleZh": "str2num",
+              "titleEn": "str2num",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_line-continuation",
+              "titleZh": "line continuation ( ... )",
+              "titleEn": "line continuation ( ... )",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_matrixdataset",
+              "titleZh": "matrixdataset",
+              "titleEn": "matrixdataset",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_rectilineardataset",
+              "titleZh": "rectilineardataset",
+              "titleEn": "rectilineardataset",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_unstructureddataset",
+              "titleZh": "unstructureddataset",
+              "titleEn": "unstructureddataset",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_addparameter",
+              "titleZh": "addparameter",
+              "titleEn": "addparameter",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_addattribute",
+              "titleZh": "addattribute",
+              "titleEn": "addattribute",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_members",
+              "titleZh": "members",
+              "titleEn": "members",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_dot-operator",
+              "titleZh": ".",
+              "titleEn": ".",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_setparameterunit",
+              "titleZh": "setparameterunit",
+              "titleEn": "setparameterunit",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_global",
+              "titleZh": "global",
+              "titleEn": "global",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_local",
+              "titleZh": "local",
+              "titleEn": "local",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_getglobalvariable",
+              "titleZh": "getglobalvariable",
+              "titleEn": "getglobalvariable",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_static-variable",
+              "titleZh": "static variable",
+              "titleEn": "static variable",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_constants",
+              "titleZh": "constants",
+              "titleEn": "constants",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_characters",
+              "titleZh": "characters",
+              "titleEn": "characters",
+              "hiddenInTree": false
+            }
+          ]
         },
         {
-          "type": "article",
+          "type": "dir",
           "businessId": "Script-Commands_functions",
           "titleZh": "函数",
           "titleEn": "Functions",
-          "hiddenInTree": false
+          "defaultArticleId": "Script-Commands_functions",
+          "children": [
+            {
+              "type": "article",
+              "businessId": "Script-Commands_functions",
+              "titleZh": "函数",
+              "titleEn": "Functions",
+              "hiddenInTree": true
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_user-function",
+              "titleZh": "user function",
+              "titleEn": "user function",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_nargin",
+              "titleZh": "nargin",
+              "titleEn": "nargin",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_nargout",
+              "titleZh": "nargout",
+              "titleEn": "nargout",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_clearfunctions",
+              "titleZh": "clearfunctions",
+              "titleEn": "clearfunctions",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_function-handle",
+              "titleZh": "function handle",
+              "titleEn": "function handle",
+              "hiddenInTree": false
+            },
+            {
+              "type": "dir",
+              "businessId": "Script-Commands_built-in-functions",
+              "titleZh": "内置函数",
+              "titleEn": "Built-in Functions",
+              "defaultArticleId": "Script-Commands_built-in-functions",
+              "children": [
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_built-in-functions",
+                  "titleZh": "内置函数",
+                  "titleEn": "Built-in Functions",
+                  "hiddenInTree": true
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_farfieldeqlprepareneardata",
+                  "titleZh": "farfieldeqlprepareneardata",
+                  "titleEn": "farfieldeqlprepareneardata",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_farfieldeql",
+                  "titleZh": "farfieldeql",
+                  "titleEn": "farfieldeql",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_farfieldeql2d",
+                  "titleZh": "farfieldeql2d",
+                  "titleEn": "farfieldeql2d",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_farfieldas",
+                  "titleZh": "farfieldas",
+                  "titleEn": "farfieldas",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_farfieldpolar",
+                  "titleZh": "farfieldpolar",
+                  "titleEn": "farfieldpolar",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_farfield2dintegrate",
+                  "titleZh": "farfield2dintegrate",
+                  "titleEn": "farfield2dintegrate",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_grating",
+                  "titleZh": "grating",
+                  "titleEn": "grating",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_gratingvector",
+                  "titleZh": "gratingvector",
+                  "titleEn": "gratingvector",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_gratingpolar",
+                  "titleZh": "gratingpolar",
+                  "titleEn": "gratingpolar",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_gratingorder",
+                  "titleZh": "gratingorder",
+                  "titleEn": "gratingorder",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_gratingu",
+                  "titleZh": "gratingu",
+                  "titleEn": "gratingu",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_gratingperiod",
+                  "titleZh": "gratingperiod",
+                  "titleEn": "gratingperiod",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_gratingordercount",
+                  "titleZh": "gratingordercount",
+                  "titleEn": "gratingordercount",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_stackrt",
+                  "titleZh": "stackrt",
+                  "titleEn": "stackrt",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_stackfield",
+                  "titleZh": "stackfield",
+                  "titleEn": "stackfield",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_stackdipole",
+                  "titleZh": "stackdipole",
+                  "titleEn": "stackdipole",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_stackpurcell",
+                  "titleZh": "stackpurcell",
+                  "titleEn": "stackpurcell",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_topoparamstoindex",
+                  "titleZh": "topoparamstoindex",
+                  "titleEn": "topoparamstoindex",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_topoparamstogradient",
+                  "titleZh": "topoparamstogradient",
+                  "titleEn": "topoparamstogradient",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_topoparamstominfeaturesizeindicator",
+                  "titleZh": "topoparamstominfeaturesizeindicator",
+                  "titleEn": "topoparamstominfeaturesizeindicator",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_topoparamstominfeaturegradient",
+                  "titleZh": "topoparamstominfeaturegradient",
+                  "titleEn": "topoparamstominfeaturegradient",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_peaks",
+                  "titleZh": "peaks",
+                  "titleEn": "peaks",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_focusingfield",
+                  "titleZh": "focusingfield",
+                  "titleEn": "focusingfield",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_chromatchfun",
+                  "titleZh": "chromatchfun",
+                  "titleEn": "chromatchfun",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_chromatch",
+                  "titleZh": "chromatch",
+                  "titleEn": "chromatch",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_chromatchxy",
+                  "titleZh": "chromatchxy",
+                  "titleEn": "chromatchxy",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_chromatchuv",
+                  "titleZh": "chromatchuv",
+                  "titleEn": "chromatchuv",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_lightsource",
+                  "titleZh": "lightsource",
+                  "titleEn": "lightsource",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_chromaspacexy",
+                  "titleZh": "chromaspacexy",
+                  "titleEn": "chromaspacexy",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_overlap",
+                  "titleZh": "overlap",
+                  "titleEn": "overlap",
+                  "hiddenInTree": false
+                },
+                {
+                  "type": "article",
+                  "businessId": "Script-Commands_bestoverlap",
+                  "titleZh": "bestoverlap",
+                  "titleEn": "bestoverlap",
+                  "hiddenInTree": false
+                }
+              ]
+            }
+          ]
         },
         {
-          "type": "article",
+          "type": "dir",
           "businessId": "Script-Commands_data-input-and-output",
           "titleZh": "数据的导入和导出",
           "titleEn": "Data Input and Output",
-          "hiddenInTree": false
+          "defaultArticleId": "Script-Commands_data-input-and-output",
+          "children": [
+            {
+              "type": "article",
+              "businessId": "Script-Commands_data-input-and-output",
+              "titleZh": "数据的导入和导出",
+              "titleEn": "Data Input and Output",
+              "hiddenInTree": true
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_clear",
+              "titleZh": "clear",
+              "titleEn": "clear",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_clearall",
+              "titleZh": "clearall",
+              "titleEn": "clearall",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_clc",
+              "titleZh": "clc",
+              "titleEn": "clc",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_delete",
+              "titleZh": "delete",
+              "titleEn": "delete",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_deleteall",
+              "titleZh": "deleteall",
+              "titleEn": "deleteall",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_clearglobalvariable",
+              "titleZh": "clearglobalvariable",
+              "titleEn": "clearglobalvariable",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_clearallglobalvariable",
+              "titleZh": "clearallglobalvariable",
+              "titleEn": "clearallglobalvariable",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_newproject",
+              "titleZh": "newproject",
+              "titleEn": "newproject",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_save",
+              "titleZh": "save",
+              "titleEn": "save",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_savedatafile",
+              "titleZh": "savedatafile",
+              "titleEn": "savedatafile",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_savematlabmatfile",
+              "titleZh": "savematlabmatfile",
+              "titleEn": "savematlabmatfile",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_saveproject",
+              "titleZh": "saveproject",
+              "titleEn": "saveproject",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_saveh5file",
+              "titleZh": "saveh5file",
+              "titleEn": "saveh5file",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_saveascii",
+              "titleZh": "saveascii",
+              "titleEn": "saveascii",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_fprintf",
+              "titleZh": "fprintf",
+              "titleEn": "fprintf",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_fwrite",
+              "titleZh": "fwrite",
+              "titleEn": "fwrite",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_format",
+              "titleZh": "format",
+              "titleEn": "format",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_printf",
+              "titleZh": "printf",
+              "titleEn": "printf",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_write",
+              "titleZh": "write",
+              "titleEn": "write",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_writem",
+              "titleZh": "writem",
+              "titleEn": "writem",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_writeascii",
+              "titleZh": "writeascii",
+              "titleEn": "writeascii",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_spwrite",
+              "titleZh": "spwrite",
+              "titleEn": "spwrite",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_sprintf",
+              "titleZh": "sprintf",
+              "titleEn": "sprintf",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_exportsweep",
+              "titleZh": "exportsweep",
+              "titleEn": "exportsweep",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_load",
+              "titleZh": "load",
+              "titleEn": "load",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_loaddatafile",
+              "titleZh": "loaddatafile",
+              "titleEn": "loaddatafile",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_loadmatlabmatfile",
+              "titleZh": "loadmatlabmatfile",
+              "titleEn": "loadmatlabmatfile",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_loadproject",
+              "titleZh": "loadproject",
+              "titleEn": "loadproject",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_loadh5file",
+              "titleZh": "loadh5file",
+              "titleEn": "loadh5file",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_loadascii",
+              "titleZh": "loadascii",
+              "titleEn": "loadascii",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_fopen",
+              "titleZh": "fopen",
+              "titleEn": "fopen",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_fclose",
+              "titleZh": "fclose",
+              "titleEn": "fclose",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_fread",
+              "titleZh": "fread",
+              "titleEn": "fread",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_readm",
+              "titleZh": "readm",
+              "titleEn": "readm",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_readascii",
+              "titleZh": "readascii",
+              "titleEn": "readascii",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_readb",
+              "titleZh": "readb",
+              "titleEn": "readb",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_readgraph",
+              "titleZh": "readgraph",
+              "titleEn": "readgraph",
+              "hiddenInTree": false
+            }
+          ]
         },
         {
-          "type": "article",
+          "type": "dir",
           "businessId": "Script-Commands_program-control-flow",
           "titleZh": "程序控制流程",
           "titleEn": "Program Control Flow",
-          "hiddenInTree": false
+          "defaultArticleId": "Script-Commands_program-control-flow",
+          "children": [
+            {
+              "type": "article",
+              "businessId": "Script-Commands_program-control-flow",
+              "titleZh": "程序控制流程",
+              "titleEn": "Program Control Flow",
+              "hiddenInTree": true
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_if",
+              "titleZh": "if",
+              "titleEn": "if",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_while",
+              "titleZh": "while",
+              "titleEn": "while",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_for",
+              "titleZh": "for",
+              "titleEn": "for",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_break",
+              "titleZh": "break",
+              "titleEn": "break",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_continue",
+              "titleZh": "continue",
+              "titleEn": "continue",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_try-catch",
+              "titleZh": "try, catch",
+              "titleEn": "try, catch",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_and",
+              "titleZh": "and",
+              "titleEn": "and",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_or",
+              "titleZh": "or",
+              "titleEn": "or",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_true",
+              "titleZh": "true",
+              "titleEn": "true",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_false",
+              "titleZh": "false",
+              "titleEn": "false",
+              "hiddenInTree": false
+            }
+          ]
         },
         {
-          "type": "article",
+          "type": "dir",
           "businessId": "Script-Commands_basic-operations",
           "titleZh": "基本操作",
           "titleEn": "Basic Operations",
-          "hiddenInTree": false
+          "defaultArticleId": "Script-Commands_basic-operations",
+          "children": [
+            {
+              "type": "article",
+              "businessId": "Script-Commands_basic-operations",
+              "titleZh": "基本操作",
+              "titleEn": "Basic Operations",
+              "hiddenInTree": true
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_disp",
+              "titleZh": "disp",
+              "titleEn": "disp",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_finite",
+              "titleZh": "finite",
+              "titleEn": "finite",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_show",
+              "titleZh": "show",
+              "titleEn": "show",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_what",
+              "titleZh": "what",
+              "titleEn": "what",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_who",
+              "titleZh": "who",
+              "titleEn": "who",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_whos",
+              "titleZh": "whos",
+              "titleEn": "whos",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_class",
+              "titleZh": "class",
+              "titleEn": "class",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_diary",
+              "titleZh": "diary",
+              "titleEn": "diary",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_entinfo",
+              "titleZh": "entinfo",
+              "titleEn": "entinfo",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_error",
+              "titleZh": "error",
+              "titleEn": "error",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_eval",
+              "titleZh": "eval",
+              "titleEn": "eval",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_exist",
+              "titleZh": "exist",
+              "titleEn": "exist",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_find",
+              "titleZh": "find",
+              "titleEn": "find",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_findstr",
+              "titleZh": "findstr",
+              "titleEn": "findstr",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_findnearest",
+              "titleZh": "findnearest",
+              "titleEn": "findnearest",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_almostequal",
+              "titleZh": "almostequal",
+              "titleEn": "almostequal",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_getenv",
+              "titleZh": "getenv",
+              "titleEn": "getenv",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_isempty",
+              "titleZh": "isempty",
+              "titleEn": "isempty",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_isreal",
+              "titleZh": "isreal",
+              "titleEn": "isreal",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_isinf",
+              "titleZh": "isinf",
+              "titleEn": "isinf",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_isnan",
+              "titleZh": "isnan",
+              "titleEn": "isnan",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_issymm",
+              "titleZh": "issymm",
+              "titleEn": "issymm",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_isfield",
+              "titleZh": "isfield",
+              "titleEn": "isfield",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_type",
+              "titleZh": "type",
+              "titleEn": "type",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_tic",
+              "titleZh": "tic",
+              "titleEn": "tic",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_toc",
+              "titleZh": "toc",
+              "titleEn": "toc",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_tmpnam",
+              "titleZh": "tmpnam",
+              "titleEn": "tmpnam",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_system",
+              "titleZh": "system",
+              "titleEn": "system",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_putenv",
+              "titleZh": "putenv",
+              "titleEn": "putenv",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_fseek",
+              "titleZh": "fseek",
+              "titleEn": "fseek",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_getline",
+              "titleZh": "getline",
+              "titleEn": "getline",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_setstr",
+              "titleZh": "setstr",
+              "titleEn": "setstr",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_strsplt",
+              "titleZh": "strsplt",
+              "titleEn": "strsplt",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_strtod",
+              "titleZh": "strtod",
+              "titleEn": "strtod",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_strtol",
+              "titleZh": "strtol",
+              "titleEn": "strtol",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_cd",
+              "titleZh": "cd",
+              "titleEn": "cd",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_changeworkpath",
+              "titleZh": "changeworkpath",
+              "titleEn": "changeworkpath",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_the-end-of-a-statement",
+              "titleZh": "the end of a statement",
+              "titleEn": "the end of a statement",
+              "hiddenInTree": false
+            }
+          ]
         },
         {
-          "type": "article",
+          "type": "dir",
           "businessId": "Script-Commands_basic-maths",
           "titleZh": "基础数学",
           "titleEn": "Basic Maths",
-          "hiddenInTree": false
+          "defaultArticleId": "Script-Commands_basic-maths",
+          "children": [
+            {
+              "type": "article",
+              "businessId": "Script-Commands_basic-maths",
+              "titleZh": "基础数学",
+              "titleEn": "Basic Maths",
+              "hiddenInTree": true
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_abs",
+              "titleZh": "abs",
+              "titleEn": "abs",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_angle",
+              "titleZh": "angle",
+              "titleEn": "angle",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_real",
+              "titleZh": "real",
+              "titleEn": "real",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_imag",
+              "titleZh": "imag",
+              "titleEn": "imag",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_conj",
+              "titleZh": "conj",
+              "titleEn": "conj",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_pow",
+              "titleZh": "pow",
+              "titleEn": "pow",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_dot",
+              "titleZh": "dot",
+              "titleEn": "dot",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_cross",
+              "titleZh": "cross",
+              "titleEn": "cross",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_cumprod",
+              "titleZh": "cumprod",
+              "titleEn": "cumprod",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_cumsum",
+              "titleZh": "cumsum",
+              "titleEn": "cumsum",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_all",
+              "titleZh": "all",
+              "titleEn": "all",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_any",
+              "titleZh": "any",
+              "titleEn": "any",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_iscolumn",
+              "titleZh": "iscolumn",
+              "titleEn": "iscolumn",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_isrow",
+              "titleZh": "isrow",
+              "titleEn": "isrow",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_ceil",
+              "titleZh": "ceil",
+              "titleEn": "ceil",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_fix",
+              "titleZh": "fix",
+              "titleEn": "fix",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_floor",
+              "titleZh": "floor",
+              "titleEn": "floor",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_round",
+              "titleZh": "round",
+              "titleEn": "round",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_int",
+              "titleZh": "int",
+              "titleEn": "int",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_max",
+              "titleZh": "max",
+              "titleEn": "max",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_maxi",
+              "titleZh": "maxi",
+              "titleEn": "maxi",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_min",
+              "titleZh": "min",
+              "titleEn": "min",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_mini",
+              "titleZh": "mini",
+              "titleEn": "mini",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_findpeaks",
+              "titleZh": "findpeaks",
+              "titleEn": "findpeaks",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_sort",
+              "titleZh": "sort",
+              "titleEn": "sort",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_sort2",
+              "titleZh": "sort2",
+              "titleEn": "sort2",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_flip",
+              "titleZh": "flip",
+              "titleEn": "flip",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_inf",
+              "titleZh": "inf",
+              "titleEn": "inf",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_nan",
+              "titleZh": "nan",
+              "titleEn": "nan",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_mod",
+              "titleZh": "mod",
+              "titleEn": "mod",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_prod",
+              "titleZh": "prod",
+              "titleEn": "prod",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_rem",
+              "titleZh": "rem",
+              "titleEn": "rem",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_sign",
+              "titleZh": "sign",
+              "titleEn": "sign",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_acos",
+              "titleZh": "acos",
+              "titleEn": "acos",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_asin",
+              "titleZh": "asin",
+              "titleEn": "asin",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_atan",
+              "titleZh": "atan",
+              "titleEn": "atan",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_atan2",
+              "titleZh": "atan2",
+              "titleEn": "atan2",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_cos",
+              "titleZh": "cos",
+              "titleEn": "cos",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_sin",
+              "titleZh": "sin",
+              "titleEn": "sin",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_tan",
+              "titleZh": "tan",
+              "titleEn": "tan",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_acosd",
+              "titleZh": "acosd",
+              "titleEn": "acosd",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_asind",
+              "titleZh": "asind",
+              "titleEn": "asind",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_atand",
+              "titleZh": "atand",
+              "titleEn": "atand",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_atan2d",
+              "titleZh": "atan2d",
+              "titleEn": "atan2d",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_cosd",
+              "titleZh": "cosd",
+              "titleEn": "cosd",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_sind",
+              "titleZh": "sind",
+              "titleEn": "sind",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_tand",
+              "titleZh": "tand",
+              "titleEn": "tand",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_log",
+              "titleZh": "log",
+              "titleEn": "log",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_log10",
+              "titleZh": "log10",
+              "titleEn": "log10",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_exp",
+              "titleZh": "exp",
+              "titleEn": "exp",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_frexp",
+              "titleZh": "frexp",
+              "titleEn": "frexp",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_ldexp",
+              "titleZh": "ldexp",
+              "titleEn": "ldexp",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_sqrt",
+              "titleZh": "sqrt",
+              "titleEn": "sqrt",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_sum",
+              "titleZh": "sum",
+              "titleEn": "sum",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_union",
+              "titleZh": "union",
+              "titleEn": "union",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_complement",
+              "titleZh": "complement",
+              "titleEn": "complement",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_intersection",
+              "titleZh": "intersection",
+              "titleEn": "intersection",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_compan",
+              "titleZh": "compan",
+              "titleEn": "compan",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_cart2cyl",
+              "titleZh": "cart2cyl",
+              "titleEn": "cart2cyl",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_cart2sph",
+              "titleZh": "cart2sph",
+              "titleEn": "cart2sph",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_sph2cart",
+              "titleZh": "sph2cart",
+              "titleEn": "sph2cart",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_cyl2sph",
+              "titleZh": "cyl2sph",
+              "titleEn": "cyl2sph",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_linspace",
+              "titleZh": "linspace",
+              "titleEn": "linspace",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_logspace",
+              "titleZh": "logspace",
+              "titleEn": "logspace",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_eye",
+              "titleZh": "eye",
+              "titleEn": "eye",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_ones",
+              "titleZh": "ones",
+              "titleEn": "ones",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_zeros",
+              "titleZh": "zeros",
+              "titleEn": "zeros",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_rand",
+              "titleZh": "rand",
+              "titleEn": "rand",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_srand",
+              "titleZh": "srand",
+              "titleEn": "srand",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_meshgrid",
+              "titleZh": "meshgrid",
+              "titleEn": "meshgrid",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_ndgrid",
+              "titleZh": "ndgrid",
+              "titleEn": "ndgrid",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_size",
+              "titleZh": "size",
+              "titleEn": "size",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_length",
+              "titleZh": "length",
+              "titleEn": "length",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_sizeof",
+              "titleZh": "sizeof",
+              "titleEn": "sizeof",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_squeeze",
+              "titleZh": "squeeze",
+              "titleEn": "squeeze",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_reshape",
+              "titleZh": "reshape",
+              "titleEn": "reshape",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_rot90",
+              "titleZh": "rot90",
+              "titleEn": "rot90",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_indexbyxy",
+              "titleZh": "indexbyxy",
+              "titleEn": "indexbyxy",
+              "hiddenInTree": false
+            }
+          ]
         },
         {
-          "type": "article",
+          "type": "dir",
           "businessId": "Script-Commands_advanced-maths",
           "titleZh": "高等数学",
           "titleEn": "Advanced Maths",
-          "hiddenInTree": false
+          "defaultArticleId": "Script-Commands_advanced-maths",
+          "children": [
+            {
+              "type": "article",
+              "businessId": "Script-Commands_advanced-maths",
+              "titleZh": "高等数学",
+              "titleEn": "Advanced Maths",
+              "hiddenInTree": true
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_diff",
+              "titleZh": "diff",
+              "titleEn": "diff",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_integrate",
+              "titleZh": "integrate",
+              "titleEn": "integrate",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_interp",
+              "titleZh": "interp",
+              "titleEn": "interp",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_pchip",
+              "titleZh": "pchip",
+              "titleEn": "pchip",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_fft",
+              "titleZh": "fft",
+              "titleEn": "fft",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_fftshift",
+              "titleZh": "fftshift",
+              "titleEn": "fftshift",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_fft2",
+              "titleZh": "fft2",
+              "titleEn": "fft2",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_ifft",
+              "titleZh": "ifft",
+              "titleEn": "ifft",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_ifft2",
+              "titleZh": "ifft2",
+              "titleEn": "ifft2",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_fftw",
+              "titleZh": "fftw",
+              "titleEn": "fftw",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_dft",
+              "titleZh": "dft",
+              "titleEn": "dft",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_czt",
+              "titleZh": "czt",
+              "titleEn": "czt",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_czt1d",
+              "titleZh": "czt1d",
+              "titleEn": "czt1d",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_filter",
+              "titleZh": "filter",
+              "titleEn": "filter",
+              "hiddenInTree": false
+            }
+          ]
         },
         {
-          "type": "article",
+          "type": "dir",
           "businessId": "Script-Commands_matrix-calculations",
           "titleZh": "矩阵运算",
           "titleEn": "Matrix Calculations",
-          "hiddenInTree": false
+          "defaultArticleId": "Script-Commands_matrix-calculations",
+          "children": [
+            {
+              "type": "article",
+              "businessId": "Script-Commands_matrix-calculations",
+              "titleZh": "矩阵运算",
+              "titleEn": "Matrix Calculations",
+              "hiddenInTree": true
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_inv",
+              "titleZh": "inv",
+              "titleEn": "inv",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_pinv",
+              "titleZh": "pinv",
+              "titleEn": "pinv",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_trace",
+              "titleZh": "trace",
+              "titleEn": "trace",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_rcond",
+              "titleZh": "rcond",
+              "titleEn": "rcond",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_det",
+              "titleZh": "det",
+              "titleEn": "det",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_rank",
+              "titleZh": "rank",
+              "titleEn": "rank",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_tril",
+              "titleZh": "tril",
+              "titleEn": "tril",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_triu",
+              "titleZh": "triu",
+              "titleEn": "triu",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_symm",
+              "titleZh": "symm",
+              "titleEn": "symm",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_permute",
+              "titleZh": "permute",
+              "titleEn": "permute",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_sparse",
+              "titleZh": "sparse",
+              "titleEn": "sparse",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_spconvert",
+              "titleZh": "spconvert",
+              "titleEn": "spconvert",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_full",
+              "titleZh": "full",
+              "titleEn": "full",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_diag",
+              "titleZh": "diag",
+              "titleEn": "diag",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_factor",
+              "titleZh": "factor",
+              "titleEn": "factor",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_svd",
+              "titleZh": "svd",
+              "titleEn": "svd",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_hess",
+              "titleZh": "hess",
+              "titleEn": "hess",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_balance",
+              "titleZh": "balance",
+              "titleEn": "balance",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_qr",
+              "titleZh": "qr",
+              "titleEn": "qr",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_schur",
+              "titleZh": "schur",
+              "titleEn": "schur",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_chol",
+              "titleZh": "chol",
+              "titleEn": "chol",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_lu",
+              "titleZh": "lu",
+              "titleEn": "lu",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_eig",
+              "titleZh": "eig",
+              "titleEn": "eig",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_mnorm",
+              "titleZh": "mnorm",
+              "titleEn": "mnorm",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_vpnorm",
+              "titleZh": "vpnorm",
+              "titleEn": "vpnorm",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_norm",
+              "titleZh": "norm",
+              "titleEn": "norm",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_solve",
+              "titleZh": "solve",
+              "titleEn": "solve",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_sylv",
+              "titleZh": "sylv",
+              "titleEn": "sylv",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_poly",
+              "titleZh": "poly",
+              "titleEn": "poly",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_lyap",
+              "titleZh": "lyap",
+              "titleEn": "lyap",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_backsub",
+              "titleZh": "backsub",
+              "titleEn": "backsub",
+              "hiddenInTree": false
+            },
+            {
+              "type": "article",
+              "businessId": "Script-Commands_ode",
+              "titleZh": "ode",
+              "titleEn": "ode",
+              "hiddenInTree": false
+            }
+          ]
         }
       ]
     }

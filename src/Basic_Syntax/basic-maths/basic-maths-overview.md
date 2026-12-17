@@ -1,0 +1,96 @@
+---
+title: Basic Maths
+description: This section describes the elementary math functions used to process complex number, implement vector, trigonometric and logarithmic operations, compare value, generate matrix, and convert coordinate.
+keywords: Basic math,Elementary math functions,Vector operation,Trigonometric,Logarithmic,Matrix generation,Coordinate conversion,Abs,Dot,Max,Min,Sin,Cos
+businessId: Script-Commands_basic-maths
+language: en-US
+sort:
+published: true
+date: 2024-02-06T07:26:35.295Z
+tags: 
+editor: markdown
+dateCreated: 2024-01-05T07:46:39.145Z
+---
+
+# Basic Maths
+
+**This section describes the elementary math functions.**
+
+- [`abs`](abs.md)
+- [`angle`](angle.md)
+- [`real`](real.md)
+- [`imag`](imag.md)
+- [`conj`](conj.md)
+- [`pow`](pow.md)
+- [`dot`](dot.md)
+- [`cross`](cross.md)
+- [`cumprod`](cumprod.md)
+- [`cumsum`](cumsum.md)
+- [`all`](all.md)
+- [`any`](any.md)
+- [`iscolumn`](iscolumn.md)
+- [`isrow`](isrow.md)
+- [`ceil`](ceil.md)
+- [`fix`](fix.md)
+- [`floor`](floor.md)
+- [`round`](round.md)
+- [`int`](int.md)
+- [`max`](max.md)
+- [`maxi`](maxi.md)
+- [`min`](min.md)
+- [`mini`](mini.md)
+- [`findpeaks`](findpeaks.md)
+- [`sort`](sort.md)
+- [`sort2`](sort2.md)
+- [`flip`](flip.md)
+- [`inf`](inf.md)
+- [`nan`](nan.md)
+- [`mod`](mod.md)
+- [`prod`](prod.md)
+- [`rem`](rem.md)
+- [`sign`](sign.md)
+- [`acos`](acos.md)
+- [`asin`](asin.md)
+- [`atan`](atan.md)
+- [`atan2`](atan2.md)
+- [`cos`](cos.md)
+- [`sin`](sin.md)
+- [`tan`](tan.md)
+- [`acosd`](acosd.md)
+- [`asind`](asind.md)
+- [`atand`](atand.md)
+- [`atan2d`](atan2d.md)
+- [`cosd`](cosd.md)
+- [`sind`](sind.md)
+- [`tand`](tand.md)
+- [`log`](log.md)
+- [`log10`](log10.md)
+- [`exp`](exp.md)
+- [`frexp`](frexp.md)
+- [`ldexp`](ldexp.md)
+- [`sqrt`](sqrt.md)
+- [`sum`](sum.md)
+- [`union`](union.md)
+- [`complement`](complement.md)
+- [`intersection`](intersection.md)
+- [`compan`](compan.md)
+- [`cart2cyl`](cart2cyl.md)
+- [`cart2sph`](cart2sph.md)
+- [`sph2cart`](sph2cart.md)
+- [`cyl2sph`](cyl2sph.md)
+- [`linspace`](linspace.md)
+- [`logspace`](logspace.md)
+- [`eye`](eye.md)
+- [`ones`](ones.md)
+- [`zeros`](zeros.md)
+- [`rand`](rand.md)
+- [`srand`](srand.md)
+- [`meshgrid`](meshgrid.md)
+- [`ndgrid`](ndgrid.md)
+- [`size`](size.md)
+- [`length`](length.md)
+- [`sizeof`](sizeof.md)
+- [`squeeze`](squeeze.md)
+- [`reshape`](reshape.md)
+- [`rot90`](rot90.md)
+- [`indexbyxy`](indexbyxy.md)

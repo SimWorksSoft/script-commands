@@ -1,160 +1,4791 @@
 ---
-title: Object Properties List
+title: Object Properties List by Object
 description: Lists the properties that get returns for every object type and every INTERCONNECT element.
 keywords: Object properties,property list,get,set,FDTD,FDFD,FDE,EME,RCWA,FDCharge,INTERCONNECT
-businessId: object-properties-list
+businessId: Script-Commands_object-properties-list
 language: en-US
-sort: 22
+sort:
 published: true
-date: 2026-12-10T01:50:00.000Z
+date: 2026-12-17T01:50:00.000Z
 tags: Script
 editor: markdown
 dateCreated: 2026-12-10T01:50:00.000Z
 ---
 
-**Lists the properties that `get` returns for every object type and every INTERCONNECT element; `set` accepts exactly the same names.**
+# Object Properties List by Object
+
+**Lists the properties that `get` returns for every object type and every INTERCONNECT element; `set` accepts the same names (read-only properties cannot be modified with `set`).**
 
 `get` lists the properties of the selected object as a column of strings, sorted in case-insensitive alphabetical order.
 
-The tables below give, for each object type that can be created by an `add*` command or, in INTERCONNECT, by `addelement`, the values returned by `get` when that object is selected in the object tree. Each property name is shown as a code span.
+The tables below list, for each object type that can be created by an `add*` command or, in INTERCONNECT, by `addelement`, every property returned by `get` (one property per row; accepted script aliases such as `x` for `x pos` are shown in parentheses) along with its accepted `set` value type and the prerequisite keys that must be set first on that object. Prerequisites are listed for each object, so each row only lists conditions that apply to that object; Interconnect elements are not covered and show `None`.
+
+> **Notes:**
+> - Under the **FDCharge** solver, every primitive structure additionally includes 4 electrical contact properties: `fixed type`, `fixed voltage`, `is electrical contact`, and `transient voltage matrix`.
+> - For structures whose extrusion axis depends on `scene view type` (XY / ZY / ZX), the table lists the union of view-dependent properties (e.g., `x/y/z min/max/span`, `top/bottom x/y/z span`, `center x/y/z pos`, `center start/end x/y/z`).
+> - `Structure Group` and `Analysis Group` dynamically include user-defined setup/analysis variables added via `addsetupvariable` / `addanalysisvariable`.
+> - For property-centric alphabetical lookup and prerequisite keys required before calling `set`, see [Object Properties Alphabetical List](object-properties-alphabetical.md).
 
 ## Structures
 
-|Object|Return values|
-|:---|:---|
-|Polygon (`addpoly`)|`first rotation` `first rotation axis` `index` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `scene view type` `second rotation` `second rotation axis` `third rotation` `third rotation axis` `type` `use relative coordinate` `vertices` `x pos` `y pos` `z max` `z min` `z pos` `z span`|
-|Triangle (`addtriangle`)|`first rotation` `first rotation axis` `index` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `scene view type` `second rotation` `second rotation axis` `third rotation` `third rotation axis` `type` `use relative coordinate` `vertices` `x pos` `y pos` `z max` `z min` `z pos` `z span`|
-|Rectangle (`addrect`)|`first rotation` `first rotation axis` `index` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `scene view type` `second rotation` `second rotation axis` `third rotation` `third rotation axis` `type` `use relative coordinate` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|Circle (`addcircle`)|`detail` `first rotation` `first rotation axis` `index` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `radius` `scene view type` `second rotation` `second rotation axis` `span angle` `start angle` `third rotation` `third rotation axis` `type` `use relative coordinate` `x pos` `y pos` `z max` `z min` `z pos` `z span`|
-|Ellipse (`addellipse`)|`detail` `first rotation` `first rotation axis` `index` `make ellipse` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `radius` `radius 2` `scene view type` `second rotation` `second rotation axis` `span angle` `start angle` `third rotation` `third rotation axis` `type` `use relative coordinate` `x pos` `y pos` `z max` `z min` `z pos` `z span`|
-|Sector (`addsector`)|`detail` `first rotation` `first rotation axis` `index` `make ellipse` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `radius` `radius 2` `scene view type` `second rotation` `second rotation axis` `span angle` `start angle` `third rotation` `third rotation axis` `type` `use relative coordinate` `x pos` `y pos` `z max` `z min` `z pos` `z span`|
-|Circle Ring (`addcirclering`, `addring`)|`detail` `first rotation` `first rotation axis` `index` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `radius` `scene view type` `second rotation` `second rotation axis` `span angle` `start angle` `third rotation` `third rotation axis` `type` `use relative coordinate` `width` `x pos` `y pos` `z max` `z min` `z pos` `z span`|
-|Ellipse Ring (`addellipsering`)|`detail` `first rotation` `first rotation axis` `index` `make ellipse` `make nonuniform widths` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `radius` `radius 2` `scene view type` `second rotation` `second rotation axis` `span angle` `start angle` `third rotation` `third rotation axis` `type` `use relative coordinate` `width` `width 2` `x pos` `y pos` `z max` `z min` `z pos` `z span`|
-|Sphere (`addsphere`)|`detail` `first rotation` `first rotation axis` `index` `make ellipse` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `radius` `radius 2` `radius 3` `scene view type` `second rotation` `second rotation axis` `third rotation` `third rotation axis` `type` `use relative coordinate` `x pos` `y pos` `z pos`|
-|Pyramid (`addpyramid`)|`bottom x span` `bottom y span` `first rotation` `first rotation axis` `index` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `scene view type` `second rotation` `second rotation axis` `third rotation` `third rotation axis` `top x span` `top y span` `type` `use relative coordinate` `x pos` `y pos` `z max` `z min` `z pos` `z span`|
-|Cone (`addcone`)|`bottom make ellipse` `bottom radius` `bottom radius 2` `detail` `first rotation` `first rotation axis` `index` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `scene view type` `second rotation` `second rotation axis` `third rotation` `third rotation axis` `top make ellipse` `top radius` `top radius 2` `type` `use relative coordinate` `x pos` `y pos` `z max` `z min` `z pos` `z span`|
-|Linear Waveguide (`addlinearwaveguide`)|`end width` `first rotation` `first rotation axis` `index` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `scene view type` `second rotation` `second rotation axis` `start width` `third rotation` `third rotation axis` `type` `use relative coordinate` `x max` `x min` `x pos` `x span` `y pos` `z max` `z min` `z pos` `z span`|
-|Arc Waveguide (`addarcwaveguide`)|`detail` `first rotation` `first rotation axis` `index` `make ellipse` `make nonuniform widths` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `radius` `radius 2` `scene view type` `second rotation` `second rotation axis` `span angle` `start angle` `third rotation` `third rotation axis` `type` `use relative coordinate` `width` `width 2` `x pos` `y pos` `z max` `z min` `z pos` `z span`|
-|Linear Taper (`addlineartaper`)|`end width` `first rotation` `first rotation axis` `index` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `scene view type` `second rotation` `second rotation axis` `start width` `third rotation` `third rotation axis` `type` `use relative coordinate` `x max` `x min` `x pos` `x span` `y pos` `z max` `z min` `z pos` `z span`|
-|Sidewall Linear (`addsidewalllinear`)|`bottom width` `center end x` `center start x` `center y pos` `first rotation` `first rotation axis` `index` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `scene view type` `second rotation` `second rotation axis` `sidewall angle` `third rotation` `third rotation axis` `type` `use relative coordinate` `x pos` `y pos` `z max` `z min` `z pos` `z span`|
-|Sidewall Arc (`addsidewallarc`)|`bottom width` `detail` `first rotation` `first rotation axis` `index` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `radius` `scene view type` `second rotation` `second rotation axis` `sidewall angle` `span angle` `start angle` `third rotation` `third rotation axis` `type` `use relative coordinate` `x pos` `y pos` `z max` `z min` `z pos` `z span`|
-|Sidewall Bezier (`addsidewallbezier`, `addwaveguide`)|`bottom width` `detail` `first rotation` `first rotation axis` `index` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `poles of bezier curve` `scene view type` `second rotation` `second rotation axis` `sidewall angle` `third rotation` `third rotation axis` `type` `use relative coordinate` `x pos` `y pos` `z max` `z min` `z pos` `z span`|
-|Arc S-bend (`addarcsbend`)|`detail` `end width` `first rotation` `first rotation axis` `index` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `scene view type` `second rotation` `second rotation axis` `start width` `third rotation` `third rotation axis` `type` `use relative coordinate` `x max` `x min` `x pos` `x span` `y pos` `z max` `z min` `z pos` `z span`|
-|Cosine S-bend (`addcosinesbend`)|`detail` `end width` `first rotation` `first rotation axis` `index` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `scene view type` `second rotation` `second rotation axis` `start width` `third rotation` `third rotation axis` `type` `use relative coordinate` `x max` `x min` `x pos` `x span` `y pos` `z max` `z min` `z pos` `z span`|
-|Sine S-bend (`addsinesbend`)|`detail` `end width` `first rotation` `first rotation axis` `index` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `scene view type` `second rotation` `second rotation axis` `start width` `third rotation` `third rotation axis` `type` `use relative coordinate` `x max` `x min` `x pos` `x span` `y pos` `z max` `z min` `z pos` `z span`|
-|Planar Solid (`addplanarsolid`)|`facets` `first rotation` `first rotation axis` `index` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `second rotation` `second rotation axis` `third rotation` `third rotation axis` `type` `use relative coordinate` `vertices` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|Photonic Crystal (`addphotoniccrystal`)|`a` `c` `cells x` `cells y` `cells z` `element type` `lattice type` `name` `type` `use relative coordinate` `x pos` `y pos` `z pos`|
-|Equation (`addequation`, `addcustom`)|`create 3d geometry by` `detail` `equation 1` `equation 2` `equation length units` `first rotation` `first rotation axis` `index` `make nonsymmetric` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `scene view type` `second rotation` `second rotation axis` `third rotation` `third rotation axis` `type` `use relative coordinate` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|Import (`addimportnk`)|`data offset in yee cell` `data x points` `data y points` `data z points` `dx` `dy` `dz` `first rotation` `first rotation axis` `index` `material` `mesh order` `name` `not uniform scaling` `opacity` `override default transparency` `override mesh order` `second rotation` `second rotation axis` `third rotation` `third rotation axis` `type` `use relative coordinate` `x max` `x min` `x pos` `x scale` `x span` `y max` `y min` `y pos` `y scale` `y span` `z max` `z min` `z pos` `z scale` `z span`|
-|Surface (`addsurface`)|`coefficients` `conic` `conic constant` `custom` `detail` `equation` `first rotation` `first rotation axis` `index` `material` `material position` `mesh order` `name` `opacity` `orientation` `override default transparency` `override mesh order` `polynomial` `radius of curvature` `second rotation` `second rotation axis` `set undefined terms to` `surface units` `third rotation` `third rotation axis` `type` `u0` `use relative coordinate` `v0` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span` `zero plane`|
-|2D Rectangle (`add2drect`)|`c` `current flow direction` `enable c` `enable l` `enable r` `first rotation` `first rotation axis` `index` `l` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `r` `scene view type` `second rotation` `second rotation axis` `third rotation` `third rotation axis` `type` `use relative coordinate` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z pos`|
-|2D Polygon (`add2dpolygon`, `add2dpoly`)|`first rotation` `first rotation axis` `index` `material` `mesh order` `name` `opacity` `override default transparency` `override mesh order` `scene view type` `second rotation` `second rotation axis` `third rotation` `third rotation axis` `type` `use relative coordinate` `vertices` `x pos` `y pos` `z pos`|
+### Polygon (`addpoly`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`vertices`|matrix|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Triangle (`addtriangle`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`vertices`|matrix|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Rectangle (`addrect`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Circle (`addcircle`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`detail`|number|-|None|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`radius` (`outer radius (Ring)`)|number|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`span angle` (`theta span (Ring)`)|number|-|None|
+|`start angle` (`theta start (Ring)`)|number|-|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Ellipse (`addellipse`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`detail`|number|-|None|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`make ellipse`|number|-|None|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`radius` (`outer radius (Ring)`)|number|-|None|
+|`radius 2` (`outer radius 2 (Ring)`)|number|-|Set `make ellipse` = `1` first|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`span angle` (`theta span (Ring)`)|number|-|None|
+|`start angle` (`theta start (Ring)`)|number|-|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Sector (`addsector`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`detail`|number|-|None|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`make ellipse`|number|-|None|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`radius` (`outer radius (Ring)`)|number|-|None|
+|`radius 2` (`outer radius 2 (Ring)`)|number|-|Set `make ellipse` = `1` first|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`span angle` (`theta span (Ring)`)|number|-|None|
+|`start angle` (`theta start (Ring)`)|number|-|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Circle Ring (`addcirclering`, `addring`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`detail`|number|-|None|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`radius` (`outer radius (Ring)`)|number|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`span angle` (`theta span (Ring)`)|number|-|None|
+|`start angle` (`theta start (Ring)`)|number|-|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`width`|number|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Ellipse Ring (`addellipsering`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`detail`|number|-|None|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`make ellipse`|number|-|None|
+|`make nonuniform widths`|number|-|None|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`radius` (`outer radius (Ring)`)|number|-|None|
+|`radius 2` (`outer radius 2 (Ring)`)|number|-|Set `make ellipse` = `1` first|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`span angle` (`theta span (Ring)`)|number|-|None|
+|`start angle` (`theta start (Ring)`)|number|-|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`width`|number|-|None|
+|`width 2`|number|-|Set `make nonuniform widths` = `1` first|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Sphere (`addsphere`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`detail`|number|-|None|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`make ellipse`|number|-|None|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`radius` (`outer radius (Ring)`)|number|-|None|
+|`radius 2` (`outer radius 2 (Ring)`)|number|-|Set `make ellipse` = `1` first|
+|`radius 3`|number|-|Set `make ellipse` = `1` first|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x pos` (`x`)|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`z pos` (`z`)|number|-|None|
+
+### Pyramid (`addpyramid`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`bottom x span`|number|-|Available only when `scene view type` is XY or ZX|
+|`bottom y span`|number|-|Available only when `scene view type` is XY or ZY|
+|`bottom z span`|number|-|Available only when `scene view type` is ZY or ZX|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`top x span`|number|-|Available only when `scene view type` is XY or ZX|
+|`top y span`|number|-|Available only when `scene view type` is XY or ZY|
+|`top z span`|number|-|Available only when `scene view type` is ZY or ZX|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Cone (`addcone`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`bottom make ellipse`|number (0/1) or string|-|None|
+|`bottom radius`|number|-|None|
+|`bottom radius 2`|number|-|Set `bottom make ellipse` = `1` first|
+|`detail`|number|-|None|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`top make ellipse`|number (0/1) or string|-|None|
+|`top radius`|number|-|None|
+|`top radius 2`|number|-|Set `top make ellipse` = `1` first|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Linear Waveguide (`addlinearwaveguide`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`end width`|number|-|None|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`start width`|number|-|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Arc Waveguide (`addarcwaveguide`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`detail`|number|-|None|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`make ellipse`|number|-|None|
+|`make nonuniform widths`|number|-|None|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`radius` (`outer radius (Ring)`)|number|-|None|
+|`radius 2` (`outer radius 2 (Ring)`)|number|-|Set `make ellipse` = `1` first|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`span angle` (`theta span (Ring)`)|number|-|None|
+|`start angle` (`theta start (Ring)`)|number|-|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`width`|number|-|None|
+|`width 2`|number|-|Set `make nonuniform widths` = `1` first|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Linear Taper (`addlineartaper`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`end width`|number|-|None|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`start width`|number|-|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Sidewall Linear (`addsidewalllinear`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`bottom width` (`base width`)|number|-|None|
+|`center end x`|number|-|Available only when `scene view type` is XY|
+|`center end y`|number|-|Available only when `scene view type` is ZY|
+|`center end z`|number|-|Available only when `scene view type` is ZX|
+|`center start x`|number|-|Available only when `scene view type` is XY|
+|`center start y`|number|-|Available only when `scene view type` is ZY|
+|`center start z`|number|-|Available only when `scene view type` is ZX|
+|`center x pos`|number|-|Available only when `scene view type` is ZX|
+|`center y pos`|number|-|Available only when `scene view type` is XY|
+|`center z pos`|number|-|Available only when `scene view type` is ZY|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`sidewall angle` (`base angle`)|number|-|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Sidewall Arc (`addsidewallarc`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`bottom width` (`base width`)|number|-|None|
+|`detail`|number|-|None|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`radius` (`outer radius (Ring)`)|number|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`sidewall angle` (`base angle`)|number|-|None|
+|`span angle` (`theta span (Ring)`)|number|-|None|
+|`start angle` (`theta start (Ring)`)|number|-|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Sidewall Bezier (`addsidewallbezier`, `addwaveguide`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`bottom width` (`base width`)|number|-|None|
+|`detail`|number|-|None|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`poles of bezier curve` (`poles`)|matrix|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`sidewall angle` (`base angle`)|number|-|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Arc S-bend (`addarcsbend`, `addtaperedarcsbend`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`detail`|number|-|None|
+|`end width`|number|-|None|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`start width`|number|-|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Cosine S-bend (`addcosinesbend`, `addtaperedcosinesbend`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`detail`|number|-|None|
+|`end width`|number|-|None|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`start width`|number|-|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Sine S-bend (`addsinesbend`, `addtaperedsinesbend`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`detail`|number|-|None|
+|`end width`|number|-|None|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`start width`|number|-|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Planar Solid (`addplanarsolid`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`facets`|matrix|-|Set `vertices` first|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`vertices`|matrix|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Photonic Crystal (`addphotoniccrystal`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`a`|number|-|None|
+|`alpha`|number|-|None|
+|`b`|number|-|None|
+|`beta`|number|-|None|
+|`c`|number|-|None|
+|`cells x`|number|-|None|
+|`cells y`|number|-|None|
+|`cells z`|number|-|None|
+|`element type`|choice|`"polygon" (1), "rectangle" (2), "triangle" (3), "ellipse" (4), "circle" (5), "sector" (6), "sphere" (7), "linear waveguide" (8), "linear taper" (9), "circle ring" (10), "ellipse ring" (11), "arc waveguide" (12), "pyramid" (13), "cone" (14), "sidewall linear" (15), "sidewall arc" (16), "sidewall bezier" (17), "equation" (18), "2d polygon" (19), "2d rectangle" (20)`|None|
+|`gamma`|number|-|None|
+|`lattice type`|choice|`"square lattice" (1), "hexagonal lattice" (2), "custom lattice" (3)`|None|
+|`name`|string|-|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x pos` (`x`)|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`z pos` (`z`)|number|-|None|
+
+### Equation (`addequation`, `addcustom`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`create 3d geometry by`|choice|`"extrusion" (0), "revolution" (1)`|None|
+|`detail`|number|-|None|
+|`equation 1`|string|-|None|
+|`equation 2`|string|-|Set `create 3d geometry by` = `"extrusion"` and `make nonsymmetric` = `1` first|
+|`equation length units`|choice|`"centimeter(cm)" / "cm" (1), "meter(m)" / "m" (2), "microns(um)" / "um" (3), "millimeter(mm)" / "mm" (4), "nanometers(nm)" / "nm" (5)`|None|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`make nonsymmetric`|number|-|Set `create 3d geometry by` = `"extrusion"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Import (`addimportnk`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`data offset in yee cell`|number (0/1) or string|-|None|
+|`data x points`|read-only|-|Read-only (determined by imported nk data)|
+|`data y points`|read-only|-|Read-only (determined by imported nk data)|
+|`data z points`|read-only|-|Read-only (determined by imported nk data)|
+|`dx`|number (Mesh) / read-only (Import)|-|Read-only (determined by imported nk data)|
+|`dy`|number (Mesh) / read-only (Import)|-|Read-only (determined by imported nk data)|
+|`dz`|number (Mesh) / read-only (Import)|-|Read-only (determined by imported nk data)|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|Available only when no nk data is imported (read-only after import)|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`not uniform scaling`|number (0/1) or string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x scale`|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y scale`|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z scale`|number|-|None|
+|`z span`|number|-|None|
+
+### Surface (`addsurface`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`coefficients`|matrix|-|Set `polynomial` = `1` first|
+|`conic`|number|-|None|
+|`conic constant`|number|-|Set `conic` = `1` first|
+|`custom`|number|-|None|
+|`detail`|number|-|None|
+|`equation`|string|-|Set `custom` = `1` first|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`material position`|choice|`"below surface" (1), "above surface" (2)`|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`orientation`|choice|`"s vs x,y" (1), "s vs x,z" (2), "s vs y,z" (3)`|None|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`polynomial`|number|-|None|
+|`radius of curvature`|number|-|Set `conic` = `1` first|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`set undefined terms to`|choice|`"zero" (1), "maximum" (2)`|None|
+|`surface units`|choice|`"meter(m)" / "m" (1), "microns(um)" / "um" (2), "nanometers(nm)" / "nm" (3)`|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`u0`|number|-|None|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`v0`|number|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+|`zero plane`|choice|`"lower edge" (1), "upper edge" (2)`|None|
+
+### 2D Rectangle (`add2drect`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`c`|number|-|None|
+|`current flow direction`|choice|`"x", "y", "z"`|None|
+|`enable c`|number (0/1)|-|None|
+|`enable l`|number (0/1)|-|None|
+|`enable r`|number (0/1)|-|None|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Read-only (not supported on 2D Rectangle)|
+|`l`|number|-|None|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`r`|number|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|Available only when `scene view type` is XY or ZX|
+|`x min`|number|-|Available only when `scene view type` is XY or ZX|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Available only when `scene view type` is XY or ZX|
+|`y max`|number|-|Available only when `scene view type` is XY or ZY|
+|`y min`|number|-|Available only when `scene view type` is XY or ZY|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Available only when `scene view type` is XY or ZY|
+|`z max`|number|-|Available only when `scene view type` is ZY or ZX|
+|`z min`|number|-|Available only when `scene view type` is ZY or ZX|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Available only when `scene view type` is ZY or ZX|
+
+### 2D Polygon (`add2dpolygon`, `add2dpoly`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Read-only (not supported on 2D Polygon)|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`scene view type`|read-only|-|Read-only (determined by creation view plane)|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`vertices`|matrix|-|None|
+|`x pos` (`x`)|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`z pos` (`z`)|number|-|None|
+
+### General / BRep
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`index`|read-only|-|Set `material` = `"<custom defined dielectric>"` first|
+|`material`|string|-|None|
+|`mesh order`|number|-|Set `override mesh order` = `1` first|
+|`name`|string|-|None|
+|`opacity` (`alpha`)|number|-|Set `override default transparency` = `1` first|
+|`override default transparency` (`override color opacity from material database`)|number|-|None|
+|`override mesh order`|number (0/1) or string|-|None|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
 
 ## Groups
 
-|Object|Return values|
-|:---|:---|
-|Group (`addgroup`)|`name` `type` `use relative coordinate` `x pos` `y pos` `z pos`|
-|Structure Group (`addstructuregroup`)|`first rotation` `first rotation axis` `name` `second rotation` `second rotation axis` `setup script` `third rotation` `third rotation axis` `type` `use relative coordinate` `x pos` `y pos` `z pos`|
-|Assembly Group (`addassemblygroup`)|`mapping` `name` `parameters` `type` `use relative coordinate` `x pos` `y pos` `z pos`|
-|Analysis Group (`addanalysisgroup`)|`analysis script` `name` `setup script` `type` `use relative coordinate` `x pos` `y pos` `z pos`|
+### Group (`addgroup`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`name`|string|-|None|
+|`type`|read-only|-|Read-only|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x pos` (`x`)|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`z pos` (`z`)|number|-|None|
+
+### Structure Group (`addstructuregroup`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`first rotation` (`rotation 1`)|number|-|Set `first rotation axis` != `"none"` first|
+|`first rotation axis` (`first axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`name`|string|-|None|
+|`second rotation` (`rotation 2`)|number|-|Set `second rotation axis` != `"none"` first|
+|`second rotation axis` (`second axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`setup script` (`script`)|string|-|None|
+|`third rotation` (`rotation 3`)|number|-|Set `third rotation axis` != `"none"` first|
+|`third rotation axis` (`third axis`)|choice|`"none" (1), "x" (2), "y" (3), "z" (4)`|None|
+|`type`|read-only|-|Read-only|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x pos` (`x`)|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`z pos` (`z`)|number|-|None|
+
+### Assembly Group (`addassemblygroup`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`mapping`|matrix|-|None|
+|`name`|string|-|None|
+|`parameters`|string list|-|None|
+|`type`|read-only|-|Read-only|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x pos` (`x`)|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`z pos` (`z`)|number|-|None|
+
+### Analysis Group (`addanalysisgroup`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`analysis script`|string|-|None|
+|`name`|string|-|None|
+|`setup script` (`script`)|string|-|None|
+|`type`|read-only|-|Read-only|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x pos` (`x`)|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`z pos` (`z`)|number|-|None|
 
 ## Solvers and mesh
 
-|Object|Return values|
-|:---|:---|
-|FDTD (3D) (`addfdtd`)|`2.5d` `2d` `3d` `accuracy level` `auto scale pml parameters` `auto shutoff maximum threshold` `auto shutoff ratio` `background index` `background material` `bloch kx` `bloch ky` `bloch kz` `boundary conditions x max` `boundary conditions x min` `boundary conditions y max` `boundary conditions y min` `boundary conditions z max` `boundary conditions z min` `dimension` `dt` `early shutoff` `extend structure through pml` `force symmetric x mesh` `force symmetric y mesh` `force symmetric z mesh` `mesh cells per wavelength at x` `mesh cells per wavelength at y` `mesh cells per wavelength at z` `mesh central wavelength` `mesh dx` `mesh dy` `mesh dz` `mesh grading factor x` `mesh grading factor y` `mesh grading factor z` `mesh refinement` `mesh refinement subcells` `mesh type` `mesh wavelength maximum` `mesh wavelength minimum` `mesh wavelength span` `mesh x definition type` `mesh y definition type` `mesh z definition type` `min mesh size` `name` `number of mesh cells cells x` `number of mesh cells cells y` `number of mesh cells cells z` `numerical divergence` `override bandwidth for mesh generation` `per time steps` `pml alpha` `pml alpha polynomial` `pml cells x` `pml cells y` `pml cells z` `pml kappa` `pml polynomial` `pml profile type` `pml sigma` `polarization` `real-time display of slice fields` `sample time` `sample time steps match auto shutoff` `sample type` `save thransient fields sample time` `set simulation bandwidth` `simulation central wavelength` `simulation time` `simulation wavelength maximum` `simulation wavelength minimum` `simulation wavelength span` `snap pec to yee cell boundary` `solver spatial type` `stability factor` `type` `use complex field fdtd` `use geometric volume fraction method for mesh conformal` `using source angle` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|FDTD (2D) (`addfdtd`, `set('dimension','2d')`)|`2.5d` `2d` `3d` `accuracy level` `auto scale pml parameters` `auto shutoff maximum threshold` `auto shutoff ratio` `background index` `background material` `bloch kx` `bloch ky` `bloch kz` `boundary conditions x max` `boundary conditions x min` `boundary conditions y max` `boundary conditions y min` `boundary conditions z max` `boundary conditions z min` `dimension` `dt` `early shutoff` `extend structure through pml` `force symmetric x mesh` `force symmetric y mesh` `force symmetric z mesh` `mesh cells per wavelength at x` `mesh cells per wavelength at y` `mesh cells per wavelength at z` `mesh central wavelength` `mesh dx` `mesh dy` `mesh dz` `mesh grading factor x` `mesh grading factor y` `mesh grading factor z` `mesh refinement` `mesh refinement subcells` `mesh type` `mesh wavelength maximum` `mesh wavelength minimum` `mesh wavelength span` `mesh x definition type` `mesh y definition type` `mesh z definition type` `min mesh size` `name` `number of mesh cells cells x` `number of mesh cells cells y` `number of mesh cells cells z` `numerical divergence` `override bandwidth for mesh generation` `per time steps` `pml alpha` `pml alpha polynomial` `pml cells x` `pml cells y` `pml cells z` `pml kappa` `pml polynomial` `pml profile type` `pml sigma` `polarization` `real-time display of slice fields` `sample time` `sample time steps match auto shutoff` `sample type` `save thransient fields sample time` `set simulation bandwidth` `simulation central wavelength` `simulation time` `simulation wavelength maximum` `simulation wavelength minimum` `simulation wavelength span` `snap pec to yee cell boundary` `solver spatial type` `stability factor` `te` `tm` `type` `use complex field fdtd` `use geometric volume fraction method for mesh conformal` `using source angle` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|FDTD (2.5D) (`addfdtd`, `set('dimension','2.5d')`)|`2.5d` `2d` `3d` `accuracy level` `auto scale pml parameters` `auto shutoff maximum threshold` `auto shutoff ratio` `background index` `background material` `bloch kx` `bloch ky` `bloch kz` `boundary conditions x max` `boundary conditions x min` `boundary conditions y max` `boundary conditions y min` `boundary conditions z max` `boundary conditions z min` `broad bandwidth` `dimension` `dt` `early shutoff` `extend structure through pml` `force symmetric x mesh` `force symmetric y mesh` `force symmetric z mesh` `incident mode` `max coefficients` `mesh cells per wavelength at x` `mesh cells per wavelength at y` `mesh cells per wavelength at z` `mesh central wavelength` `mesh dx` `mesh dy` `mesh dz` `mesh grading factor x` `mesh grading factor y` `mesh grading factor z` `mesh refinement` `mesh refinement subcells` `mesh type` `mesh wavelength maximum` `mesh wavelength minimum` `mesh wavelength span` `mesh x definition type` `mesh y definition type` `mesh z definition type` `min mesh size` `name` `narrow bandwidth` `number of mesh cells cells x` `number of mesh cells cells y` `number of mesh cells cells z` `number of samples` `numerical divergence` `override bandwidth for mesh generation` `per time steps` `pml alpha` `pml alpha polynomial` `pml cells x` `pml cells y` `pml cells z` `pml kappa` `pml polynomial` `pml sigma` `polarization` `real-time display of slice fields` `sample time` `sample time steps` `sample time steps match auto shutoff` `sample type` `save thransient fields sample time` `set simulation bandwidth` `set slab mode wavelength` `simulation central wavelength` `simulation time` `simulation wavelength maximum` `simulation wavelength minimum` `simulation wavelength span` `slab mode wavelength` `slab mode wavelength span` `slab x pos` `slab y pos` `slab z pos` `snap pec to yee cell boundary` `solver spatial type` `stability factor` `te` `test position` `tm` `tolerance` `total modes` `type` `use complex field fdtd` `use geometric volume fraction method for mesh conformal` `using source angle` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|FDFD (2D) (`addfdfd`)|`2.5d` `2d` `3d` `analystic material sampling type` `auto scale pml parameters` `background index` `background material` `bloch kx` `bloch ky` `bloch kz` `boundary conditions x max` `boundary conditions x min` `boundary conditions y max` `boundary conditions y min` `boundary conditions z max` `boundary conditions z min` `dimension` `extend structure through pml` `fit central frequency` `fit central wavelength` `fit frequency maximum` `fit frequency minimum` `fit frequency span` `fit wavelength maximum` `fit wavelength minimum` `fit wavelength span` `force symmetric x mesh` `force symmetric y mesh` `force symmetric z mesh` `frequency` `mesh dx` `mesh dy` `mesh dz` `mesh grading factor x` `mesh grading factor y` `mesh grading factor z` `mesh refinement` `mesh refinement subcells` `mesh x definition type` `mesh y definition type` `mesh z definition type` `min mesh size` `name` `number of mesh cells cells x` `number of mesh cells cells y` `number of mesh cells cells z` `pml alpha` `pml alpha polynomial` `pml cells x` `pml cells y` `pml cells z` `pml kappa` `pml polynomial` `pml profile type` `pml sigma` `polarization` `sampled material sampling type` `solver spatial type` `te` `tm` `type` `use geometric volume fraction method for mesh conformal` `using source angle` `wavelength` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|FDFD (2.5D) (`addfdfd`, `set('dimension','2.5d')`)|`2.5d` `2d` `3d` `analystic material sampling type` `auto scale pml parameters` `background index` `background material` `bloch kx` `bloch ky` `bloch kz` `boundary conditions x max` `boundary conditions x min` `boundary conditions y max` `boundary conditions y min` `boundary conditions z max` `boundary conditions z min` `broad bandwidth` `dimension` `extend structure through pml` `fit central frequency` `fit central wavelength` `fit frequency maximum` `fit frequency minimum` `fit frequency span` `fit wavelength maximum` `fit wavelength minimum` `fit wavelength span` `force symmetric x mesh` `force symmetric y mesh` `force symmetric z mesh` `frequency` `incident mode` `max coefficients` `mesh dx` `mesh dy` `mesh dz` `mesh grading factor x` `mesh grading factor y` `mesh grading factor z` `mesh refinement` `mesh refinement subcells` `mesh x definition type` `mesh y definition type` `mesh z definition type` `min mesh size` `name` `narrow bandwidth` `number of mesh cells cells x` `number of mesh cells cells y` `number of mesh cells cells z` `number of samples` `pml alpha` `pml alpha polynomial` `pml cells x` `pml cells y` `pml cells z` `pml kappa` `pml polynomial` `pml profile type` `pml sigma` `polarization` `sampled material sampling type` `set slab mode wavelength` `slab mode wavelength` `slab x pos` `slab y pos` `slab z pos` `solver spatial type` `te` `test position` `tm` `tolerance` `total modes` `type` `use geometric volume fraction method for mesh conformal` `using source angle` `wavelength` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|FDE (`addfde`)|`add material gain to maximum tolerance gain` `analystic material sampling type` `auto scale pml parameters` `automatically remove pml modes` `background index` `background material` `boundary conditions x max` `boundary conditions x min` `boundary conditions y max` `boundary conditions y min` `boundary conditions z max` `boundary conditions z min` `calculate characteristic impedance` `calculate group index` `center x` `center y` `correct backward propagating modes` `correct backward propagating modes when pml is present` `extend structure through pml` `fit central frequency` `fit central wavelength` `fit frequency maximum` `fit frequency minimum` `fit frequency span` `fit wavelength maximum` `fit wavelength minimum` `fit wavelength span` `force symmetric x mesh` `force symmetric y mesh` `force symmetric z mesh` `fractional wavelength offset for dispersion` `integration shape` `maximum tolerance gain` `mesh dx` `mesh dy` `mesh dz` `mesh grading factor x` `mesh grading factor y` `mesh grading factor z` `mesh refinement` `mesh refinement subcells` `mesh x definition type` `mesh y definition type` `mesh z definition type` `min mesh size` `name` `number of mesh cells cells x` `number of mesh cells cells y` `number of mesh cells cells z` `pml alpha` `pml alpha polynomial` `pml cells x` `pml cells y` `pml cells z` `pml kappa` `pml polynomial` `pml profile type` `pml sigma` `polarization` `radius` `sampled material sampling type` `solver spatial type` `threshold for pml mode removal` `type` `x max` `x min` `x pos` `x span` `x1` `x2` `y max` `y min` `y pos` `y span` `y1` `y2` `z max` `z min` `z pos` `z span` `z1` `z2`|
-|EME (`addeme`)|`add material gain to maximum tolerance gain` `allow custom fde settings` `analystic material sampling type` `auto scale pml parameters` `automatically remove pml modes` `background index` `background material` `boundary conditions x max` `boundary conditions x min` `boundary conditions y max` `boundary conditions y min` `boundary conditions z max` `boundary conditions z min` `calculate group index` `cells` `central wavelength` `correct backward propagating modes` `correct backward propagating modes when pml is present` `display cells` `end cell group` `energy conservation` `extend structure through pml` `fit central frequency` `fit central wavelength` `fit frequency maximum` `fit frequency minimum` `fit frequency span` `fit wavelength maximum` `fit wavelength minimum` `fit wavelength span` `force symmetric x mesh` `force symmetric y mesh` `force symmetric z mesh` `fractional wavelength offset for dispersion` `group spans` `maximum tolerance gain` `mesh dx` `mesh dy` `mesh dz` `mesh grading factor x` `mesh grading factor y` `mesh grading factor z` `mesh refinement` `mesh refinement subcells` `mesh x definition type` `mesh y definition type` `mesh z definition type` `min mesh size` `modes` `name` `number of cell groups` `number of mesh cells cells x` `number of mesh cells cells y` `number of mesh cells cells z` `number of modes` `number of periodic groups` `periods` `pml alpha` `pml alpha polynomial` `pml cells x` `pml cells y` `pml cells z` `pml kappa` `pml polynomial` `pml sigma` `polarization` `sampled material sampling type` `solver spatial type` `start` `start cell group` `stop` `threshold for pml mode removal` `tolerance 1` `tolerance 2` `tolerance 3` `type` `use geometric volume fraction method for mesh conformal` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|RCWA (`addrcwa`)|`angle phi` `angle theta` `background index` `background material` `central frequency` `central wavelength` `effective simulation region max` `effective simulation region span` `fit analytic materials` `fit materials with multi-coefficient model` `fit sampled materials` `frequency span` `incident angle` `incident angle table` `interface absolute positions` `interface position` `interface reference positions` `k vectors domain` `lattice vector angle` `layer repetition` `layer repetition end interface` `layer repetition multiple` `layer repetition start interface` `layer repetition thickness` `materials central frequency` `materials central wavelength` `materials frequency maximum` `materials frequency minimum` `materials frequency span` `materials wavelength maximum` `materials wavelength minimum` `materials wavelength span` `max number k vectors` `max number ku` `max number kv` `maximum frequency` `maximum phi` `maximum theta` `maximum wavelength` `mesh dx` `mesh dy` `mesh dz` `mesh grading factor x` `mesh grading factor y` `mesh grading factor z` `mesh refinement` `mesh type` `mesh x definition type` `mesh y definition type` `mesh z definition type` `min mesh size` `minimum frequency` `minimum phi` `minimum theta` `minimum wavelength` `name` `number of mesh cells cells x` `number of mesh cells cells y` `number of mesh cells cells z` `override materials frequency range` `phi points` `propagation axis` `propagation direction` `report field amplitudes` `report grating orders` `report grating power` `report index` `report mode amplitudes` `report tangent vector field` `simulation region` `theta points` `theta spacing` `type` `use li factorization` `use tangent vector field` `use wavelength spacing` `wavelength points` `wavelength span` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|FDCharge (`addfdcharge`)|`background index` `background material` `dimension` `error control` `iteration limit` `mesh dx` `mesh dy` `mesh dz` `mesh grading factor x` `mesh grading factor y` `mesh grading factor z` `mesh x definition type` `mesh y definition type` `mesh z definition type` `min mesh size` `name` `norm length` `number of mesh cells cells x` `number of mesh cells cells y` `number of mesh cells cells z` `shutter toff` `shutter ton` `shutter tslew` `shuttermode` `solver dimension` `solver mode` `temperature` `timestep` `totaltime` `type` `wavelength` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|Mesh (`addmesh`)|`buffer` `customized mesh type` `dx` `dy` `dz` `equivalent index x` `equivalent index y` `equivalent index z` `geometry type` `name` `override x-axis mesh` `override y-axis mesh` `override z-axis mesh` `structure` `type` `use relative coordinate` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
+### FDTD (3D) (`addfdtd`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`2.5d`|number (0/1) or string|-|None|
+|`2d`|number (0/1) or string|-|None|
+|`3d`|number (0/1) or string|-|None|
+|`accuracy level`|number|-|Set `mesh type` = `"auto nonuniform"` first|
+|`auto scale pml parameters`|number (0/1) or string|-|None|
+|`auto shutoff maximum threshold`|number|-|Set `numerical divergence` = `1` first|
+|`auto shutoff ratio`|number|-|Set `early shutoff` = `1` first|
+|`background index`|number|-|Set `background material` = `"<custom defined dielectric>"` first|
+|`background material`|string|-|None|
+|`bloch kx`|number|-|Set at least one boundary condition (`boundary conditions x/y/z min/max`) = `"Bloch"` and `using source angle` = `0` first|
+|`bloch ky`|number|-|Set at least one boundary condition (`boundary conditions x/y/z min/max`) = `"Bloch"` and `using source angle` = `0` first|
+|`bloch kz`|number|-|Set at least one boundary condition (`boundary conditions x/y/z min/max`) = `"Bloch"` and `using source angle` = `0` first|
+|`boundary conditions x max` (`bct x max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions x min` (`bct x min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions y max` (`bct y max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions y min` (`bct y min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions z max` (`bct z max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions z min` (`bct z min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`dimension`|choice|`"2d" (0), "3d" (1), "2.5d" (25)`|None|
+|`dt`|read-only|-|Read-only (automatically computed from mesh and `stability factor`)|
+|`early shutoff`|number|-|None|
+|`extend structure through pml`|number (0/1) or string|-|None|
+|`force symmetric x mesh`|number (0/1) or string|-|None|
+|`force symmetric y mesh`|number (0/1) or string|-|None|
+|`force symmetric z mesh`|number (0/1) or string|-|None|
+|`mesh cells per wavelength at x`|number|-|Set `mesh type` = `"semi-auto nonuniform"` and `mesh x definition type` = `"mesh cells per wavelength"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh cells per wavelength at y`|number|-|Set `mesh type` = `"semi-auto nonuniform"` and `mesh y definition type` = `"mesh cells per wavelength"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh cells per wavelength at z`|number|-|Set `mesh type` = `"semi-auto nonuniform"` and `mesh z definition type` = `"mesh cells per wavelength"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh central wavelength`|number|-|Set `override bandwidth for mesh generation` = `1` first|
+|`mesh dx`|number|-|Set `mesh type` != `"auto nonuniform"` and `mesh x definition type` = `"mesh size"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh dy`|number|-|Set `mesh type` != `"auto nonuniform"` and `mesh y definition type` = `"mesh size"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh dz`|number|-|Set `mesh type` != `"auto nonuniform"` and `mesh z definition type` = `"mesh size"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh grading factor x`|number|-|Set `mesh type` != `"auto nonuniform"` and `mesh x definition type` != `"number of mesh cells"` first|
+|`mesh grading factor y`|number|-|Set `mesh type` != `"auto nonuniform"` and `mesh y definition type` != `"number of mesh cells"` first|
+|`mesh grading factor z`|number|-|Set `mesh type` != `"auto nonuniform"` and `mesh z definition type` != `"number of mesh cells"` first|
+|`mesh refinement`|choice|`"staircase" (1), "conformal variant vp-ep 0" (2), "conformal variant vp-ep 1" (3), "conformal variant v-ep" (4), "conformal variant yu mittra 1" (5), "conformal variant yu mittra 2" (6)`|None|
+|`mesh refinement subcells`|number|-|None|
+|`mesh type`|choice|`"auto nonuniform" (1), "semi-auto nonuniform" (2), "uniform" (3)`|None|
+|`mesh wavelength maximum`|number|-|Set `override bandwidth for mesh generation` = `1` first|
+|`mesh wavelength minimum`|number|-|Set `override bandwidth for mesh generation` = `1` first|
+|`mesh wavelength span`|number|-|Set `override bandwidth for mesh generation` = `1` first|
+|`mesh x definition type`|choice|`"mesh size" (1), "number of mesh cells" (2), "number cells per wavelength" (3)`|None|
+|`mesh y definition type`|choice|`"mesh size" (1), "number of mesh cells" (2), "number cells per wavelength" (3)`|None|
+|`mesh z definition type`|choice|`"mesh size" (1), "number of mesh cells" (2), "number cells per wavelength" (3)`|None|
+|`min mesh size`|number|-|None|
+|`name`|string|-|Read-only|
+|`number of mesh cells cells x`|number|-|Set `mesh x definition type` = `"number of mesh cells"` first|
+|`number of mesh cells cells y`|number|-|Set `mesh y definition type` = `"number of mesh cells"` first|
+|`number of mesh cells cells z`|number|-|Set `mesh z definition type` = `"number of mesh cells"` first|
+|`numerical divergence`|number|-|None|
+|`override bandwidth for mesh generation`|number (0/1) or string|-|None|
+|`per time steps`|number|-|None|
+|`pml alpha`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml alpha polynomial`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml cells x`|number|-|Set `boundary conditions x min` or `boundary conditions x max` = `"PML"` first|
+|`pml cells y`|number|-|Set `boundary conditions y min` or `boundary conditions y max` = `"PML"` first|
+|`pml cells z`|number|-|Set `boundary conditions z min` or `boundary conditions z max` = `"PML"` first|
+|`pml kappa`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml polynomial`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml profile type`|choice|`"standard" (0), "stabilized" (1), "custom" (2)`|None|
+|`pml sigma`|number|-|Set `pml profile type` = `"custom"` first|
+|`polarization`|choice|`"te" (1), "tm" (2)`|Set `dimension` != `"3d"` first|
+|`real-time display of slice fields`|number (0/1) or string|-|None|
+|`sample time`|number|-|Set `real-time display of slice fields` = `1` and `sample type` = `"time"` first|
+|`sample time steps`|number|-|Set `real-time display of slice fields` = `1` first|
+|`sample time steps match auto shutoff`|number (0/1) or string|-|Set `real-time display of slice fields` = `1` first|
+|`sample type`|choice|`"step" (1), "time" (2)`|Set `real-time display of slice fields` = `1` first|
+|`save thransient fields sample time`|number (0/1) or string|-|None|
+|`set simulation bandwidth`|number (0/1) or string|-|None|
+|`simulation central wavelength`|number|-|Set `override bandwidth for mesh generation` = `1` first|
+|`simulation time`|number|-|None|
+|`simulation wavelength maximum`|number|-|Set `set simulation bandwidth` = `1` first|
+|`simulation wavelength minimum`|number|-|Set `set simulation bandwidth` = `1` first|
+|`simulation wavelength span`|number|-|Set `set simulation bandwidth` = `1` first|
+|`snap pec to yee cell boundary`|number (0/1) or string|-|None|
+|`solver spatial type`|choice|`"2d x normal" (1), "2d y normal" (2), "2d z normal" (3)`|Set `dimension` != `"3d"` first|
+|`stability factor`|number|-|None|
+|`type`|read-only|-|Read-only|
+|`use complex field fdtd`|number (0/1) or string|-|None|
+|`use geometric volume fraction method for mesh conformal`|number (0/1) or string|-|None|
+|`using source angle`|number|-|Set at least one boundary condition (`boundary conditions x/y/z min/max`) = `"Bloch"` first|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### FDTD (2D) (`addfdtd`, `set('dimension','2d')`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`2.5d`|number (0/1) or string|-|None|
+|`2d`|number (0/1) or string|-|None|
+|`3d`|number (0/1) or string|-|None|
+|`accuracy level`|number|-|Set `mesh type` = `"auto nonuniform"` first|
+|`auto scale pml parameters`|number (0/1) or string|-|None|
+|`auto shutoff maximum threshold`|number|-|Set `numerical divergence` = `1` first|
+|`auto shutoff ratio`|number|-|Set `early shutoff` = `1` first|
+|`background index`|number|-|Set `background material` = `"<custom defined dielectric>"` first|
+|`background material`|string|-|None|
+|`bloch kx`|number|-|Set `solver spatial type` != `"2d x normal"`, at least one active boundary condition = `"Bloch"`, and `using source angle` = `0` first|
+|`bloch ky`|number|-|Set `solver spatial type` != `"2d y normal"`, at least one active boundary condition = `"Bloch"`, and `using source angle` = `0` first|
+|`bloch kz`|number|-|Set `solver spatial type` != `"2d z normal"`, at least one active boundary condition = `"Bloch"`, and `using source angle` = `0` first|
+|`boundary conditions x max` (`bct x max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|Set `solver spatial type` != `"2d x normal"` first|
+|`boundary conditions x min` (`bct x min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|Set `solver spatial type` != `"2d x normal"` first|
+|`boundary conditions y max` (`bct y max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|Set `solver spatial type` != `"2d y normal"` first|
+|`boundary conditions y min` (`bct y min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|Set `solver spatial type` != `"2d y normal"` first|
+|`boundary conditions z max` (`bct z max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|Set `solver spatial type` != `"2d z normal"` first|
+|`boundary conditions z min` (`bct z min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|Set `solver spatial type` != `"2d z normal"` first|
+|`dimension`|choice|`"2d" (0), "3d" (1), "2.5d" (25)`|None|
+|`dt`|read-only|-|Read-only (automatically computed from mesh and `stability factor`)|
+|`early shutoff`|number|-|None|
+|`extend structure through pml`|number (0/1) or string|-|None|
+|`force symmetric x mesh`|number (0/1) or string|-|Set `solver spatial type` != `"2d x normal"` first|
+|`force symmetric y mesh`|number (0/1) or string|-|Set `solver spatial type` != `"2d y normal"` first|
+|`force symmetric z mesh`|number (0/1) or string|-|Set `solver spatial type` != `"2d z normal"` first|
+|`mesh cells per wavelength at x`|number|-|Set `solver spatial type` != `"2d x normal"`, `mesh type` = `"semi-auto nonuniform"`, and `mesh x definition type` = `"mesh cells per wavelength"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh cells per wavelength at y`|number|-|Set `solver spatial type` != `"2d y normal"`, `mesh type` = `"semi-auto nonuniform"`, and `mesh y definition type` = `"mesh cells per wavelength"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh cells per wavelength at z`|number|-|Set `solver spatial type` != `"2d z normal"`, `mesh type` = `"semi-auto nonuniform"`, and `mesh z definition type` = `"mesh cells per wavelength"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh central wavelength`|number|-|Set `override bandwidth for mesh generation` = `1` first|
+|`mesh dx`|number|-|Set `solver spatial type` != `"2d x normal"`, `mesh type` != `"auto nonuniform"`, and `mesh x definition type` = `"mesh size"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh dy`|number|-|Set `solver spatial type` != `"2d y normal"`, `mesh type` != `"auto nonuniform"`, and `mesh y definition type` = `"mesh size"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh dz`|number|-|Set `solver spatial type` != `"2d z normal"`, `mesh type` != `"auto nonuniform"`, and `mesh z definition type` = `"mesh size"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh grading factor x`|number|-|Set `solver spatial type` != `"2d x normal"`, `mesh type` != `"auto nonuniform"`, and `mesh x definition type` != `"number of mesh cells"` first|
+|`mesh grading factor y`|number|-|Set `solver spatial type` != `"2d y normal"`, `mesh type` != `"auto nonuniform"`, and `mesh y definition type` != `"number of mesh cells"` first|
+|`mesh grading factor z`|number|-|Set `solver spatial type` != `"2d z normal"`, `mesh type` != `"auto nonuniform"`, and `mesh z definition type` != `"number of mesh cells"` first|
+|`mesh refinement`|choice|`"staircase" (1), "conformal variant vp-ep 0" (2), "conformal variant vp-ep 1" (3), "conformal variant v-ep" (4), "conformal variant yu mittra 1" (5), "conformal variant yu mittra 2" (6)`|None|
+|`mesh refinement subcells`|number|-|None|
+|`mesh type`|choice|`"auto nonuniform" (1), "semi-auto nonuniform" (2), "uniform" (3)`|None|
+|`mesh wavelength maximum`|number|-|Set `override bandwidth for mesh generation` = `1` first|
+|`mesh wavelength minimum`|number|-|Set `override bandwidth for mesh generation` = `1` first|
+|`mesh wavelength span`|number|-|Set `override bandwidth for mesh generation` = `1` first|
+|`mesh x definition type`|choice|`"mesh size" (1), "number of mesh cells" (2), "number cells per wavelength" (3)`|Set `solver spatial type` != `"2d x normal"` first|
+|`mesh y definition type`|choice|`"mesh size" (1), "number of mesh cells" (2), "number cells per wavelength" (3)`|Set `solver spatial type` != `"2d y normal"` first|
+|`mesh z definition type`|choice|`"mesh size" (1), "number of mesh cells" (2), "number cells per wavelength" (3)`|Set `solver spatial type` != `"2d z normal"` first|
+|`min mesh size`|number|-|None|
+|`name`|string|-|Read-only|
+|`number of mesh cells cells x`|number|-|Set `solver spatial type` != `"2d x normal"` and `mesh x definition type` = `"number of mesh cells"` first|
+|`number of mesh cells cells y`|number|-|Set `solver spatial type` != `"2d y normal"` and `mesh y definition type` = `"number of mesh cells"` first|
+|`number of mesh cells cells z`|number|-|Set `solver spatial type` != `"2d z normal"` and `mesh z definition type` = `"number of mesh cells"` first|
+|`numerical divergence`|number|-|None|
+|`override bandwidth for mesh generation`|number (0/1) or string|-|None|
+|`per time steps`|number|-|None|
+|`pml alpha`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml alpha polynomial`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml cells x`|number|-|Set `solver spatial type` != `"2d x normal"` and `boundary conditions x min` or `boundary conditions x max` = `"PML"` first|
+|`pml cells y`|number|-|Set `solver spatial type` != `"2d y normal"` and `boundary conditions y min` or `boundary conditions y max` = `"PML"` first|
+|`pml cells z`|number|-|Set `solver spatial type` != `"2d z normal"` and `boundary conditions z min` or `boundary conditions z max` = `"PML"` first|
+|`pml kappa`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml polynomial`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml profile type`|choice|`"standard" (0), "stabilized" (1), "custom" (2)`|None|
+|`pml sigma`|number|-|Set `pml profile type` = `"custom"` first|
+|`polarization`|choice|`"te" (1), "tm" (2)`|Set `dimension` != `"3d"` first|
+|`real-time display of slice fields`|number (0/1) or string|-|None|
+|`sample time`|number|-|Set `real-time display of slice fields` = `1` and `sample type` = `"time"` first|
+|`sample time steps`|number|-|Set `real-time display of slice fields` = `1` first|
+|`sample time steps match auto shutoff`|number (0/1) or string|-|Set `real-time display of slice fields` = `1` first|
+|`sample type`|choice|`"step" (1), "time" (2)`|Set `real-time display of slice fields` = `1` first|
+|`save thransient fields sample time`|number (0/1) or string|-|None|
+|`set simulation bandwidth`|number (0/1) or string|-|None|
+|`simulation central wavelength`|number|-|Set `override bandwidth for mesh generation` = `1` first|
+|`simulation time`|number|-|None|
+|`simulation wavelength maximum`|number|-|Set `set simulation bandwidth` = `1` first|
+|`simulation wavelength minimum`|number|-|Set `set simulation bandwidth` = `1` first|
+|`simulation wavelength span`|number|-|Set `set simulation bandwidth` = `1` first|
+|`snap pec to yee cell boundary`|number (0/1) or string|-|None|
+|`solver spatial type`|choice|`"2d x normal" (1), "2d y normal" (2), "2d z normal" (3)`|Set `dimension` != `"3d"` first|
+|`stability factor`|number|-|None|
+|`te`|number (0/1) or string|-|Set `dimension` != `"3d"` first|
+|`tm`|number (0/1) or string|-|Set `dimension` != `"3d"` first|
+|`type`|read-only|-|Read-only|
+|`use complex field fdtd`|number (0/1) or string|-|None|
+|`use geometric volume fraction method for mesh conformal`|number (0/1) or string|-|None|
+|`using source angle`|number|-|Set at least one active boundary condition = `"Bloch"` first|
+|`x max`|number|-|Set `solver spatial type` != `"2d x normal"` first|
+|`x min`|number|-|Set `solver spatial type` != `"2d x normal"` first|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Set `solver spatial type` != `"2d x normal"` first|
+|`y max`|number|-|Set `solver spatial type` != `"2d y normal"` first|
+|`y min`|number|-|Set `solver spatial type` != `"2d y normal"` first|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Set `solver spatial type` != `"2d y normal"` first|
+|`z max`|number|-|Set `solver spatial type` != `"2d z normal"` first|
+|`z min`|number|-|Set `solver spatial type` != `"2d z normal"` first|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Set `solver spatial type` != `"2d z normal"` first|
+
+### FDTD (2.5D) (`addfdtd`, `set('dimension','2.5d')`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`2.5d`|number (0/1) or string|-|None|
+|`2d`|number (0/1) or string|-|None|
+|`3d`|number (0/1) or string|-|None|
+|`accuracy level`|number|-|Set `mesh type` = `"auto nonuniform"` first|
+|`auto scale pml parameters`|number (0/1) or string|-|None|
+|`auto shutoff maximum threshold`|number|-|Set `numerical divergence` = `1` first|
+|`auto shutoff ratio`|number|-|Set `early shutoff` = `1` first|
+|`background index`|number|-|Set `background material` = `"<custom defined dielectric>"` first|
+|`background material`|string|-|None|
+|`bloch kx`|number|-|Set at least one boundary condition (`boundary conditions x/y/z min/max`) = `"Bloch"` and `using source angle` = `0` first|
+|`bloch ky`|number|-|Set at least one boundary condition (`boundary conditions x/y/z min/max`) = `"Bloch"` and `using source angle` = `0` first|
+|`bloch kz`|number|-|Set at least one boundary condition (`boundary conditions x/y/z min/max`) = `"Bloch"` and `using source angle` = `0` first|
+|`boundary conditions x max` (`bct x max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions x min` (`bct x min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions y max` (`bct y max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions y min` (`bct y min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions z max` (`bct z max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions z min` (`bct z min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`broad bandwidth`|number (0/1) or string|-|Set `dimension` = `"2.5d"` first|
+|`dimension`|choice|`"2d" (0), "3d" (1), "2.5d" (25)`|None|
+|`dt`|read-only|-|Read-only (automatically computed from mesh and `stability factor`)|
+|`early shutoff`|number|-|None|
+|`extend structure through pml`|number (0/1) or string|-|None|
+|`force symmetric x mesh`|number (0/1) or string|-|None|
+|`force symmetric y mesh`|number (0/1) or string|-|None|
+|`force symmetric z mesh`|number (0/1) or string|-|None|
+|`incident mode`|number|-|Set `dimension` = `"2.5d"` first|
+|`max coefficients`|number|-|Set `dimension` = `"2.5d"` and `broad bandwidth` = `1` first|
+|`mesh cells per wavelength at x`|number|-|Set `mesh type` = `"semi-auto nonuniform"` and `mesh x definition type` = `"mesh cells per wavelength"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh cells per wavelength at y`|number|-|Set `mesh type` = `"semi-auto nonuniform"` and `mesh y definition type` = `"mesh cells per wavelength"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh cells per wavelength at z`|number|-|Set `mesh type` = `"semi-auto nonuniform"` and `mesh z definition type` = `"mesh cells per wavelength"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh central wavelength`|number|-|Set `override bandwidth for mesh generation` = `1` first|
+|`mesh dx`|number|-|Set `mesh type` != `"auto nonuniform"` and `mesh x definition type` = `"mesh size"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh dy`|number|-|Set `mesh type` != `"auto nonuniform"` and `mesh y definition type` = `"mesh size"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh dz`|number|-|Set `mesh type` != `"auto nonuniform"` and `mesh z definition type` = `"mesh size"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh grading factor x`|number|-|Set `mesh type` != `"auto nonuniform"` and `mesh x definition type` != `"number of mesh cells"` first|
+|`mesh grading factor y`|number|-|Set `mesh type` != `"auto nonuniform"` and `mesh y definition type` != `"number of mesh cells"` first|
+|`mesh grading factor z`|number|-|Set `mesh type` != `"auto nonuniform"` and `mesh z definition type` != `"number of mesh cells"` first|
+|`mesh refinement`|choice|`"staircase" (1), "conformal variant vp-ep 0" (2), "conformal variant vp-ep 1" (3), "conformal variant v-ep" (4), "conformal variant yu mittra 1" (5), "conformal variant yu mittra 2" (6)`|None|
+|`mesh refinement subcells`|number|-|None|
+|`mesh type`|choice|`"auto nonuniform" (1), "semi-auto nonuniform" (2), "uniform" (3)`|None|
+|`mesh wavelength maximum`|number|-|Set `override bandwidth for mesh generation` = `1` first|
+|`mesh wavelength minimum`|number|-|Set `override bandwidth for mesh generation` = `1` first|
+|`mesh wavelength span`|number|-|Set `override bandwidth for mesh generation` = `1` first|
+|`mesh x definition type`|choice|`"mesh size" (1), "number of mesh cells" (2), "number cells per wavelength" (3)`|None|
+|`mesh y definition type`|choice|`"mesh size" (1), "number of mesh cells" (2), "number cells per wavelength" (3)`|None|
+|`mesh z definition type`|choice|`"mesh size" (1), "number of mesh cells" (2), "number cells per wavelength" (3)`|None|
+|`min mesh size`|number|-|None|
+|`name`|string|-|Read-only|
+|`narrow bandwidth`|number (0/1) or string|-|Set `dimension` = `"2.5d"` first|
+|`number of mesh cells cells x`|number|-|Set `mesh x definition type` = `"number of mesh cells"` first|
+|`number of mesh cells cells y`|number|-|Set `mesh y definition type` = `"number of mesh cells"` first|
+|`number of mesh cells cells z`|number|-|Set `mesh z definition type` = `"number of mesh cells"` first|
+|`number of samples`|number|-|Set `dimension` = `"2.5d"` and `broad bandwidth` = `1` first|
+|`numerical divergence`|number|-|None|
+|`override bandwidth for mesh generation`|number (0/1) or string|-|None|
+|`per time steps`|number|-|None|
+|`pml alpha`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml alpha polynomial`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml cells x`|number|-|Set `boundary conditions x min` or `boundary conditions x max` = `"PML"` first|
+|`pml cells y`|number|-|Set `boundary conditions y min` or `boundary conditions y max` = `"PML"` first|
+|`pml cells z`|number|-|Set `boundary conditions z min` or `boundary conditions z max` = `"PML"` first|
+|`pml kappa`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml polynomial`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml profile type`|choice|`"standard" (0), "stabilized" (1), "custom" (2)`|None|
+|`pml sigma`|number|-|Set `pml profile type` = `"custom"` first|
+|`polarization`|choice|`"te" (1), "tm" (2)`|Set `dimension` != `"3d"` first|
+|`real-time display of slice fields`|number (0/1) or string|-|None|
+|`sample time`|number|-|Set `real-time display of slice fields` = `1` and `sample type` = `"time"` first|
+|`sample time steps`|number|-|Set `real-time display of slice fields` = `1` first|
+|`sample time steps match auto shutoff`|number (0/1) or string|-|Set `real-time display of slice fields` = `1` first|
+|`sample type`|choice|`"step" (1), "time" (2)`|Set `real-time display of slice fields` = `1` first|
+|`save thransient fields sample time`|number (0/1) or string|-|None|
+|`set simulation bandwidth`|number (0/1) or string|-|None|
+|`set slab mode wavelength`|number (0/1) or string|-|Set `dimension` = `"2.5d"` first|
+|`simulation central wavelength`|number|-|Set `override bandwidth for mesh generation` = `1` first|
+|`simulation time`|number|-|None|
+|`simulation wavelength maximum`|number|-|Set `set simulation bandwidth` = `1` first|
+|`simulation wavelength minimum`|number|-|Set `set simulation bandwidth` = `1` first|
+|`simulation wavelength span`|number|-|Set `set simulation bandwidth` = `1` first|
+|`slab mode wavelength`|number|-|Set `dimension` = `"2.5d"` and `set slab mode wavelength` = `1` first|
+|`slab mode wavelength span`|number|-|Set `dimension` = `"2.5d"` and `set slab mode wavelength` = `1` first|
+|`slab x pos`|number|-|Set `dimension` = `"2.5d"` first|
+|`slab y pos`|number|-|Set `dimension` = `"2.5d"` first|
+|`slab z pos`|number|-|Set `dimension` = `"2.5d"` first|
+|`snap pec to yee cell boundary`|number (0/1) or string|-|None|
+|`solver spatial type`|choice|`"2d x normal" (1), "2d y normal" (2), "2d z normal" (3)`|Set `dimension` != `"3d"` first|
+|`stability factor`|number|-|None|
+|`te`|number (0/1) or string|-|Set `dimension` != `"3d"` first|
+|`test position`|matrix|-|Set `dimension` = `"2.5d"` first|
+|`tm`|number (0/1) or string|-|Set `dimension` != `"3d"` first|
+|`tolerance`|number|-|Set `dimension` = `"2.5d"` and `broad bandwidth` = `1` first|
+|`total modes`|number|-|Set `dimension` = `"2.5d"` first|
+|`type`|read-only|-|Read-only|
+|`use complex field fdtd`|number (0/1) or string|-|None|
+|`use geometric volume fraction method for mesh conformal`|number (0/1) or string|-|None|
+|`using source angle`|number|-|Set at least one boundary condition (`boundary conditions x/y/z min/max`) = `"Bloch"` first|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### FDFD (2D) (`addfdfd`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`2.5d`|number (0/1) or string|-|None|
+|`2d`|number (0/1) or string|-|None|
+|`3d`|number (0/1) or string|-|Read-only (FDFD does not support 3D)|
+|`analystic material sampling type`|choice|`"analytic model" (1), "fit model" (2)`|None|
+|`auto scale pml parameters`|number (0/1) or string|-|None|
+|`background index`|number|-|Set `background material` = `"<custom defined dielectric>"` first|
+|`background material`|string|-|None|
+|`bloch kx`|number|-|Set `solver spatial type` != `"2d x normal"`, at least one active boundary condition = `"Bloch"`, and `using source angle` = `0` first|
+|`bloch ky`|number|-|Set `solver spatial type` != `"2d y normal"`, at least one active boundary condition = `"Bloch"`, and `using source angle` = `0` first|
+|`bloch kz`|number|-|Set `solver spatial type` != `"2d z normal"`, at least one active boundary condition = `"Bloch"`, and `using source angle` = `0` first|
+|`boundary conditions x max` (`bct x max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|Set `solver spatial type` != `"2d x normal"` first|
+|`boundary conditions x min` (`bct x min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|Set `solver spatial type` != `"2d x normal"` first|
+|`boundary conditions y max` (`bct y max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|Set `solver spatial type` != `"2d y normal"` first|
+|`boundary conditions y min` (`bct y min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|Set `solver spatial type` != `"2d y normal"` first|
+|`boundary conditions z max` (`bct z max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|Set `solver spatial type` != `"2d z normal"` first|
+|`boundary conditions z min` (`bct z min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|Set `solver spatial type` != `"2d z normal"` first|
+|`dimension`|choice|`"2d" (0), "2.5d" (25)`|None|
+|`extend structure through pml`|number (0/1) or string|-|None|
+|`fit central frequency`|number|-|None|
+|`fit central wavelength`|number|-|None|
+|`fit frequency maximum`|number|-|None|
+|`fit frequency minimum`|number|-|None|
+|`fit frequency span`|number|-|None|
+|`fit wavelength maximum`|number|-|None|
+|`fit wavelength minimum`|number|-|None|
+|`fit wavelength span`|number|-|None|
+|`force symmetric x mesh`|number (0/1) or string|-|Set `solver spatial type` != `"2d x normal"` first|
+|`force symmetric y mesh`|number (0/1) or string|-|Set `solver spatial type` != `"2d y normal"` first|
+|`force symmetric z mesh`|number (0/1) or string|-|Set `solver spatial type` != `"2d z normal"` first|
+|`frequency`|number|-|None|
+|`mesh dx`|number|-|Set `solver spatial type` != `"2d x normal"` and `mesh x definition type` = `"mesh size"` first|
+|`mesh dy`|number|-|Set `solver spatial type` != `"2d y normal"` and `mesh y definition type` = `"mesh size"` first|
+|`mesh dz`|number|-|Set `solver spatial type` != `"2d z normal"` and `mesh z definition type` = `"mesh size"` first|
+|`mesh grading factor x`|number|-|Set `solver spatial type` != `"2d x normal"` first|
+|`mesh grading factor y`|number|-|Set `solver spatial type` != `"2d y normal"` first|
+|`mesh grading factor z`|number|-|Set `solver spatial type` != `"2d z normal"` first|
+|`mesh refinement`|choice|`"staircase" (1), "conformal variant vp-ep 0" (2), "conformal variant vp-ep 1" (3), "conformal variant v-ep" (4), "conformal variant yu mittra 1" (5), "conformal variant yu mittra 2" (6)`|None|
+|`mesh refinement subcells`|number|-|None|
+|`mesh x definition type`|choice|`"mesh size" (1), "number of mesh cells" (2)`|Set `solver spatial type` != `"2d x normal"` first|
+|`mesh y definition type`|choice|`"mesh size" (1), "number of mesh cells" (2)`|Set `solver spatial type` != `"2d y normal"` first|
+|`mesh z definition type`|choice|`"mesh size" (1), "number of mesh cells" (2)`|Set `solver spatial type` != `"2d z normal"` first|
+|`min mesh size`|number|-|None|
+|`name`|string|-|Read-only|
+|`number of mesh cells cells x`|number|-|Set `solver spatial type` != `"2d x normal"` and `mesh x definition type` = `"number of mesh cells"` first|
+|`number of mesh cells cells y`|number|-|Set `solver spatial type` != `"2d y normal"` and `mesh y definition type` = `"number of mesh cells"` first|
+|`number of mesh cells cells z`|number|-|Set `solver spatial type` != `"2d z normal"` and `mesh z definition type` = `"number of mesh cells"` first|
+|`pml alpha`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml alpha polynomial`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml cells x`|number|-|Set `solver spatial type` != `"2d x normal"` and `boundary conditions x min` or `boundary conditions x max` = `"PML"` first|
+|`pml cells y`|number|-|Set `solver spatial type` != `"2d y normal"` and `boundary conditions y min` or `boundary conditions y max` = `"PML"` first|
+|`pml cells z`|number|-|Set `solver spatial type` != `"2d z normal"` and `boundary conditions z min` or `boundary conditions z max` = `"PML"` first|
+|`pml kappa`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml polynomial`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml profile type`|choice|`"standard" (0), "stabilized" (1), "custom" (2)`|None|
+|`pml sigma`|number|-|Set `pml profile type` = `"custom"` first|
+|`polarization`|choice|`"te" (1), "tm" (2)`|None|
+|`sampled material sampling type`|choice|`"linear interpolation" (1), "fit model" (2)`|None|
+|`solver spatial type`|choice|`"2d x normal" (1), "2d y normal" (2), "2d z normal" (3)`|None|
+|`te`|number (0/1) or string|-|None|
+|`tm`|number (0/1) or string|-|None|
+|`type`|read-only|-|Read-only|
+|`use geometric volume fraction method for mesh conformal`|number (0/1) or string|-|None|
+|`using source angle`|number|-|Set at least one active boundary condition = `"Bloch"` first|
+|`wavelength`|number|-|None|
+|`x max`|number|-|Set `solver spatial type` != `"2d x normal"` first|
+|`x min`|number|-|Set `solver spatial type` != `"2d x normal"` first|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Set `solver spatial type` != `"2d x normal"` first|
+|`y max`|number|-|Set `solver spatial type` != `"2d y normal"` first|
+|`y min`|number|-|Set `solver spatial type` != `"2d y normal"` first|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Set `solver spatial type` != `"2d y normal"` first|
+|`z max`|number|-|Set `solver spatial type` != `"2d z normal"` first|
+|`z min`|number|-|Set `solver spatial type` != `"2d z normal"` first|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Set `solver spatial type` != `"2d z normal"` first|
+
+### FDFD (2.5D) (`addfdfd`, `set('dimension','2.5d')`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`2.5d`|number (0/1) or string|-|None|
+|`2d`|number (0/1) or string|-|None|
+|`3d`|number (0/1) or string|-|Read-only (FDFD does not support 3D)|
+|`analystic material sampling type`|choice|`"analytic model" (1), "fit model" (2)`|None|
+|`auto scale pml parameters`|number (0/1) or string|-|None|
+|`background index`|number|-|Set `background material` = `"<custom defined dielectric>"` first|
+|`background material`|string|-|None|
+|`bloch kx`|number|-|Set at least one boundary condition (`boundary conditions x/y/z min/max`) = `"Bloch"` and `using source angle` = `0` first|
+|`bloch ky`|number|-|Set at least one boundary condition (`boundary conditions x/y/z min/max`) = `"Bloch"` and `using source angle` = `0` first|
+|`bloch kz`|number|-|Set at least one boundary condition (`boundary conditions x/y/z min/max`) = `"Bloch"` and `using source angle` = `0` first|
+|`boundary conditions x max` (`bct x max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions x min` (`bct x min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions y max` (`bct y max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions y min` (`bct y min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions z max` (`bct z max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions z min` (`bct z min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "bloch" (5), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`broad bandwidth`|number (0/1) or string|-|Set `dimension` = `"2.5d"` first|
+|`dimension`|choice|`"2d" (0), "2.5d" (25)`|None|
+|`extend structure through pml`|number (0/1) or string|-|None|
+|`fit central frequency`|number|-|None|
+|`fit central wavelength`|number|-|None|
+|`fit frequency maximum`|number|-|None|
+|`fit frequency minimum`|number|-|None|
+|`fit frequency span`|number|-|None|
+|`fit wavelength maximum`|number|-|None|
+|`fit wavelength minimum`|number|-|None|
+|`fit wavelength span`|number|-|None|
+|`force symmetric x mesh`|number (0/1) or string|-|None|
+|`force symmetric y mesh`|number (0/1) or string|-|None|
+|`force symmetric z mesh`|number (0/1) or string|-|None|
+|`frequency`|number|-|None|
+|`incident mode`|number|-|Set `dimension` = `"2.5d"` first|
+|`max coefficients`|number|-|Set `dimension` = `"2.5d"` and `broad bandwidth` = `1` first|
+|`mesh dx`|number|-|Set `mesh x definition type` = `"mesh size"` first|
+|`mesh dy`|number|-|Set `mesh y definition type` = `"mesh size"` first|
+|`mesh dz`|number|-|Set `mesh z definition type` = `"mesh size"` first|
+|`mesh grading factor x`|number|-|None|
+|`mesh grading factor y`|number|-|None|
+|`mesh grading factor z`|number|-|None|
+|`mesh refinement`|choice|`"staircase" (1), "conformal variant vp-ep 0" (2), "conformal variant vp-ep 1" (3), "conformal variant v-ep" (4), "conformal variant yu mittra 1" (5), "conformal variant yu mittra 2" (6)`|None|
+|`mesh refinement subcells`|number|-|None|
+|`mesh x definition type`|choice|`"mesh size" (1), "number of mesh cells" (2)`|None|
+|`mesh y definition type`|choice|`"mesh size" (1), "number of mesh cells" (2)`|None|
+|`mesh z definition type`|choice|`"mesh size" (1), "number of mesh cells" (2)`|None|
+|`min mesh size`|number|-|None|
+|`name`|string|-|Read-only|
+|`narrow bandwidth`|number (0/1) or string|-|Set `dimension` = `"2.5d"` first|
+|`number of mesh cells cells x`|number|-|Set `mesh x definition type` = `"number of mesh cells"` first|
+|`number of mesh cells cells y`|number|-|Set `mesh y definition type` = `"number of mesh cells"` first|
+|`number of mesh cells cells z`|number|-|Set `mesh z definition type` = `"number of mesh cells"` first|
+|`number of samples`|number|-|Set `dimension` = `"2.5d"` and `broad bandwidth` = `1` first|
+|`pml alpha`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml alpha polynomial`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml cells x`|number|-|Set `boundary conditions x min` or `boundary conditions x max` = `"PML"` first|
+|`pml cells y`|number|-|Set `boundary conditions y min` or `boundary conditions y max` = `"PML"` first|
+|`pml cells z`|number|-|Set `boundary conditions z min` or `boundary conditions z max` = `"PML"` first|
+|`pml kappa`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml polynomial`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml profile type`|choice|`"standard" (0), "stabilized" (1), "custom" (2)`|None|
+|`pml sigma`|number|-|Set `pml profile type` = `"custom"` first|
+|`polarization`|choice|`"te" (1), "tm" (2)`|None|
+|`sampled material sampling type`|choice|`"linear interpolation" (1), "fit model" (2)`|None|
+|`set slab mode wavelength`|number (0/1) or string|-|Set `dimension` = `"2.5d"` first|
+|`slab mode wavelength`|number|-|Set `dimension` = `"2.5d"` and `set slab mode wavelength` = `1` first|
+|`slab mode wavelength span`|number|-|Set `dimension` = `"2.5d"` and `set slab mode wavelength` = `1` first|
+|`slab x pos`|number|-|Set `dimension` = `"2.5d"` first|
+|`slab y pos`|number|-|Set `dimension` = `"2.5d"` first|
+|`slab z pos`|number|-|Set `dimension` = `"2.5d"` first|
+|`solver spatial type`|choice|`"2d x normal" (1), "2d y normal" (2), "2d z normal" (3)`|None|
+|`te`|number (0/1) or string|-|None|
+|`test position`|matrix|-|Set `dimension` = `"2.5d"` first|
+|`tm`|number (0/1) or string|-|None|
+|`tolerance`|number|-|Set `dimension` = `"2.5d"` and `broad bandwidth` = `1` first|
+|`total modes`|number|-|Set `dimension` = `"2.5d"` first|
+|`type`|read-only|-|Read-only|
+|`use geometric volume fraction method for mesh conformal`|number (0/1) or string|-|None|
+|`using source angle`|number|-|Set at least one boundary condition (`boundary conditions x/y/z min/max`) = `"Bloch"` first|
+|`wavelength`|number|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### FDE (`addfde`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`add material gain to maximum tolerance gain`|number (0/1) or string|-|Set `correct backward propagating modes` = `1` first|
+|`analysis type`|choice|`"model analysis" (1), "frequency sweep analysis" (2)`|Available only in Run/Analysis layout (non-Design layout)|
+|`analystic material sampling type`|choice|`"analytic model" (1), "fit model" (2)`|None|
+|`auto scale pml parameters`|number (0/1) or string|-|None|
+|`automatically remove pml modes`|number (0/1) or string|-|None|
+|`background index`|number|-|Set `background material` = `"<custom defined dielectric>"` first|
+|`background material`|string|-|None|
+|`boundary conditions x max` (`bct x max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions x min` (`bct x min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions y max` (`bct y max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions y min` (`bct y min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions z max` (`bct z max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions z min` (`bct z min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`calculate characteristic impedance`|number (0/1) or string|-|Read-only (currently not writable)|
+|`calculate group index`|number (0/1) or string|-|None|
+|`center x`|number|-|Set `calculate characteristic impedance` = `1` and `integration shape` = `"circular"` first|
+|`center y`|number|-|Set `calculate characteristic impedance` = `1` and `integration shape` = `"circular"` first|
+|`correct backward propagating modes`|number (0/1) or string|-|None|
+|`correct backward propagating modes when pml is present`|number (0/1) or string|-|Set `correct backward propagating modes` = `1` first|
+|`extend structure through pml`|number (0/1) or string|-|None|
+|`fit central frequency`|number|-|None|
+|`fit central wavelength`|number|-|None|
+|`fit frequency maximum`|number|-|None|
+|`fit frequency minimum`|number|-|None|
+|`fit frequency span`|number|-|None|
+|`fit wavelength maximum`|number|-|None|
+|`fit wavelength minimum`|number|-|None|
+|`fit wavelength span`|number|-|None|
+|`force symmetric x mesh`|number (0/1) or string|-|None|
+|`force symmetric y mesh`|number (0/1) or string|-|None|
+|`force symmetric z mesh`|number (0/1) or string|-|None|
+|`fractional wavelength offset for dispersion`|number|-|None|
+|`integration shape`|choice|`"rectangular" (1), "circular" (2)`|Set `calculate characteristic impedance` = `1` first (setting `"circular"` also requires a 2D `solver spatial type`, not Linear)|
+|`maximum tolerance gain`|number|-|Set `correct backward propagating modes` = `1` first|
+|`mesh dx`|number|-|Set `mesh x definition type` = `"mesh size"` first|
+|`mesh dy`|number|-|Set `mesh y definition type` = `"mesh size"` first|
+|`mesh dz`|number|-|Set `mesh z definition type` = `"mesh size"` first|
+|`mesh grading factor x`|number|-|None|
+|`mesh grading factor y`|number|-|None|
+|`mesh grading factor z`|number|-|None|
+|`mesh refinement`|choice|`"staircase" (1), "conformal variant vp-ep 0" (2), "conformal variant vp-ep 1" (3), "conformal variant v-ep" (4), "conformal variant yu mittra 1" (5), "conformal variant yu mittra 2" (6)`|None|
+|`mesh refinement subcells`|number|-|None|
+|`mesh x definition type`|choice|`"mesh size" (1), "number of mesh cells" (2)`|None|
+|`mesh y definition type`|choice|`"mesh size" (1), "number of mesh cells" (2)`|None|
+|`mesh z definition type`|choice|`"mesh size" (1), "number of mesh cells" (2)`|None|
+|`min mesh size`|number|-|None|
+|`name`|string|-|Read-only|
+|`number of mesh cells cells x`|number|-|Set `mesh x definition type` = `"number of mesh cells"` first|
+|`number of mesh cells cells y`|number|-|Set `mesh y definition type` = `"number of mesh cells"` first|
+|`number of mesh cells cells z`|number|-|Set `mesh z definition type` = `"number of mesh cells"` first|
+|`pml alpha`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml alpha polynomial`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml cells x`|number|-|Set `boundary conditions x min` or `boundary conditions x max` = `"PML"` first|
+|`pml cells y`|number|-|Set `boundary conditions y min` or `boundary conditions y max` = `"PML"` first|
+|`pml cells z`|number|-|Set `boundary conditions z min` or `boundary conditions z max` = `"PML"` first|
+|`pml kappa`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml polynomial`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml profile type`|choice|`"standard" (0), "stabilized" (1), "custom" (2)`|None|
+|`pml sigma`|number|-|Set `pml profile type` = `"custom"` first|
+|`polarization`|choice|`"te" (1), "tm" (2)`|None|
+|`radius` (`outer radius (Ring)`)|number|-|Set `calculate characteristic impedance` = `1` and `integration shape` = `"circular"` first|
+|`sampled material sampling type`|choice|`"linear interpolation" (1), "fit model" (2)`|None|
+|`solver spatial type`|choice|`"linear x:y prop" (1), "linear x:z prop" (2), "linear y:x prop" (3), "linear y:z prop" (4), "linear z:x prop" (5), "linear z:y prop" (6), "2d x normal" (7), "2d y normal" (8), "2d z normal" (9)`|None|
+|`threshold for pml mode removal`|number|-|None|
+|`type`|read-only|-|Read-only|
+|`use geometric volume fraction method for mesh conformal`|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`x1`|number|-|Set `calculate characteristic impedance` = `1`, `integration shape` = `"rectangular"`, and a `solver spatial type` with X active (not `"2d x normal"` or `linear y:*` / `linear z:*`) first|
+|`x2`|number|-|Set `calculate characteristic impedance` = `1`, `integration shape` = `"rectangular"`, and a `solver spatial type` with X active (not `"2d x normal"` or `linear y:*` / `linear z:*`) first|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`y1`|number|-|Set `calculate characteristic impedance` = `1`, `integration shape` = `"rectangular"`, and a `solver spatial type` with Y active (not `"2d y normal"` or `linear x:*` / `linear z:*`) first|
+|`y2`|number|-|Set `calculate characteristic impedance` = `1`, `integration shape` = `"rectangular"`, and a `solver spatial type` with Y active (not `"2d y normal"` or `linear x:*` / `linear z:*`) first|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+|`z1`|number|-|Set `calculate characteristic impedance` = `1`, `integration shape` = `"rectangular"`, and a `solver spatial type` with Z active (not `"2d z normal"` or `linear x:*` / `linear y:*`) first|
+|`z2`|number|-|Set `calculate characteristic impedance` = `1`, `integration shape` = `"rectangular"`, and a `solver spatial type` with Z active (not `"2d z normal"` or `linear x:*` / `linear y:*`) first|
+
+### EME (`addeme`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`add material gain to maximum tolerance gain`|number (0/1) or string|-|Set `correct backward propagating modes` = `1` first|
+|`allow custom fde settings`|number (0/1) or string|-|None|
+|`analystic material sampling type`|choice|`"analytic model" (1), "fit model" (2)`|None|
+|`auto scale pml parameters`|number (0/1) or string|-|None|
+|`automatically remove pml modes`|number (0/1) or string|-|None|
+|`background index`|number|-|Set `background material` = `"<custom defined dielectric>"` first|
+|`background material`|string|-|None|
+|`boundary conditions x max` (`bct x max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "symmetric" (6), "anti-symmetric" (7)`|Available only when `solver spatial type` is `"2d xy plane: y prop"`, `"2d zx plane: z prop"`, `"3d: y prop"`, or `"3d: z prop"` (X active and not propagation axis)|
+|`boundary conditions x min` (`bct x min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "symmetric" (6), "anti-symmetric" (7)`|Available only when `solver spatial type` is `"2d xy plane: y prop"`, `"2d zx plane: z prop"`, `"3d: y prop"`, or `"3d: z prop"` (X active and not propagation axis)|
+|`boundary conditions y max` (`bct y max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "symmetric" (6), "anti-symmetric" (7)`|Available only when `solver spatial type` is `"2d xy plane: x prop"`, `"2d yz plane: z prop"`, `"3d: x prop"`, or `"3d: z prop"` (Y active and not propagation axis)|
+|`boundary conditions y min` (`bct y min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "symmetric" (6), "anti-symmetric" (7)`|Available only when `solver spatial type` is `"2d xy plane: x prop"`, `"2d yz plane: z prop"`, `"3d: x prop"`, or `"3d: z prop"` (Y active and not propagation axis)|
+|`boundary conditions z max` (`bct z max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "symmetric" (6), "anti-symmetric" (7)`|Available only when `solver spatial type` is `"2d yz plane: y prop"`, `"2d zx plane: x prop"`, `"3d: y prop"`, or `"3d: x prop"` (Z active and not propagation axis)|
+|`boundary conditions z min` (`bct z min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "symmetric" (6), "anti-symmetric" (7)`|Available only when `solver spatial type` is `"2d yz plane: y prop"`, `"2d zx plane: x prop"`, `"3d: y prop"`, or `"3d: x prop"` (Z active and not propagation axis)|
+|`calculate group index`|number (0/1) or string|-|None|
+|`cells`|array|-|None|
+|`central wavelength`|number|-|None|
+|`correct backward propagating modes`|number (0/1) or string|-|None|
+|`correct backward propagating modes when pml is present`|number (0/1) or string|-|Set `correct backward propagating modes` = `1` first|
+|`display cells`|number (0/1) or string|-|None|
+|`end cell group`|array|-|None|
+|`energy conservation`|choice|`"none" (1), "make passive" (2), "conserve energy" (3)`|None|
+|`extend structure through pml`|number (0/1) or string|-|None|
+|`fit central frequency`|number|-|None|
+|`fit central wavelength`|number|-|None|
+|`fit frequency maximum`|number|-|None|
+|`fit frequency minimum`|number|-|None|
+|`fit frequency span`|number|-|None|
+|`fit wavelength maximum`|number|-|None|
+|`fit wavelength minimum`|number|-|None|
+|`fit wavelength span`|number|-|None|
+|`force symmetric x mesh`|number (0/1) or string|-|Available only when `solver spatial type` is not a 2D YZ plane (X active)|
+|`force symmetric y mesh`|number (0/1) or string|-|Available only when `solver spatial type` is not a 2D ZX plane (Y active)|
+|`force symmetric z mesh`|number (0/1) or string|-|Available only when `solver spatial type` is not a 2D XY plane (Z active)|
+|`fractional wavelength offset for dispersion`|number|-|None|
+|`group spans`|array|-|None|
+|`maximum tolerance gain`|number|-|Set `correct backward propagating modes` = `1` first|
+|`mesh dx`|number|-|Set `mesh x definition type` = `"mesh size"` first and `solver spatial type` must have X active and not propagation axis|
+|`mesh dy`|number|-|Set `mesh y definition type` = `"mesh size"` first and `solver spatial type` must have Y active and not propagation axis|
+|`mesh dz`|number|-|Set `mesh z definition type` = `"mesh size"` first and `solver spatial type` must have Z active and not propagation axis|
+|`mesh grading factor x`|number|-|Available only when `solver spatial type` has X active and not propagation axis|
+|`mesh grading factor y`|number|-|Available only when `solver spatial type` has Y active and not propagation axis|
+|`mesh grading factor z`|number|-|Available only when `solver spatial type` has Z active and not propagation axis|
+|`mesh refinement`|choice|`"staircase" (1), "conformal variant vp-ep 0" (2), "conformal variant vp-ep 1" (3), "conformal variant v-ep" (4), "conformal variant yu mittra 1" (5), "conformal variant yu mittra 2" (6)`|None|
+|`mesh refinement subcells`|number|-|None|
+|`mesh x definition type`|choice|`"mesh size" (1), "number of mesh cells" (2)`|Available only when `solver spatial type` has X active and not propagation axis|
+|`mesh y definition type`|choice|`"mesh size" (1), "number of mesh cells" (2)`|Available only when `solver spatial type` has Y active and not propagation axis|
+|`mesh z definition type`|choice|`"mesh size" (1), "number of mesh cells" (2)`|Available only when `solver spatial type` has Z active and not propagation axis|
+|`min mesh size`|number|-|None|
+|`modes`|array|-|None|
+|`name`|string|-|Read-only|
+|`number of cell groups`|number|-|None|
+|`number of mesh cells cells x`|number|-|Set `mesh x definition type` = `"number of mesh cells"` first and `solver spatial type` must have X active and not propagation axis|
+|`number of mesh cells cells y`|number|-|Set `mesh y definition type` = `"number of mesh cells"` first and `solver spatial type` must have Y active and not propagation axis|
+|`number of mesh cells cells z`|number|-|Set `mesh z definition type` = `"number of mesh cells"` first and `solver spatial type` must have Z active and not propagation axis|
+|`number of modes`|number|-|None|
+|`number of periodic groups`|number|-|None|
+|`periods`|array|-|None|
+|`pml alpha`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml alpha polynomial`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml cells x`|number|-|Set `boundary conditions x min` or `boundary conditions x max` = `"PML"` first and `solver spatial type` must have X active and not propagation axis|
+|`pml cells y`|number|-|Set `boundary conditions y min` or `boundary conditions y max` = `"PML"` first and `solver spatial type` must have Y active and not propagation axis|
+|`pml cells z`|number|-|Set `boundary conditions z min` or `boundary conditions z max` = `"PML"` first and `solver spatial type` must have Z active and not propagation axis|
+|`pml kappa`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml polynomial`|number|-|Set `pml profile type` = `"custom"` first|
+|`pml profile type`|choice|`"standard" (0), "stabilized" (1), "custom" (2)`|None|
+|`pml sigma`|number|-|Set `pml profile type` = `"custom"` first|
+|`polarization`|choice|`"te" (1), "tm" (2)`|None|
+|`sampled material sampling type`|choice|`"linear interpolation" (1), "fit model" (2)`|None|
+|`solver spatial type`|choice|`"2d xy plane: x prop" (1), "2d xy plane: y prop" (2), "2d yz plane: y prop" (3), "2d yz plane: z prop" (4), "2d zx plane: z prop" (5), "2d zx plane: x prop" (6), "3d: x prop" (7), "3d: y prop" (8), "3d: z prop" (9)`|None|
+|`start`|read-only|-|Read-only|
+|`start cell group`|array|-|None|
+|`stop`|read-only|-|Read-only|
+|`te`|number (0/1) or string|-|Available only when `solver spatial type` is a 2D plane|
+|`threshold for pml mode removal`|number|-|Settable only for FDE solver; read-only for EME|
+|`tm`|number (0/1) or string|-|Available only when `solver spatial type` is a 2D plane|
+|`tolerance 1`|number|-|None|
+|`tolerance 2`|number|-|None|
+|`tolerance 3`|number|-|None|
+|`type`|read-only|-|Read-only|
+|`use geometric volume fraction method for mesh conformal`|number (0/1) or string|-|None|
+|`x max`|number|-|Available only when `solver spatial type` has X active and not propagation axis|
+|`x min`|number|-|Available only when `solver spatial type` is not a 2D YZ plane (X active)|
+|`x pos` (`x`)|number|-|Available only when `solver spatial type` is not X-propagation|
+|`x span`|number|-|Available only when `solver spatial type` has X active and not propagation axis|
+|`y max`|number|-|Available only when `solver spatial type` has Y active and not propagation axis|
+|`y min`|number|-|Available only when `solver spatial type` is not a 2D ZX plane (Y active)|
+|`y pos` (`y`)|number|-|Available only when `solver spatial type` is not Y-propagation|
+|`y span`|number|-|Available only when `solver spatial type` has Y active and not propagation axis|
+|`z max`|number|-|Available only when `solver spatial type` has Z active and not propagation axis|
+|`z min`|number|-|Available only when `solver spatial type` is not a 2D XY plane (Z active)|
+|`z pos` (`z`)|number|-|Available only when `solver spatial type` is not Z-propagation|
+|`z span`|number|-|Available only when `solver spatial type` has Z active and not propagation axis|
+
+### RCWA (`addrcwa`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`angle phi`|number|-|None|
+|`angle theta`|number|-|None|
+|`background index`|number|-|Set `background material` = `"<custom defined dielectric>"` first|
+|`background material`|string|-|None|
+|`central frequency`|number|-|None|
+|`central wavelength`|number|-|None|
+|`effective simulation region max`|read-only|-|Read-only|
+|`effective simulation region span`|read-only|-|Read-only|
+|`fit analytic materials`|number (0/1) or string|-|Set `fit materials with multi-coefficient model` = `1` first|
+|`fit materials with multi-coefficient model`|number (0/1) or string|-|None|
+|`fit sampled materials`|number (0/1) or string|-|Set `fit materials with multi-coefficient model` = `1` first|
+|`frequency span`|number|-|None|
+|`incident angle`|choice|`"single" (1), "table" (2), "range" (3)`|None|
+|`incident angle table`|matrix|-|None|
+|`interface absolute positions`|array|-|None|
+|`interface position`|choice|`"absolute" (1), "reference" (2)`|None|
+|`interface reference positions`|array|-|None|
+|`k vectors domain`|choice|`"circular" (1), "rectangular" (2)`|None|
+|`lattice vector angle`|number|-|None|
+|`layer repetition`|choice|`"none" / "no repetition" (1), "multiple" (2), "thickness" (3)`|None|
+|`layer repetition end interface`|array|-|None|
+|`layer repetition multiple`|array|-|None|
+|`layer repetition start interface`|array|-|None|
+|`layer repetition thickness`|array|-|None|
+|`materials central frequency`|number|-|Set `fit materials with multi-coefficient model` = `1` and `override materials frequency range` = `1` first|
+|`materials central wavelength`|number|-|Set `fit materials with multi-coefficient model` = `1` and `override materials frequency range` = `1` first|
+|`materials frequency maximum`|number|-|Set `fit materials with multi-coefficient model` = `1` and `override materials frequency range` = `1` first|
+|`materials frequency minimum`|number|-|Set `fit materials with multi-coefficient model` = `1` and `override materials frequency range` = `1` first|
+|`materials frequency span`|number|-|Set `fit materials with multi-coefficient model` = `1` and `override materials frequency range` = `1` first|
+|`materials wavelength maximum`|number|-|Set `fit materials with multi-coefficient model` = `1` and `override materials frequency range` = `1` first|
+|`materials wavelength minimum`|number|-|Set `fit materials with multi-coefficient model` = `1` and `override materials frequency range` = `1` first|
+|`materials wavelength span`|number|-|Set `fit materials with multi-coefficient model` = `1` and `override materials frequency range` = `1` first|
+|`max number k vectors`|number|-|None|
+|`max number ku`|number|-|Set `k vectors domain` = `"rectangular"` first and the u-axis must be active for the current `propagation axis` and `simulation region`|
+|`max number kv`|number|-|Set `k vectors domain` = `"rectangular"` first and the v-axis must be active for the current `propagation axis` and `simulation region`|
+|`maximum frequency`|number|-|None|
+|`maximum phi`|number|-|None|
+|`maximum theta`|number|-|None|
+|`maximum wavelength`|number|-|None|
+|`mesh dx`|number|-|Set `simulation region` != `"2d x normal"` and `mesh x definition type` = `"mesh size"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh dy`|number|-|Set `simulation region` != `"2d y normal"` and `mesh y definition type` = `"mesh size"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh dz`|number|-|Set `simulation region` != `"2d z normal"` and `mesh z definition type` = `"mesh size"` or `"mesh size and mesh cells per wavelength"` first|
+|`mesh grading factor x`|number|-|Set `simulation region` != `"2d x normal"` and `mesh x definition type` != `"number of mesh cells"` first|
+|`mesh grading factor y`|number|-|Set `simulation region` != `"2d y normal"` and `mesh y definition type` != `"number of mesh cells"` first|
+|`mesh grading factor z`|number|-|Set `simulation region` != `"2d z normal"` and `mesh z definition type` != `"number of mesh cells"` first|
+|`mesh refinement`|choice|`"staircase" (1), "conformal variant vp-ep 0" (2), "conformal variant vp-ep 1" (3), "conformal variant v-ep" (4), "conformal variant yu mittra 1" (5), "conformal variant yu mittra 2" (6)`|None|
+|`mesh type`|choice|`"auto" (1), "custom" (2)`|None|
+|`mesh x definition type`|choice|`"mesh size" (1), "number of mesh cells" (2), "number cells per wavelength" (3)`|Set `simulation region` != `"2d x normal"` first|
+|`mesh y definition type`|choice|`"mesh size" (1), "number of mesh cells" (2), "number cells per wavelength" (3)`|Set `simulation region` != `"2d y normal"` first|
+|`mesh z definition type`|choice|`"mesh size" (1), "number of mesh cells" (2), "number cells per wavelength" (3)`|Set `simulation region` != `"2d z normal"` first|
+|`min mesh size`|number|-|None|
+|`minimum frequency`|number|-|None|
+|`minimum phi`|number|-|None|
+|`minimum theta`|number|-|None|
+|`minimum wavelength`|number|-|None|
+|`name`|string|-|Read-only|
+|`number of mesh cells cells x`|number|-|Set `simulation region` != `"2d x normal"` and `mesh x definition type` = `"number of mesh cells"` first|
+|`number of mesh cells cells y`|number|-|Set `simulation region` != `"2d y normal"` and `mesh y definition type` = `"number of mesh cells"` first|
+|`number of mesh cells cells z`|number|-|Set `simulation region` != `"2d z normal"` and `mesh z definition type` = `"number of mesh cells"` first|
+|`override materials frequency range`|number (0/1) or string|-|Set `fit materials with multi-coefficient model` = `1` first|
+|`phi points`|number|-|None|
+|`propagation axis`|choice|`"x" (1), "y" (2), "z" (3)`|None|
+|`propagation direction`|choice|`"forward" (1), "backward" (2), "both" (3)`|None|
+|`report field amplitudes`|number (0/1) or string|-|None|
+|`report grating characterization`|number (0/1) or string|-|None|
+|`report grating orders`|number (0/1) or string|-|None|
+|`report grating power`|number (0/1) or string|-|None|
+|`report index`|number (0/1) or string|-|None|
+|`report mode amplitudes`|read-only|-|Read-only (currently not writable)|
+|`report tangent vector field`|read-only|-|Read-only (currently not writable)|
+|`simulation region`|choice|`"2d x normal" (1), "2d y normal" (2), "2d z normal" (3), "3d" (4)`|When setting a 2D plane, its normal axis must not equal `propagation axis`|
+|`theta points`|number|-|None|
+|`theta spacing`|choice|`"linear" (1), "cosine" (2)`|None|
+|`type`|read-only|-|Read-only|
+|`use li factorization`|number (0/1) or string|-|Available only when `simulation region` != `"3d"`|
+|`use tangent vector field`|read-only|-|Read-only (currently not writable)|
+|`use wavelength spacing`|number (0/1) or string|-|None|
+|`wavelength points` (`frequency points (MonitorMode)`)|number|-|None|
+|`wavelength span`|number|-|None|
+|`x max`|number|-|Set `simulation region` != `"2d x normal"` first|
+|`x min`|number|-|Set `simulation region` != `"2d x normal"` first|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Set `simulation region` != `"2d x normal"` first|
+|`y max`|number|-|Set `simulation region` != `"2d y normal"` first|
+|`y min`|number|-|Set `simulation region` != `"2d y normal"` first|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Set `simulation region` != `"2d y normal"` first|
+|`z max`|number|-|Set `simulation region` != `"2d z normal"` first|
+|`z min`|number|-|Set `simulation region` != `"2d z normal"` first|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Set `simulation region` != `"2d z normal"` first|
+
+### FDCharge (`addfdcharge`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`background index`|number|-|Set `background material` = `"<custom defined dielectric>"` first|
+|`background material`|string|-|None|
+|`dimension`|choice|`"2d x normal" (0), "2d y normal" (1), "2d z normal" (2)`|None|
+|`error control`|number|-|None|
+|`iteration limit`|number|-|None|
+|`mesh dx`|number|-|Set `mesh x definition type` = `"mesh size"` first|
+|`mesh dy`|number|-|Set `mesh y definition type` = `"mesh size"` first|
+|`mesh dz`|number|-|Set `mesh z definition type` = `"mesh size"` first|
+|`mesh grading factor x`|number|-|None|
+|`mesh grading factor y`|number|-|None|
+|`mesh grading factor z`|number|-|None|
+|`mesh x definition type`|choice|`"mesh size" (1), "number of mesh cells" (2)`|None|
+|`mesh y definition type`|choice|`"mesh size" (1), "number of mesh cells" (2)`|None|
+|`mesh z definition type`|choice|`"mesh size" (1), "number of mesh cells" (2)`|None|
+|`min mesh size`|number|-|None|
+|`name`|string|-|Read-only|
+|`norm length`|number|-|None|
+|`number of mesh cells cells x`|number|-|Set `mesh x definition type` = `"number of mesh cells"` first|
+|`number of mesh cells cells y`|number|-|Set `mesh y definition type` = `"number of mesh cells"` first|
+|`number of mesh cells cells z`|number|-|Set `mesh z definition type` = `"number of mesh cells"` first|
+|`shutter toff`|number|-|Set `solver mode` = `"transient"` (i.e. != `"dc"`) first|
+|`shutter ton`|number|-|Set `solver mode` = `"transient"` (i.e. != `"dc"`) first|
+|`shutter tslew`|number|-|Set `solver mode` = `"transient"` (i.e. != `"dc"`) first|
+|`shuttermode`|choice|`"on" (1), "step on" (2), "step off" (3), "pulse on" (4), "pulse off" (5)`|None|
+|`solver dimension`|choice|`0 (Point), 1 (LinearX), 2 (LinearY), 3 (LinearZ), 4 (2DXNormal), 5 (2DYNormal), 6 (2DZNormal), 7 (3D)`|None|
+|`solver mode`|choice|`"steady state" / "dc" (0), "transient" (1)`|None|
+|`temperature`|number|-|None|
+|`timestep`|number|-|Set `solver mode` = `"transient"` (i.e. != `"dc"`) first|
+|`totaltime`|number|-|Set `solver mode` = `"transient"` (i.e. != `"dc"`) first|
+|`type`|read-only|-|Read-only|
+|`wavelength`|number|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Mesh (`addmesh`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`buffer`|number|-|Set `geometry type` = `"base on a structure"` first|
+|`customized mesh type`|choice|`"maximum mesh size" (0), "equivalent index" (1, FDTD/RCWA), "mesh multiplier" (1, FDE/EME/FDFD/FDCharge)`|None|
+|`dx`|number (Mesh) / read-only (Import)|-|Set `customized mesh type` = `"maximum mesh size"` and `override x-axis mesh` = `1` first|
+|`dy`|number (Mesh) / read-only (Import)|-|Set `customized mesh type` = `"maximum mesh size"` and `override y-axis mesh` = `1` first|
+|`dz`|number (Mesh) / read-only (Import)|-|Set `customized mesh type` = `"maximum mesh size"` and `override z-axis mesh` = `1` first|
+|`equivalent index x`|number|-|Set `customized mesh type` = `"equivalent index"` and `override x-axis mesh` = `1` first (FDTD / RCWA solvers only)|
+|`equivalent index y`|number|-|Set `customized mesh type` = `"equivalent index"` and `override y-axis mesh` = `1` first (FDTD / RCWA solvers only)|
+|`equivalent index z`|number|-|Set `customized mesh type` = `"equivalent index"` and `override z-axis mesh` = `1` first (FDTD / RCWA solvers only)|
+|`geometry type`|choice|`"directly defined" (0), "base on a structure" (1)`|None|
+|`mesh multiplier x`|number|-|Set `customized mesh type` = `"mesh multiplier"` and `override x-axis mesh` = `1` first (FDE / EME / FDFD / FDCharge solvers only)|
+|`mesh multiplier y`|number|-|Set `customized mesh type` = `"mesh multiplier"` and `override y-axis mesh` = `1` first (FDE / EME / FDFD / FDCharge solvers only)|
+|`mesh multiplier z`|number|-|Set `customized mesh type` = `"mesh multiplier"` and `override z-axis mesh` = `1` first (FDE / EME / FDFD / FDCharge solvers only)|
+|`name`|string|-|None|
+|`override x-axis mesh`|number|-|None|
+|`override y-axis mesh`|number|-|None|
+|`override z-axis mesh`|number|-|None|
+|`structure`|string|-|Set `geometry type` = `"base on a structure"` first|
+|`type`|read-only|-|Read-only|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
 
 ## Sources
 
-|Object|Return values|
-|:---|:---|
-|DipoleSource, 3D solver (`adddipole`)|`amplitude` `angle` `bandwidth` `cells x` `cells y` `cells z` `central frequency` `central wavelength` `continuous wave` `dipole type` `frequency` `time domain` `maximum wavelength` `minimum wavelength` `modulated gaussian wave` `name` `phase shift` `phi` `pulse offset` `pulse type` `pulse width` `type` `use relative coordinate` `wavelength span` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|DipoleSource, 2D or 2.5D solver (`adddipole`)|`amplitude` `angle` `bandwidth` `cells x` `cells y` `cells z` `central frequency` `central wavelength` `continuous wave` `dipole type` `frequency` `time domain` `maximum wavelength` `minimum wavelength` `modulated gaussian wave` `name` `phase shift` `pulse offset` `pulse type` `pulse width` `type` `use relative coordinate` `wavelength span` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|PlaneSource, 3D solver (`addplane`)|`amplitude` `angle` `bandwidth` `cells x` `cells y` `cells z` `central frequency` `central wavelength` `continuous wave` `direction` `elliptically orientation angle` `elliptically u` `elliptically v` `frequency points` `frequency` `time domain` `global polarization` `incident axis` `linearly polarization` `local polarization` `maximum wavelength` `minimum wavelength` `modulated gaussian wave` `multi-frequency field` `name` `order 1` `order 2` `phase shift` `phi` `polarization type` `pulse offset` `pulse type` `pulse width` `type` `use relative coordinate` `user's polarization` `wavelength span` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|PlaneSource, 2D or 2.5D solver (`addplane`)|`amplitude` `angle` `bandwidth` `cells x` `cells y` `cells z` `central frequency` `central wavelength` `continuous wave` `direction` `frequency points` `frequency` `time domain` `incident axis` `maximum wavelength` `minimum wavelength` `modulated gaussian wave` `multi-frequency field` `name` `phase shift` `pulse offset` `pulse type` `pulse width` `type` `use relative coordinate` `wavelength span` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|TFSFSource, 3D solver (`addtfsf`)|`amplitude` `angle` `bandwidth` `cells x` `cells y` `cells z` `central frequency` `central wavelength` `continuous wave` `direction` `frequency` `time domain` `incident axis` `linearly polarization` `maximum wavelength` `minimum wavelength` `modulated gaussian wave` `name` `phase shift` `phi` `pulse offset` `pulse type` `pulse width` `type` `use relative coordinate` `wavelength span` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|TFSFSource, 2D or 2.5D solver (`addtfsf`)|`amplitude` `angle` `bandwidth` `cells x` `cells y` `cells z` `central frequency` `central wavelength` `continuous wave` `direction` `frequency` `time domain` `incident axis` `linearly polarization` `maximum wavelength` `minimum wavelength` `modulated gaussian wave` `name` `phase shift` `pulse offset` `pulse type` `pulse width` `type` `use relative coordinate` `wavelength span` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|ModeSource, 3D solver (`addmodesource`, `addmode`)|`advanced pml settings` `amplitude` `angle` `automatically remove pml modes` `bandwidth` `bend location` `bend location x` `bend location y` `bend location z` `bend orientation` `bend radius` `bend waveguide width` `bent waveguide` `cells x` `cells y` `cells z` `central frequency` `central wavelength` `continuous wave` `direction` `frequency points` `frequency` `time domain` `guess value` `incident axis` `incident mode` `material sampling type` `maximum wavelength` `minimum wavelength` `mode selection` `modulated gaussian wave` `multi-frequency field` `name` `number of trial modes` `phase shift` `phi` `pml cells x1` `pml cells x2` `pml cells y1` `pml cells y2` `pml cells z1` `pml cells z2` `pml kappa` `pml polynomial` `pml sigma` `pulse offset` `pulse type` `pulse width` `rotation offset` `threshold for pml mode removal` `total mode` `type` `use max refractive index` `use relative coordinate` `wavelength span` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z span`|
-|ModeSource, 2D or 2.5D solver (`addmodesource`, `addmode`)|`advanced pml settings` `amplitude` `angle` `automatically remove pml modes` `bandwidth` `bend location` `bend location x` `bend location y` `bend location z` `bend orientation` `bend radius` `bend waveguide width` `bent waveguide` `cells x` `cells y` `cells z` `central frequency` `central wavelength` `continuous wave` `direction` `frequency points` `frequency` `time domain` `guess value` `incident axis` `incident mode` `material sampling type` `maximum wavelength` `minimum wavelength` `mode selection` `modulated gaussian wave` `multi-frequency field` `name` `number of trial modes` `phase shift` `pml cells x1` `pml cells x2` `pml cells y1` `pml cells y2` `pml cells z1` `pml cells z2` `pml kappa` `pml polynomial` `pml sigma` `pulse offset` `pulse type` `pulse width` `rotation offset` `threshold for pml mode removal` `total mode` `type` `use max refractive index` `use relative coordinate` `wavelength span` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos`|
-|GaussianSource, 3D solver (`addgaussian`, `addgaussiansource`)|`amplitude` `angle` `bandwidth` `cells x` `cells y` `cells z` `central frequency` `central wavelength` `continuous wave` `direction` `distance from focus` `distance from waist` `elliptically orientation angle` `elliptically u` `elliptically v` `frequency points` `frequency` `time domain` `global polarization` `incident axis` `linearly polarization` `local polarization` `maximum wavelength` `minimum wavelength` `modulated gaussian wave` `multi-frequency field` `na` `name` `number of plane waves` `offset from center` `order 1` `order 2` `phase shift` `phi` `polarization type` `pulse offset` `pulse type` `pulse width` `type` `use relative coordinate` `use scalar approximation` `use thin lens` `user's polarization` `waist width` `wavelength span` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|GaussianSource, 2D or 2.5D solver (`addgaussian`, `addgaussiansource`)|`amplitude` `angle` `bandwidth` `cells x` `cells y` `cells z` `central frequency` `central wavelength` `continuous wave` `direction` `distance from focus` `distance from waist` `frequency points` `frequency` `time domain` `incident axis` `maximum wavelength` `minimum wavelength` `modulated gaussian wave` `multi-frequency field` `na` `name` `number of plane waves` `offset from center` `phase shift` `pulse offset` `pulse type` `pulse width` `type` `use relative coordinate` `use scalar approximation` `use thin lens` `waist width` `wavelength span` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|ImportSource, 3D solver (`addimportsource`, `addimportedsource`)|`amplitude` `angle` `bandwidth` `cells x` `cells y` `cells z` `central frequency` `central wavelength` `continuous wave` `direction` `finite-difference type` `frequency` `time domain` `imported data from path` `incident axis` `linearly polarization` `maximum wavelength` `minimum wavelength` `modulated gaussian wave` `name` `phase shift` `phi` `pulse offset` `pulse type` `pulse width` `type` `use relative coordinate` `wavelength span` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|ImportSource, 2D or 2.5D solver (`addimportsource`, `addimportedsource`)|`amplitude` `angle` `bandwidth` `cells x` `cells y` `cells z` `central frequency` `central wavelength` `continuous wave` `direction` `finite-difference type` `frequency` `time domain` `imported data from path` `incident axis` `linearly polarization` `maximum wavelength` `minimum wavelength` `modulated gaussian wave` `name` `phase shift` `pulse offset` `pulse type` `pulse width` `type` `use relative coordinate` `wavelength span` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
+### DipoleSource, 3D solver (`adddipole`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`amplitude`|number|-|None|
+|`angle` (`angle theta`, `rotation angle`, `rotation angle theta`)|number|-|None|
+|`bandwidth`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`), `modulated gaussian wave` = `1`, and `pulse type` = `"broadband"` (or `2`) first|
+|`cells x`|number|-|None|
+|`cells y`|number|-|None|
+|`cells z`|number|-|None|
+|`central frequency`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) first|
+|`central wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) first|
+|`continuous wave`|number (0/1) or string|-|None|
+|`dipole type`|choice|`"electric" (1), "magnetic" (2)`|None|
+|`frequency/time domain`|choice|`"wavelength(frequency domain)" (1), "time domain" (2)`|None|
+|`maximum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`minimum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`modulated gaussian wave`|number (0/1) or string|-|None|
+|`name`|string|-|None|
+|`phase shift`|number|-|None|
+|`phi` (`angle phi`, `rotation angle phi`)|number|-|None|
+|`pulse offset`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse type`|choice|`"standard" (1), "broadband" (2)`|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse width`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`type`|read-only|-|Read-only|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`wavelength span`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`x max`|number|-|Read-only for dipole sources|
+|`x min`|number|-|Read-only for dipole sources|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Read-only for dipole sources|
+|`y max`|number|-|Read-only for dipole sources|
+|`y min`|number|-|Read-only for dipole sources|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Read-only for dipole sources|
+|`z max`|number|-|Read-only for dipole sources|
+|`z min`|number|-|Read-only for dipole sources|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Read-only for dipole sources|
+
+### DipoleSource, 2D or 2.5D solver (`adddipole`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`amplitude`|number|-|None|
+|`angle` (`angle theta`, `rotation angle`, `rotation angle theta`)|number|-|None|
+|`bandwidth`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`), `modulated gaussian wave` = `1`, and `pulse type` = `"broadband"` (or `2`) first|
+|`cells x`|number|-|None|
+|`cells y`|number|-|None|
+|`cells z`|number|-|None|
+|`central frequency`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) first|
+|`central wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) first|
+|`continuous wave`|number (0/1) or string|-|None|
+|`dipole type`|choice|`"electric" (1), "magnetic" (2)`|None|
+|`frequency/time domain`|choice|`"wavelength(frequency domain)" (1), "time domain" (2)`|None|
+|`maximum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`minimum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`modulated gaussian wave`|number (0/1) or string|-|None|
+|`name`|string|-|None|
+|`phase shift`|number|-|None|
+|`pulse offset`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse type`|choice|`"standard" (1), "broadband" (2)`|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse width`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`type`|read-only|-|Read-only|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`wavelength span`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`x max`|number|-|Read-only for dipole sources|
+|`x min`|number|-|Read-only for dipole sources|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Read-only for dipole sources|
+|`y max`|number|-|Read-only for dipole sources|
+|`y min`|number|-|Read-only for dipole sources|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Read-only for dipole sources|
+|`z max`|number|-|Read-only for dipole sources|
+|`z min`|number|-|Read-only for dipole sources|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Read-only for dipole sources|
+
+### PlaneSource, 3D solver (`addplane`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`amplitude`|number|-|None|
+|`angle` (`angle theta`, `rotation angle`, `rotation angle theta`)|number|-|None|
+|`bandwidth`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`), `modulated gaussian wave` = `1`, and `pulse type` = `"broadband"` (or `2`) first|
+|`cells x`|number|-|None|
+|`cells y`|number|-|None|
+|`cells z`|number|-|None|
+|`central frequency`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) first|
+|`central wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) first|
+|`continuous wave`|number (0/1) or string|-|None|
+|`direction`|choice|`"forward" (1), "backward" (2)`|None|
+|`elliptically orientation angle`|number|-|Set `global polarization` = `1` and `polarization type` = `"Left Elliptically"` or `"Right Elliptically"` first|
+|`elliptically u`|number|-|Set `global polarization` = `1` and `polarization type` = `"Left Elliptically"` or `"Right Elliptically"` first|
+|`elliptically v`|number|-|Set `global polarization` = `1` and `polarization type` = `"Left Elliptically"` or `"Right Elliptically"` first|
+|`frequency points`|number|-|Set `multi-frequency field` = `1` first|
+|`frequency/time domain`|choice|`"wavelength(frequency domain)" (1), "time domain" (2)`|None|
+|`global polarization`|number (0/1) or string|-|None|
+|`incident axis`|choice|`"x" (1), "y" (2), "z" (3)`|None|
+|`linearly polarization` (`linearly polarization angle`, `polarization`, `polarization angle`)|number|-|Set `global polarization` = `1` and `polarization type` = `"Linearly"` first|
+|`local polarization`|number (0/1) or string|-|None|
+|`maximum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`minimum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`modulated gaussian wave`|number (0/1) or string|-|None|
+|`multi-frequency field`|number (0/1) or string|-|None|
+|`name`|string|-|None|
+|`order 1`|number|-|Set `local polarization` = `1` and `polarization type` = `"Radially"`, `"Azimuthally"`, or `"Vortex"` first|
+|`order 2`|number|-|Set `local polarization` = `1` and `polarization type` = `"Radially"`, `"Azimuthally"`, or `"Vortex"` first|
+|`phase shift`|number|-|None|
+|`phi` (`angle phi`, `rotation angle phi`)|number|-|None|
+|`polarization type`|choice|`Global: "Linearly" (1), "Left Circularly" (2), "Right Circularly" (3), "Left Elliptically" (4), "Right Elliptically" (5); Local: "Radially" (1), "Azimuthally" (2), "Vortex" (3), "Random" (4)`|Available only when `global polarization` = `1` (for global types) or `local polarization` = `1` (for local types)|
+|`pulse offset`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse type`|choice|`"standard" (1), "broadband" (2)`|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse width`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`type`|read-only|-|Read-only|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`user's polarization`|number (0/1) or string|-|None|
+|`wavelength span`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`x max`|number|-|Set `incident axis` != `"x"` first|
+|`x min`|number|-|Set `incident axis` != `"x"` first|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Set `incident axis` != `"x"` first|
+|`y max`|number|-|Set `incident axis` != `"y"` first|
+|`y min`|number|-|Set `incident axis` != `"y"` first|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Set `incident axis` != `"y"` first|
+|`z max`|number|-|Set `incident axis` != `"z"` first|
+|`z min`|number|-|Set `incident axis` != `"z"` first|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Set `incident axis` != `"z"` first|
+
+### PlaneSource, 2D or 2.5D solver (`addplane`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`amplitude`|number|-|None|
+|`angle` (`angle theta`, `rotation angle`, `rotation angle theta`)|number|-|None|
+|`bandwidth`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`), `modulated gaussian wave` = `1`, and `pulse type` = `"broadband"` (or `2`) first|
+|`cells x`|number|-|None|
+|`cells y`|number|-|None|
+|`cells z`|number|-|None|
+|`central frequency`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) first|
+|`central wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) first|
+|`continuous wave`|number (0/1) or string|-|None|
+|`direction`|choice|`"forward" (1), "backward" (2)`|None|
+|`frequency points`|number|-|Set `multi-frequency field` = `1` first|
+|`frequency/time domain`|choice|`"wavelength(frequency domain)" (1), "time domain" (2)`|None|
+|`incident axis`|choice|`"x" (1), "y" (2), "z" (3)`|None|
+|`maximum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`minimum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`modulated gaussian wave`|number (0/1) or string|-|None|
+|`multi-frequency field`|number (0/1) or string|-|None|
+|`name`|string|-|None|
+|`phase shift`|number|-|None|
+|`pulse offset`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse type`|choice|`"standard" (1), "broadband" (2)`|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse width`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`type`|read-only|-|Read-only|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`wavelength span`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`x max`|number|-|Set `incident axis` != `"x"` first|
+|`x min`|number|-|Set `incident axis` != `"x"` first|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Set `incident axis` != `"x"` first|
+|`y max`|number|-|Set `incident axis` != `"y"` first|
+|`y min`|number|-|Set `incident axis` != `"y"` first|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Set `incident axis` != `"y"` first|
+|`z max`|number|-|Set `incident axis` != `"z"` first|
+|`z min`|number|-|Set `incident axis` != `"z"` first|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Set `incident axis` != `"z"` first|
+
+### TFSFSource, 3D solver (`addtfsf`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`amplitude`|number|-|None|
+|`angle` (`angle theta`, `rotation angle`, `rotation angle theta`)|number|-|None|
+|`bandwidth`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`), `modulated gaussian wave` = `1`, and `pulse type` = `"broadband"` (or `2`) first|
+|`cells x`|number|-|None|
+|`cells y`|number|-|None|
+|`cells z`|number|-|None|
+|`central frequency`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) first|
+|`central wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) first|
+|`continuous wave`|number (0/1) or string|-|None|
+|`direction`|choice|`"forward" (1), "backward" (2)`|None|
+|`frequency/time domain`|choice|`"wavelength(frequency domain)" (1), "time domain" (2)`|None|
+|`incident axis`|choice|`"x" (1), "y" (2), "z" (3)`|None|
+|`linearly polarization` (`linearly polarization angle`, `polarization`, `polarization angle`)|number|-|None|
+|`maximum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`minimum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`modulated gaussian wave`|number (0/1) or string|-|None|
+|`name`|string|-|None|
+|`phase shift`|number|-|None|
+|`phi` (`angle phi`, `rotation angle phi`)|number|-|None|
+|`pulse offset`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse type`|choice|`"standard" (1), "broadband" (2)`|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse width`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`type`|read-only|-|Read-only|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`wavelength span`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### TFSFSource, 2D or 2.5D solver (`addtfsf`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`amplitude`|number|-|None|
+|`angle` (`angle theta`, `rotation angle`, `rotation angle theta`)|number|-|None|
+|`bandwidth`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`), `modulated gaussian wave` = `1`, and `pulse type` = `"broadband"` (or `2`) first|
+|`cells x`|number|-|None|
+|`cells y`|number|-|None|
+|`cells z`|number|-|None|
+|`central frequency`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) first|
+|`central wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) first|
+|`continuous wave`|number (0/1) or string|-|None|
+|`direction`|choice|`"forward" (1), "backward" (2)`|None|
+|`frequency/time domain`|choice|`"wavelength(frequency domain)" (1), "time domain" (2)`|None|
+|`incident axis`|choice|`"x" (1), "y" (2), "z" (3)`|None|
+|`linearly polarization` (`linearly polarization angle`, `polarization`, `polarization angle`)|number|-|Read-only (only available in 3D solver)|
+|`maximum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`minimum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`modulated gaussian wave`|number (0/1) or string|-|None|
+|`name`|string|-|None|
+|`phase shift`|number|-|None|
+|`pulse offset`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse type`|choice|`"standard" (1), "broadband" (2)`|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse width`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`type`|read-only|-|Read-only|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`wavelength span`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### ModeSource, 3D solver (`addmodesource`, `addmode`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`advanced pml settings`|number|-|None|
+|`amplitude`|number|-|None|
+|`angle` (`angle theta`, `rotation angle`, `rotation angle theta`)|number|-|None|
+|`automatically remove pml modes`|number (0/1) or string|-|None|
+|`bandwidth`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`), `modulated gaussian wave` = `1`, and `pulse type` = `"broadband"` (or `2`) first|
+|`bend location`|choice|`"simulation center" (0), "user specified" (1)`|Set `bent waveguide` = `1` first|
+|`bend location x`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` (or `1`) first|
+|`bend location y`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` (or `1`) first|
+|`bend location z`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` (or `1`) first|
+|`bend orientation`|number|-|Set `bent waveguide` = `1` first|
+|`bend radius`|number|-|Set `bent waveguide` = `1` first|
+|`bend waveguide width`|number|-|Set `bent waveguide` = `1` first|
+|`bent waveguide`|number (0/1) or string|-|None|
+|`cells x`|number|-|None|
+|`cells y`|number|-|None|
+|`cells z`|number|-|None|
+|`central frequency`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) first|
+|`central wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) first|
+|`continuous wave`|number (0/1) or string|-|None|
+|`direction`|choice|`"forward" (1), "backward" (2)`|None|
+|`frequency points`|number|-|Set `multi-frequency field` = `1` first|
+|`frequency/time domain`|choice|`"wavelength(frequency domain)" (1), "time domain" (2)`|None|
+|`guess value`|number|-|Set `use max refractive index` = `0` first|
+|`incident axis`|choice|`"x" (1), "y" (2), "z" (3)`|None|
+|`incident mode`|number|-|None|
+|`material sampling type`|number (0/1) or string|-|None|
+|`maximum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`minimum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`mode selection`|choice|`"fundamental mode" (1), "fundamental te mode" (2), "fundamental tm mode" (3), "user select" (4)`|None|
+|`modulated gaussian wave`|number (0/1) or string|-|None|
+|`multi-frequency field`|number (0/1) or string|-|None|
+|`name`|string|-|None|
+|`number of trial modes`|number|-|None|
+|`phase shift`|number|-|None|
+|`phi` (`angle phi`, `rotation angle phi`)|number|-|None|
+|`pml cells x1` (`pml cells x min`)|number|-|None|
+|`pml cells x2` (`pml cells x max`)|number|-|None|
+|`pml cells y1` (`pml cells y min`)|number|-|None|
+|`pml cells y2` (`pml cells y max`)|number|-|None|
+|`pml cells z1` (`pml cells z min`)|number|-|None|
+|`pml cells z2` (`pml cells z max`)|number|-|None|
+|`pml kappa`|number|-|Set `advanced pml settings` != `0` first|
+|`pml polynomial`|number|-|Set `advanced pml settings` != `0` first|
+|`pml sigma`|number|-|Set `advanced pml settings` != `0` first|
+|`pulse offset`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse type`|choice|`"standard" (1), "broadband" (2)`|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse width`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`rotation offset`|number|-|None|
+|`threshold for pml mode removal`|number|-|Set `automatically remove pml modes` = `1` first|
+|`total mode`|number|-|None|
+|`type`|read-only|-|Read-only|
+|`use max refractive index`|number (0/1) or string|-|None|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`wavelength span`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`x max`|number|-|Set `incident axis` != `"x"` first|
+|`x min`|number|-|Set `incident axis` != `"x"` first|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Set `incident axis` != `"x"` first|
+|`y max`|number|-|Set `incident axis` != `"y"` first|
+|`y min`|number|-|Set `incident axis` != `"y"` first|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Set `incident axis` != `"y"` first|
+|`z max`|number|-|Set `incident axis` != `"z"` first|
+|`z min`|number|-|Set `incident axis` != `"z"` first|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Set `incident axis` != `"z"` first|
+
+### ModeSource, 2D or 2.5D solver (`addmodesource`, `addmode`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`advanced pml settings`|number|-|None|
+|`amplitude`|number|-|None|
+|`angle` (`angle theta`, `rotation angle`, `rotation angle theta`)|number|-|None|
+|`automatically remove pml modes`|number (0/1) or string|-|None|
+|`bandwidth`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`), `modulated gaussian wave` = `1`, and `pulse type` = `"broadband"` (or `2`) first|
+|`bend location`|choice|`"simulation center" (0), "user specified" (1)`|Set `bent waveguide` = `1` first|
+|`bend location x`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` (or `1`) first|
+|`bend location y`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` (or `1`) first|
+|`bend location z`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` (or `1`) first|
+|`bend orientation`|number|-|Set `bent waveguide` = `1` first|
+|`bend radius`|number|-|Set `bent waveguide` = `1` first|
+|`bend waveguide width`|number|-|Set `bent waveguide` = `1` first|
+|`bent waveguide`|number (0/1) or string|-|None|
+|`cells x`|number|-|None|
+|`cells y`|number|-|None|
+|`cells z`|number|-|None|
+|`central frequency`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) first|
+|`central wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) first|
+|`continuous wave`|number (0/1) or string|-|None|
+|`direction`|choice|`"forward" (1), "backward" (2)`|None|
+|`frequency points`|number|-|Set `multi-frequency field` = `1` first|
+|`frequency/time domain`|choice|`"wavelength(frequency domain)" (1), "time domain" (2)`|None|
+|`guess value`|number|-|Set `use max refractive index` = `0` first|
+|`incident axis`|choice|`"x" (1), "y" (2), "z" (3)`|None|
+|`incident mode`|number|-|None|
+|`material sampling type`|number (0/1) or string|-|None|
+|`maximum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`minimum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`mode selection`|choice|`"fundamental mode" (1), "fundamental te mode" (2), "fundamental tm mode" (3), "user select" (4)`|None|
+|`modulated gaussian wave`|number (0/1) or string|-|None|
+|`multi-frequency field`|number (0/1) or string|-|None|
+|`name`|string|-|None|
+|`number of trial modes`|number|-|None|
+|`phase shift`|number|-|None|
+|`pml cells x1` (`pml cells x min`)|number|-|None|
+|`pml cells x2` (`pml cells x max`)|number|-|None|
+|`pml cells y1` (`pml cells y min`)|number|-|None|
+|`pml cells y2` (`pml cells y max`)|number|-|None|
+|`pml cells z1` (`pml cells z min`)|number|-|None|
+|`pml cells z2` (`pml cells z max`)|number|-|None|
+|`pml kappa`|number|-|Set `advanced pml settings` != `0` first|
+|`pml polynomial`|number|-|Set `advanced pml settings` != `0` first|
+|`pml sigma`|number|-|Set `advanced pml settings` != `0` first|
+|`pulse offset`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse type`|choice|`"standard" (1), "broadband" (2)`|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse width`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`rotation offset`|number|-|None|
+|`threshold for pml mode removal`|number|-|Set `automatically remove pml modes` = `1` first|
+|`total mode`|number|-|None|
+|`type`|read-only|-|Read-only|
+|`use max refractive index`|number (0/1) or string|-|None|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`wavelength span`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`x max`|number|-|Set `incident axis` != `"x"` first|
+|`x min`|number|-|Set `incident axis` != `"x"` first|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Set `incident axis` != `"x"` first|
+|`y max`|number|-|Set `incident axis` != `"y"` first|
+|`y min`|number|-|Set `incident axis` != `"y"` first|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Set `incident axis` != `"y"` first|
+|`z max`|number|-|Set `incident axis` != `"z"` first|
+|`z min`|number|-|Set `incident axis` != `"z"` first|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Set `incident axis` != `"z"` first|
+
+### GaussianSource, 3D solver (`addgaussian`, `addgaussiansource`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`amplitude`|number|-|None|
+|`angle` (`angle theta`, `rotation angle`, `rotation angle theta`)|number|-|None|
+|`bandwidth`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`), `modulated gaussian wave` = `1`, and `pulse type` = `"broadband"` (or `2`) first|
+|`cells x`|number|-|None|
+|`cells y`|number|-|None|
+|`cells z`|number|-|None|
+|`central frequency`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) first|
+|`central wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) first|
+|`continuous wave`|number (0/1) or string|-|None|
+|`direction`|choice|`"forward" (1), "backward" (2)`|None|
+|`distance from focus`|number|-|Set `use thin lens` = `1` (or `use scalar approximation` = `0`) first|
+|`distance from waist`|number|-|Set `use scalar approximation` = `1` (or `use thin lens` = `0`) first|
+|`elliptically orientation angle`|number|-|Set `global polarization` = `1` and `polarization type` = `"Left Elliptically"` or `"Right Elliptically"` first|
+|`elliptically u`|number|-|Set `global polarization` = `1` and `polarization type` = `"Left Elliptically"` or `"Right Elliptically"` first|
+|`elliptically v`|number|-|Set `global polarization` = `1` and `polarization type` = `"Left Elliptically"` or `"Right Elliptically"` first|
+|`frequency points`|number|-|Set `multi-frequency field` = `1` first|
+|`frequency/time domain`|choice|`"wavelength(frequency domain)" (1), "time domain" (2)`|None|
+|`global polarization`|number (0/1) or string|-|None|
+|`incident axis`|choice|`"x" (1), "y" (2), "z" (3)`|None|
+|`linearly polarization` (`linearly polarization angle`, `polarization`, `polarization angle`)|number|-|Set `global polarization` = `1` and `polarization type` = `"Linearly"` first|
+|`local polarization`|number (0/1) or string|-|None|
+|`maximum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`minimum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`modulated gaussian wave`|number (0/1) or string|-|None|
+|`multi-frequency field`|number (0/1) or string|-|None|
+|`na`|number|-|Set `use thin lens` = `1` (or `use scalar approximation` = `0`) first|
+|`name`|string|-|None|
+|`number of plane waves`|number|-|Set `use thin lens` = `1` (or `use scalar approximation` = `0`) first|
+|`offset from center`|number|-|Set `use scalar approximation` = `1` (or `use thin lens` = `0`) first|
+|`order 1`|number|-|Set `local polarization` = `1` and `polarization type` = `"Radially"`, `"Azimuthally"`, or `"Vortex"` first|
+|`order 2`|number|-|Set `local polarization` = `1` and `polarization type` = `"Radially"`, `"Azimuthally"`, or `"Vortex"` first|
+|`phase shift`|number|-|None|
+|`phi` (`angle phi`, `rotation angle phi`)|number|-|None|
+|`polarization type`|choice|`Global: "Linearly" (1), "Left Circularly" (2), "Right Circularly" (3), "Left Elliptically" (4), "Right Elliptically" (5); Local: "Radially" (1), "Azimuthally" (2), "Vortex" (3), "Random" (4)`|Available only when `global polarization` = `1` (for global types) or `local polarization` = `1` (for local types)|
+|`pulse offset`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse type`|choice|`"standard" (1), "broadband" (2)`|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse width`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`type`|read-only|-|Read-only|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`use scalar approximation`|number (0/1) or string|-|None|
+|`use thin lens`|number (0/1) or string|-|None|
+|`user's polarization`|number (0/1) or string|-|None|
+|`waist width`|number|-|Set `use scalar approximation` = `1` (or `use thin lens` = `0`) first|
+|`wavelength span`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`x max`|number|-|Set `incident axis` != `"x"` first|
+|`x min`|number|-|Set `incident axis` != `"x"` first|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Set `incident axis` != `"x"` first|
+|`y max`|number|-|Set `incident axis` != `"y"` first|
+|`y min`|number|-|Set `incident axis` != `"y"` first|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Set `incident axis` != `"y"` first|
+|`z max`|number|-|Set `incident axis` != `"z"` first|
+|`z min`|number|-|Set `incident axis` != `"z"` first|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Set `incident axis` != `"z"` first|
+
+### GaussianSource, 2D or 2.5D solver (`addgaussian`, `addgaussiansource`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`amplitude`|number|-|None|
+|`angle` (`angle theta`, `rotation angle`, `rotation angle theta`)|number|-|None|
+|`bandwidth`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`), `modulated gaussian wave` = `1`, and `pulse type` = `"broadband"` (or `2`) first|
+|`cells x`|number|-|None|
+|`cells y`|number|-|None|
+|`cells z`|number|-|None|
+|`central frequency`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) first|
+|`central wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) first|
+|`continuous wave`|number (0/1) or string|-|None|
+|`direction`|choice|`"forward" (1), "backward" (2)`|None|
+|`distance from focus`|number|-|Set `use thin lens` = `1` (or `use scalar approximation` = `0`) first|
+|`distance from waist`|number|-|Set `use scalar approximation` = `1` (or `use thin lens` = `0`) first|
+|`frequency points`|number|-|Set `multi-frequency field` = `1` first|
+|`frequency/time domain`|choice|`"wavelength(frequency domain)" (1), "time domain" (2)`|None|
+|`incident axis`|choice|`"x" (1), "y" (2), "z" (3)`|None|
+|`maximum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`minimum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`modulated gaussian wave`|number (0/1) or string|-|None|
+|`multi-frequency field`|number (0/1) or string|-|None|
+|`na`|number|-|Set `use thin lens` = `1` (or `use scalar approximation` = `0`) first|
+|`name`|string|-|None|
+|`number of plane waves`|number|-|Set `use thin lens` = `1` (or `use scalar approximation` = `0`) first|
+|`offset from center`|number|-|Set `use scalar approximation` = `1` (or `use thin lens` = `0`) first|
+|`phase shift`|number|-|None|
+|`pulse offset`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse type`|choice|`"standard" (1), "broadband" (2)`|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse width`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`type`|read-only|-|Read-only|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`use scalar approximation`|number (0/1) or string|-|None|
+|`use thin lens`|number (0/1) or string|-|None|
+|`waist width`|number|-|Set `use scalar approximation` = `1` (or `use thin lens` = `0`) first|
+|`wavelength span`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`x max`|number|-|Set `incident axis` != `"x"` first|
+|`x min`|number|-|Set `incident axis` != `"x"` first|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Set `incident axis` != `"x"` first|
+|`y max`|number|-|Set `incident axis` != `"y"` first|
+|`y min`|number|-|Set `incident axis` != `"y"` first|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Set `incident axis` != `"y"` first|
+|`z max`|number|-|Set `incident axis` != `"z"` first|
+|`z min`|number|-|Set `incident axis` != `"z"` first|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Set `incident axis` != `"z"` first|
+
+### ImportSource, 3D solver (`addimportsource`, `addimportedsource`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`amplitude`|number|-|None|
+|`angle` (`angle theta`, `rotation angle`, `rotation angle theta`)|number|-|Read-only (not supported for import sources)|
+|`bandwidth`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`), `modulated gaussian wave` = `1`, and `pulse type` = `"broadband"` (or `2`) first|
+|`cells x`|number|-|None|
+|`cells y`|number|-|None|
+|`cells z`|number|-|None|
+|`central frequency`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) first|
+|`central wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) first|
+|`continuous wave`|number (0/1) or string|-|None|
+|`direction`|choice|`"forward" (1), "backward" (2)`|None|
+|`finite-difference type`|choice|`"central finite difference" (1), "yeecell-based finite difference" (2)`|None|
+|`frequency/time domain`|choice|`"wavelength(frequency domain)" (1), "time domain" (2)`|None|
+|`imported data from path`|string|-|None|
+|`incident axis`|choice|`"x" (1), "y" (2), "z" (3)`|Available only before field data is imported (while `IsEmptyImportDM()` is true)|
+|`linearly polarization` (`linearly polarization angle`, `polarization`, `polarization angle`)|number|-|Read-only (not yet supported)|
+|`maximum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`minimum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`modulated gaussian wave`|number (0/1) or string|-|None|
+|`name`|string|-|None|
+|`phase shift`|number|-|None|
+|`phi` (`angle phi`, `rotation angle phi`)|number|-|Read-only (not supported for import sources)|
+|`pulse offset`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse type`|choice|`"standard" (1), "broadband" (2)`|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse width`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`type`|read-only|-|Read-only|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`wavelength span`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`x max`|number|-|Set `incident axis` != `"x"` first and available only before field data is imported|
+|`x min`|number|-|Set `incident axis` != `"x"` first and available only before field data is imported|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Set `incident axis` != `"x"` first and available only before field data is imported|
+|`y max`|number|-|Set `incident axis` != `"y"` first and available only before field data is imported|
+|`y min`|number|-|Set `incident axis` != `"y"` first and available only before field data is imported|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Set `incident axis` != `"y"` first and available only before field data is imported|
+|`z max`|number|-|Set `incident axis` != `"z"` first and available only before field data is imported|
+|`z min`|number|-|Set `incident axis` != `"z"` first and available only before field data is imported|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Set `incident axis` != `"z"` first and available only before field data is imported|
+
+### ImportSource, 2D or 2.5D solver (`addimportsource`, `addimportedsource`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`amplitude`|number|-|None|
+|`angle` (`angle theta`, `rotation angle`, `rotation angle theta`)|number|-|Read-only (not supported for import sources)|
+|`bandwidth`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`), `modulated gaussian wave` = `1`, and `pulse type` = `"broadband"` (or `2`) first|
+|`cells x`|number|-|None|
+|`cells y`|number|-|None|
+|`cells z`|number|-|None|
+|`central frequency`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) first|
+|`central wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) first|
+|`continuous wave`|number (0/1) or string|-|None|
+|`direction`|choice|`"forward" (1), "backward" (2)`|None|
+|`finite-difference type`|choice|`"central finite difference" (1), "yeecell-based finite difference" (2)`|None|
+|`frequency/time domain`|choice|`"wavelength(frequency domain)" (1), "time domain" (2)`|None|
+|`imported data from path`|string|-|None|
+|`incident axis`|choice|`"x" (1), "y" (2), "z" (3)`|Available only before field data is imported (while `IsEmptyImportDM()` is true)|
+|`linearly polarization` (`linearly polarization angle`, `polarization`, `polarization angle`)|number|-|Read-only (not yet supported)|
+|`maximum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`minimum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`modulated gaussian wave`|number (0/1) or string|-|None|
+|`name`|string|-|None|
+|`phase shift`|number|-|None|
+|`pulse offset`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse type`|choice|`"standard" (1), "broadband" (2)`|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`pulse width`|number|-|Set `frequency/time domain` = `"time domain"` (or `2`) and `modulated gaussian wave` = `1` first|
+|`type`|read-only|-|Read-only|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`wavelength span`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` (or `1`) and `modulated gaussian wave` = `1` first|
+|`x max`|number|-|Set `incident axis` != `"x"` first and available only before field data is imported|
+|`x min`|number|-|Set `incident axis` != `"x"` first and available only before field data is imported|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Set `incident axis` != `"x"` first and available only before field data is imported|
+|`y max`|number|-|Set `incident axis` != `"y"` first and available only before field data is imported|
+|`y min`|number|-|Set `incident axis` != `"y"` first and available only before field data is imported|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Set `incident axis` != `"y"` first and available only before field data is imported|
+|`z max`|number|-|Set `incident axis` != `"z"` first and available only before field data is imported|
+|`z min`|number|-|Set `incident axis` != `"z"` first and available only before field data is imported|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Set `incident axis` != `"z"` first and available only before field data is imported|
 
 ## Ports
 
-|Object|Return values|
-|:---|:---|
-|Port Group, 3D or 2.5D solver (`addportgroup`)|`as source port` `as source port id` `bandwidth` `central frequency` `central wavelength` `incident mode id` `maximum wavelength` `min sampling per cycle` `minimum wavelength` `name` `per # of dx` `per # of dy` `per # of dz` `pulse offset` `pulse type` `pulse width` `type` `wavelength points` `wavelength span`|
-|Port Group, 2D solver (`addportgroup`)|`as source port` `as source port id` `bandwidth` `central frequency` `central wavelength` `incident mode id` `maximum wavelength` `min sampling per cycle` `minimum wavelength` `name` `per # of dx` `per # of dz` `pulse offset` `pulse type` `pulse width` `type` `wavelength points` `wavelength span`|
-|ModePort, 3D solver (`addmodeport`, `addport`)|`advanced pml settings` `amplitude` `angle` `automatically remove pml modes` `bend location` `bend location x` `bend location y` `bend location z` `bend orientation` `bend radius` `bend waveguide width` `bent waveguide` `cells x` `cells y` `cells z` `direction` `frequency points` `guess value` `incident axis` `material sampling type` `mode selection` `multi-frequency field` `name` `number of trial modes` `phase shift` `phi` `pml cells x1` `pml cells x2` `pml cells y1` `pml cells y2` `pml cells z1` `pml cells z2` `pml kappa` `pml polynomial` `pml sigma` `rotation offset` `selected mode indices` `selectmode` `threshold for pml mode removal` `total mode` `type` `use max refractive index` `use relative coordinate` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|ModePort, 2D or 2.5D solver (`addmodeport`, `addport`)|`advanced pml settings` `amplitude` `angle` `automatically remove pml modes` `bend location` `bend location x` `bend location y` `bend location z` `bend orientation` `bend radius` `bend waveguide width` `bent waveguide` `cells x` `cells y` `cells z` `direction` `frequency points` `guess value` `incident axis` `material sampling type` `mode selection` `multi-frequency field` `name` `number of trial modes` `phase shift` `pml cells x1` `pml cells x2` `pml cells y1` `pml cells y2` `pml cells z1` `pml cells z2` `pml kappa` `pml polynomial` `pml sigma` `rotation offset` `selected mode indices` `selectmode` `threshold for pml mode removal` `total mode` `type` `use max refractive index` `use relative coordinate` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|EMEPort (`addemeport`)|`advanced pml settings` `angle` `automatically remove pml modes` `bend location` `bend location x` `bend location y` `bend location z` `bend orientation` `bend radius` `bent waveguide` `boundary conditions x max` `boundary conditions x min` `boundary conditions y max` `boundary conditions y min` `cells x` `cells y` `cells z` `incident axis` `mode selection` `name` `number of trial modes` `phi` `pml cells x1` `pml cells x2` `pml cells y1` `pml cells y2` `pml kappa` `pml polynomial` `pml sigma` `port location` `rotation offset` `selected mode indices` `threshold for pml mode removal` `total mode` `type` `use max refractive index` `use relative coordinate` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|Import Generation (`addimportgeneration`)|`name` `type` `use relative coordinate` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
+### Port Group, 3D or 2.5D solver (`addportgroup`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`as source port`|string|-|None|
+|`as source port id`|number|-|None|
+|`bandwidth`|number|-|Set `frequency/time domain` = `"time domain"` and `modulated gaussian wave` = `1` and `pulse type` = `"broadband"` first|
+|`central frequency`|number|-|Set `frequency/time domain` = `"time domain"` first|
+|`central wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` first|
+|`incident mode id`|number|-|None|
+|`maximum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` and `modulated gaussian wave` = `1` first|
+|`min sampling per cycle`|number|-|None|
+|`minimum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` and `modulated gaussian wave` = `1` first|
+|`name`|string|-|None|
+|`per # of dx`|number|-|Available only when the object's internal `spatial_type` spans X (not `SpatialPoint` / `SpatialLinearY` / `SpatialLinearZ` / `Spatial2DXNormal`)|
+|`per # of dy`|number|-|Available only when the object's internal `spatial_type` spans Y (not `SpatialPoint` / `SpatialLinearX` / `SpatialLinearZ` / `Spatial2DYNormal`)|
+|`per # of dz`|number|-|Available only when the object's internal `spatial_type` spans Z (not `SpatialPoint` / `SpatialLinearX` / `SpatialLinearY` / `Spatial2DZNormal`)|
+|`pulse offset`|number|-|Set `frequency/time domain` = `"time domain"` and `modulated gaussian wave` = `1` first|
+|`pulse type`|choice|`"standard" (1), "broadband" (2)`|Set `frequency/time domain` = `"time domain"` and `modulated gaussian wave` = `1` first|
+|`pulse width`|number|-|Set `frequency/time domain` = `"time domain"` and `modulated gaussian wave` = `1` first|
+|`type`|read-only|-|Read-only|
+|`wavelength points` (`frequency points (MonitorMode)`)|number|-|None|
+|`wavelength span`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` and `modulated gaussian wave` = `1` first|
+
+### Port Group, 2D solver (`addportgroup`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`as source port`|string|-|None|
+|`as source port id`|number|-|None|
+|`bandwidth`|number|-|Set `frequency/time domain` = `"time domain"` and `modulated gaussian wave` = `1` and `pulse type` = `"broadband"` first|
+|`central frequency`|number|-|Set `frequency/time domain` = `"time domain"` first|
+|`central wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` first|
+|`incident mode id`|number|-|None|
+|`maximum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` and `modulated gaussian wave` = `1` first|
+|`min sampling per cycle`|number|-|None|
+|`minimum wavelength`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` and `modulated gaussian wave` = `1` first|
+|`name`|string|-|None|
+|`per # of dx`|number|-|Available only when the object's internal `spatial_type` spans X (not `SpatialPoint` / `SpatialLinearY` / `SpatialLinearZ` / `Spatial2DXNormal`)|
+|`per # of dz`|number|-|Available only when the object's internal `spatial_type` spans Z (not `SpatialPoint` / `SpatialLinearX` / `SpatialLinearY` / `Spatial2DZNormal`)|
+|`pulse offset`|number|-|Set `frequency/time domain` = `"time domain"` and `modulated gaussian wave` = `1` first|
+|`pulse type`|choice|`"standard" (1), "broadband" (2)`|Set `frequency/time domain` = `"time domain"` and `modulated gaussian wave` = `1` first|
+|`pulse width`|number|-|Set `frequency/time domain` = `"time domain"` and `modulated gaussian wave` = `1` first|
+|`type`|read-only|-|Read-only|
+|`wavelength points` (`frequency points (MonitorMode)`)|number|-|None|
+|`wavelength span`|number|-|Set `frequency/time domain` = `"wavelength(frequency domain)"` and `modulated gaussian wave` = `1` first|
+
+### EME Port Group
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`as source port`|string|-|None|
+|`as source port id`|number|-|None|
+|`incident mode id`|number|-|None|
+|`name`|string|-|Read-only for EME group ports|
+|`type`|read-only|-|Read-only|
+
+### ModePort, 3D solver (`addmodeport`, `addport`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`advanced pml settings`|number|-|None|
+|`amplitude`|number|-|None|
+|`angle` (`angle theta`, `rotation angle`, `rotation angle theta`)|number|-|None|
+|`automatically remove pml modes`|number (0/1) or string|-|None|
+|`bend location`|choice|`"simulation center" (0), "user specified" (1)`|Set `bent waveguide` = `1` first|
+|`bend location x`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend location y`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend location z`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend orientation`|number|-|Set `bent waveguide` = `1` first|
+|`bend radius`|number|-|Set `bent waveguide` = `1` first|
+|`bend waveguide width`|number|-|Set `bent waveguide` = `1` first|
+|`bent waveguide`|number (0/1) or string|-|None|
+|`cells x`|number|-|None|
+|`cells y`|number|-|None|
+|`cells z`|number|-|None|
+|`direction`|choice|`"forward" (1), "backward" (2)`|None|
+|`frequency points`|number|-|Set `multi-frequency field` = `1` first|
+|`guess value`|number|-|Set `use max refractive index` = `0` first|
+|`incident axis`|choice|`"x" (1), "y" (2), "z" (3)`|None|
+|`material sampling type`|number (0/1) or string|-|None|
+|`mode selection`|choice|`"fundamental mode" (1), "fundamental te mode" (2), "fundamental tm mode" (3), "user select" (4)`|None|
+|`multi-frequency field`|number (0/1) or string|-|None|
+|`name`|string|-|None|
+|`number of trial modes`|number|-|None|
+|`phase shift`|number|-|None|
+|`phi` (`angle phi`, `rotation angle phi`)|number|-|Available only when using 3D solver (`is_3d` not `2D`/`2.5D`)|
+|`pml cells x1` (`pml cells x min`)|number|-|None|
+|`pml cells x2` (`pml cells x max`)|number|-|None|
+|`pml cells y1` (`pml cells y min`)|number|-|None|
+|`pml cells y2` (`pml cells y max`)|number|-|None|
+|`pml cells z1` (`pml cells z min`)|number|-|None|
+|`pml cells z2` (`pml cells z max`)|number|-|None|
+|`pml kappa`|number|-|Set `advanced pml settings` = `1` first|
+|`pml polynomial`|number|-|Set `advanced pml settings` = `1` first|
+|`pml sigma`|number|-|Set `advanced pml settings` = `1` first|
+|`rotation offset`|number|-|None|
+|`selected mode indices`|array|-|Set `mode selection` = `"user select"` first|
+|`selectmode`|number or array|-|None|
+|`threshold for pml mode removal`|number|-|Set `automatically remove pml modes` = `1` first|
+|`total mode`|number|-|None|
+|`type`|read-only|-|Read-only|
+|`use max refractive index`|number (0/1) or string|-|None|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|Set `incident axis` != `"x"` first|
+|`x min`|number|-|Set `incident axis` != `"x"` first|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Set `incident axis` != `"x"` first|
+|`y max`|number|-|Set `incident axis` != `"y"` first|
+|`y min`|number|-|Set `incident axis` != `"y"` first|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Set `incident axis` != `"y"` first|
+|`z max`|number|-|Set `incident axis` != `"z"` first|
+|`z min`|number|-|Set `incident axis` != `"z"` first|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Set `incident axis` != `"z"` first|
+
+### ModePort, 2D or 2.5D solver (`addmodeport`, `addport`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`advanced pml settings`|number|-|None|
+|`amplitude`|number|-|None|
+|`angle` (`angle theta`, `rotation angle`, `rotation angle theta`)|number|-|None|
+|`automatically remove pml modes`|number (0/1) or string|-|None|
+|`bend location`|choice|`"simulation center" (0), "user specified" (1)`|Set `bent waveguide` = `1` first|
+|`bend location x`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend location y`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend location z`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend orientation`|number|-|Set `bent waveguide` = `1` first|
+|`bend radius`|number|-|Set `bent waveguide` = `1` first|
+|`bend waveguide width`|number|-|Set `bent waveguide` = `1` first|
+|`bent waveguide`|number (0/1) or string|-|None|
+|`cells x`|number|-|None|
+|`cells y`|number|-|None|
+|`cells z`|number|-|None|
+|`direction`|choice|`"forward" (1), "backward" (2)`|None|
+|`frequency points`|number|-|Set `multi-frequency field` = `1` first|
+|`guess value`|number|-|Set `use max refractive index` = `0` first|
+|`incident axis`|choice|`"x" (1), "y" (2), "z" (3)`|None|
+|`material sampling type`|number (0/1) or string|-|None|
+|`mode selection`|choice|`"fundamental mode" (1), "fundamental te mode" (2), "fundamental tm mode" (3), "user select" (4)`|Available only when 2D/2.5D solver polarization matches for `"fundamental te mode"` (requires TE) or `"fundamental tm mode"` (requires TM); otherwise unavailable|
+|`multi-frequency field`|number (0/1) or string|-|None|
+|`name`|string|-|None|
+|`number of trial modes`|number|-|None|
+|`phase shift`|number|-|None|
+|`pml cells x1` (`pml cells x min`)|number|-|None|
+|`pml cells x2` (`pml cells x max`)|number|-|None|
+|`pml cells y1` (`pml cells y min`)|number|-|None|
+|`pml cells y2` (`pml cells y max`)|number|-|None|
+|`pml cells z1` (`pml cells z min`)|number|-|None|
+|`pml cells z2` (`pml cells z max`)|number|-|None|
+|`pml kappa`|number|-|Set `advanced pml settings` = `1` first|
+|`pml polynomial`|number|-|Set `advanced pml settings` = `1` first|
+|`pml sigma`|number|-|Set `advanced pml settings` = `1` first|
+|`rotation offset`|number|-|None|
+|`selected mode indices`|array|-|Set `mode selection` = `"user select"` first|
+|`selectmode`|number or array|-|None|
+|`threshold for pml mode removal`|number|-|Set `automatically remove pml modes` = `1` first|
+|`total mode`|number|-|None|
+|`type`|read-only|-|Read-only|
+|`use max refractive index`|number (0/1) or string|-|None|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|Set `incident axis` != `"x"` first|
+|`x min`|number|-|Set `incident axis` != `"x"` first|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Set `incident axis` != `"x"` first|
+|`y max`|number|-|Set `incident axis` != `"y"` first|
+|`y min`|number|-|Set `incident axis` != `"y"` first|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Set `incident axis` != `"y"` first|
+|`z max`|number|-|Set `incident axis` != `"z"` first|
+|`z min`|number|-|Set `incident axis` != `"z"` first|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Set `incident axis` != `"z"` first|
+
+### EMEPort (`addemeport`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`advanced pml settings`|number|-|None|
+|`angle` (`angle theta`, `rotation angle`, `rotation angle theta`)|number|-|None|
+|`automatically remove pml modes`|number (0/1) or string|-|None|
+|`bend location`|choice|`"simulation center" (0), "user specified" (1)`|Set `bent waveguide` = `1` first|
+|`bend location x`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend location y`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend location z`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend orientation`|number|-|Set `bent waveguide` = `1` first|
+|`bend radius`|number|-|Set `bent waveguide` = `1` first|
+|`bent waveguide`|number (0/1) or string|-|None|
+|`boundary conditions x max` (`bct x max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions x min` (`bct x min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions y max` (`bct y max`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`boundary conditions y min` (`bct y min`)|choice|`"pml" (1), "periodic" / "pbc" (2), "metal" / "pec" (3), "pmc" (4), "symmetric" (6), "anti-symmetric" (7)`|None|
+|`cells x`|number|-|Read-only (for monitors other than port mode)|
+|`cells y`|number|-|Read-only (for monitors other than port mode)|
+|`cells z`|number|-|Read-only (for monitors other than port mode)|
+|`incident axis`|choice|`"x" (1), "y" (2), "z" (3)`|Read-only (fixed by EME solver propagation axis)|
+|`mode selection`|choice|`"fundamental mode" (1), "fundamental te mode" (2), "fundamental tm mode" (3), "user select" (4)`|Available only when 2D/2.5D solver polarization matches for `"fundamental te mode"` (requires TE) or `"fundamental tm mode"` (requires TM); otherwise unavailable|
+|`name`|string|-|None|
+|`number of trial modes`|number|-|None|
+|`phi` (`angle phi`, `rotation angle phi`)|number|-|Available only when using 3D solver (`is_3d` not `2D`/`2.5D`)|
+|`pml cells x1` (`pml cells x min`)|number|-|None|
+|`pml cells x2` (`pml cells x max`)|number|-|None|
+|`pml cells y1` (`pml cells y min`)|number|-|None|
+|`pml cells y2` (`pml cells y max`)|number|-|None|
+|`pml kappa`|number|-|Set `advanced pml settings` = `1` first|
+|`pml polynomial`|number|-|Set `advanced pml settings` = `1` first|
+|`pml sigma`|number|-|Set `advanced pml settings` = `1` first|
+|`port location`|choice|`"left" (1), "right" (2)`|None|
+|`rotation offset`|number|-|None|
+|`selected mode indices`|array|-|Set `mode selection` = `"user select"` first|
+|`threshold for pml mode removal`|number|-|Set `automatically remove pml modes` = `1` first|
+|`total mode`|number|-|None|
+|`type`|read-only|-|Read-only|
+|`use max refractive index`|number (0/1) or string|-|None|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|Available only when EME propagation axis is not X and port `spatial_type` spans X|
+|`x min`|number|-|Available only when EME propagation axis is not X and port `spatial_type` spans X|
+|`x pos` (`x`)|number|-|Available only when EME propagation axis is not X|
+|`x span`|number|-|Available only when EME propagation axis is not X and port `spatial_type` spans X|
+|`y max`|number|-|Available only when EME propagation axis is not Y and port `spatial_type` spans Y|
+|`y min`|number|-|Available only when EME propagation axis is not Y and port `spatial_type` spans Y|
+|`y pos` (`y`)|number|-|Available only when EME propagation axis is not Y|
+|`y span`|number|-|Available only when EME propagation axis is not Y and port `spatial_type` spans Y|
+|`z max`|number|-|Available only when EME propagation axis is not Z and port `spatial_type` spans Z|
+|`z min`|number|-|Available only when EME propagation axis is not Z and port `spatial_type` spans Z|
+|`z pos` (`z`)|number|-|Available only when EME propagation axis is not Z|
+|`z span`|number|-|Available only when EME propagation axis is not Z and port `spatial_type` spans Z|
+
+### Import Generation (`addimportgeneration`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`name`|string|-|None|
+|`type`|read-only|-|Read-only|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
 
 ## Monitors
 
-|Object|Return values|
-|:---|:---|
-|FDFPMonitor (`addpowermonitor`, `addfieldmonitor`, `adddftmonitor`)|`apodization center` `apodization function` `apodization time width` `apodization type` `base on source setting` `central frequency` `central wavelength` `components` `desired sampling` `enable mode expansion` `ex` `ey` `ez` `frequency spacing` `frequency span` `hx` `hy` `hz` `maximum frequency` `maximum wavelength` `min sampling per cycle` `minimum frequency` `minimum wavelength` `name` `nyquist limit` `per # of dt` `per # of dx` `per # of dy` `per # of dz` `px` `py` `pz` `record data in pml` `sampling frequency` `spatial interpolation` `spatial type` `type` `use relative coordinate` `wavelength points` `wavelength spacing` `wavelength span` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|FDFPMonitor, mode expansion on, 3D solver (`addpowermonitor`, `addfieldmonitor`, `adddftmonitor`)|`advanced pml settings` `angle` `apodization center` `apodization function` `apodization time width` `apodization type` `automatically remove pml modes` `base on source setting` `bend location` `bend location x` `bend location y` `bend location z` `bend orientation` `bend radius` `bend waveguide width` `bent waveguide` `central frequency` `central wavelength` `components` `desired sampling` `direction` `enable mode expansion` `ex` `ey` `ez` `frequency points` `frequency spacing` `frequency span` `guess value` `hx` `hy` `hz` `incident axis` `material sampling type` `maximum frequency` `maximum wavelength` `min sampling per cycle` `minimum frequency` `minimum wavelength` `mode selection` `multi-frequency field` `name` `number of trial modes` `nyquist limit` `per # of dt` `per # of dx` `per # of dy` `per # of dz` `phi` `pml cells x1` `pml cells x2` `pml cells y1` `pml cells y2` `pml cells z1` `pml cells z2` `pml kappa` `pml polynomial` `pml sigma` `px` `py` `pz` `record data in pml` `rotation offset` `sampling frequency` `spatial type` `threshold for pml mode removal` `total mode` `type` `use max refractive index` `use relative coordinate` `wavelength points` `wavelength spacing` `wavelength span` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|FDFPMonitor, mode expansion on, 2D or 2.5D solver (`addpowermonitor`, `addfieldmonitor`, `adddftmonitor`)|`advanced pml settings` `angle` `apodization center` `apodization function` `apodization time width` `apodization type` `automatically remove pml modes` `base on source setting` `bend location` `bend location x` `bend location y` `bend location z` `bend orientation` `bend radius` `bend waveguide width` `bent waveguide` `central frequency` `central wavelength` `components` `desired sampling` `direction` `enable mode expansion` `ex` `ey` `ez` `frequency points` `frequency spacing` `frequency span` `guess value` `hx` `hy` `hz` `incident axis` `material sampling type` `maximum frequency` `maximum wavelength` `min sampling per cycle` `minimum frequency` `minimum wavelength` `mode selection` `multi-frequency field` `name` `number of trial modes` `nyquist limit` `per # of dt` `per # of dx` `per # of dy` `per # of dz` `pml cells x1` `pml cells x2` `pml cells y1` `pml cells y2` `pml cells z1` `pml cells z2` `pml kappa` `pml polynomial` `pml sigma` `px` `py` `pz` `record data in pml` `rotation offset` `sampling frequency` `spatial interpolation` `threshold for pml mode removal` `total mode` `type` `use max refractive index` `use relative coordinate` `wavelength points` `wavelength spacing` `wavelength span` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|TimeMonitor (`addtimemonitor`, `addtime`)|`components` `ex` `ey` `ez` `hx` `hy` `hz` `min sampling per cycle` `name` `per # of dt` `per # of dx` `per # of dy` `per # of dz` `px` `py` `pz` `record data in pml` `sampling rate` `spatial interpolation` `spatial type` `start time` `stop time` `stop time type` `type` `use relative coordinate` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|IndexMonitor (`addindexmonitor`, `addindex`)|`base on source setting` `central frequency` `central wavelength` `frequency spacing` `frequency span` `maximum frequency` `maximum wavelength` `minimum frequency` `minimum wavelength` `name` `per # of dx` `per # of dy` `per # of dz` `record data in pml` `record surface conductivity` `spatial interpolation` `spatial type` `type` `use relative coordinate` `wavelength points` `wavelength spacing` `wavelength span` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|IndexMonitor (EME) (`addemeindex`)|`name` `per # of dx` `per # of dy` `record surface conductivity` `spatial type` `type` `use relative coordinate` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|EMEProfileMonitor (`addemeprofile`)|`name` `per # of dx` `per # of dy` `propagation direction resolution` `spatial type` `type` `use relative coordinate` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|RCWAFieldMonitor (`addrcwafieldmonitor`)|`Ex` `Ey` `Ez` `Hx` `Hy` `Hz` `name` `spatial type` `type` `use relative coordinate` `x grid custom` `x grid spacing` `x max` `x min` `x number points` `x pos` `x span` `y grid custom` `y grid spacing` `y max` `y min` `y number points` `y pos` `y span` `z grid custom` `z grid spacing` `z max` `z min` `z number points` `z pos` `z span`|
+### FDFPMonitor (`addpowermonitor`, `addfieldmonitor`, `adddftmonitor`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`apodization center`|number|-|Set `apodization type` != `"none"` first|
+|`apodization function`|choice|`"gaussian" (1), "bartlett" (2), "blackman" (3), "connes" (4), "cosine" (5), "hanning" (6), "hamming" (7), "welch" (8), "uniform" (9)`|None|
+|`apodization time width`|number|-|Set `apodization type` != `"none"` first|
+|`apodization type`|choice|`"none" (1), "full" (2), "start" (3), "end" (4)`|None|
+|`base on source setting`|number (0/1) or string|-|None|
+|`central frequency`|number|-|Set `base on source setting` = `0` first|
+|`central wavelength`|number|-|Set `base on source setting` = `0` first|
+|`components`|choice|`"all", or combination of "ex", "ey", "ez", "hx", "hy", "hz", "px", "py", "pz"`|Set conflicting `px`/`py`/`pz` = `0` first (enabled Poynting components lock their required field components and `"all"`)|
+|`desired sampling`|read-only|-|Read-only (cannot be set)|
+|`enable mode expansion`|number (0/1) or string|-|None|
+|`ex` (`Ex` in RCWAFieldMonitor)|number (0/1) or string|-|Set `py` = `0` and `pz` = `0` first|
+|`ey` (`Ey` in RCWAFieldMonitor)|number (0/1) or string|-|Set `px` = `0` and `pz` = `0` first|
+|`ez` (`Ez` in RCWAFieldMonitor)|number (0/1) or string|-|Set `px` = `0` and `py` = `0` first|
+|`frequency spacing`|number|-|Set `base on source setting` = `0` first|
+|`frequency span`|number|-|Set `base on source setting` = `0` first|
+|`hx` (`Hx` in RCWAFieldMonitor)|number (0/1) or string|-|Set `py` = `0` and `pz` = `0` first|
+|`hy` (`Hy` in RCWAFieldMonitor)|number (0/1) or string|-|Set `px` = `0` and `pz` = `0` first|
+|`hz` (`Hz` in RCWAFieldMonitor)|number (0/1) or string|-|Set `px` = `0` and `py` = `0` first|
+|`maximum frequency`|number|-|Set `base on source setting` = `0` first|
+|`maximum wavelength`|number|-|Set `base on source setting` = `0` first|
+|`min sampling per cycle`|number|-|None|
+|`minimum frequency`|number|-|Set `base on source setting` = `0` first|
+|`minimum wavelength`|number|-|Set `base on source setting` = `0` first|
+|`name`|string|-|None|
+|`nyquist limit`|read-only|-|Read-only (cannot be set)|
+|`per # of dt`|read-only|-|Read-only (auto-determined by `min sampling per cycle`)|
+|`per # of dx`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`per # of dy`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`per # of dz`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`px`|number (0/1) or string|-|None|
+|`py`|number (0/1) or string|-|None|
+|`pz`|number (0/1) or string|-|None|
+|`record data in pml`|number (0/1) or string|-|None|
+|`sampling frequency`|read-only|-|Read-only (cannot be set)|
+|`spatial interpolation`|choice|`"nearest mesh cell" (1), "none" (2)`|None|
+|`spatial type`|choice|`"point" (1), "linear x" (2), "linear y" (3), "linear z" (4), "2d x" / "2d x normal" (5), "2d y" / "2d y normal" (6), "2d z" / "2d z normal" (7), "3d" (8)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`wavelength points` (`frequency points (MonitorMode)`)|number|-|None|
+|`wavelength spacing`|number|-|Set `base on source setting` = `0` first|
+|`wavelength span`|number|-|Set `base on source setting` = `0` first|
+|`x max`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x min`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`y max`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y min`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`z max`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z min`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+
+### FDFPMonitor, mode expansion on, 3D solver (`addpowermonitor`, `addfieldmonitor`, `adddftmonitor`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`advanced pml settings`|number|-|Set `enable mode expansion` = `1` first|
+|`angle` (`angle theta`, `rotation angle`, `rotation angle theta`)|number|-|Set `enable mode expansion` = `1` first|
+|`apodization center`|number|-|Set `apodization type` != `"none"` first|
+|`apodization function`|choice|`"gaussian" (1), "bartlett" (2), "blackman" (3), "connes" (4), "cosine" (5), "hanning" (6), "hamming" (7), "welch" (8), "uniform" (9)`|None|
+|`apodization time width`|number|-|Set `apodization type` != `"none"` first|
+|`apodization type`|choice|`"none" (1), "full" (2), "start" (3), "end" (4)`|None|
+|`automatically remove pml modes`|number (0/1) or string|-|Set `enable mode expansion` = `1` first|
+|`base on source setting`|number (0/1) or string|-|None|
+|`bend location`|choice|`"simulation center" (0), "user specified" (1)`|Set `enable mode expansion` = `1` and `bent waveguide` = `1` first|
+|`bend location x`|number|-|Set `enable mode expansion` = `1` and `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend location y`|number|-|Set `enable mode expansion` = `1` and `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend location z`|number|-|Set `enable mode expansion` = `1` and `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend orientation`|number|-|Set `enable mode expansion` = `1` and `bent waveguide` = `1` first|
+|`bend radius`|number|-|Set `enable mode expansion` = `1` and `bent waveguide` = `1` first|
+|`bend waveguide width`|number|-|Set `enable mode expansion` = `1` and `bent waveguide` = `1` first|
+|`bent waveguide`|number (0/1) or string|-|Set `enable mode expansion` = `1` first|
+|`central frequency`|number|-|Set `base on source setting` = `0` first|
+|`central wavelength`|number|-|Set `base on source setting` = `0` first|
+|`components`|choice|`"all", or combination of "ex", "ey", "ez", "hx", "hy", "hz", "px", "py", "pz"`|Set conflicting `px`/`py`/`pz` = `0` first (enabled Poynting components lock their required field components and `"all"`)|
+|`desired sampling`|read-only|-|Read-only (cannot be set)|
+|`direction`|choice|`"forward" (1), "backward" (2)`|None|
+|`enable mode expansion`|number (0/1) or string|-|None|
+|`ex` (`Ex` in RCWAFieldMonitor)|number (0/1) or string|-|Set `py` = `0` and `pz` = `0` first|
+|`ey` (`Ey` in RCWAFieldMonitor)|number (0/1) or string|-|Set `px` = `0` and `pz` = `0` first|
+|`ez` (`Ez` in RCWAFieldMonitor)|number (0/1) or string|-|Set `px` = `0` and `py` = `0` first|
+|`frequency points`|number|-|Set `enable mode expansion` = `1` and `multi-frequency field` = `1` first|
+|`frequency spacing`|number|-|Set `base on source setting` = `0` first|
+|`frequency span`|number|-|Set `base on source setting` = `0` first|
+|`guess value`|number|-|Set `enable mode expansion` = `1` and `use max refractive index` = `0` first|
+|`hx` (`Hx` in RCWAFieldMonitor)|number (0/1) or string|-|Set `py` = `0` and `pz` = `0` first|
+|`hy` (`Hy` in RCWAFieldMonitor)|number (0/1) or string|-|Set `px` = `0` and `pz` = `0` first|
+|`hz` (`Hz` in RCWAFieldMonitor)|number (0/1) or string|-|Set `px` = `0` and `py` = `0` first|
+|`incident axis`|choice|`"x" (1), "y" (2), "z" (3)`|None|
+|`material sampling type`|number (0/1) or string|-|Set `enable mode expansion` = `1` first|
+|`maximum frequency`|number|-|Set `base on source setting` = `0` first|
+|`maximum wavelength`|number|-|Set `base on source setting` = `0` first|
+|`min sampling per cycle`|number|-|None|
+|`minimum frequency`|number|-|Set `base on source setting` = `0` first|
+|`minimum wavelength`|number|-|Set `base on source setting` = `0` first|
+|`mode selection`|choice|`"fundamental mode" (1), "fundamental te mode" (2), "fundamental tm mode" (3), "user select" (4)`|Set `enable mode expansion` = `1` first|
+|`multi-frequency field`|number (0/1) or string|-|Set `enable mode expansion` = `1` first|
+|`name`|string|-|None|
+|`number of trial modes`|number|-|Set `enable mode expansion` = `1` first|
+|`nyquist limit`|read-only|-|Read-only (cannot be set)|
+|`per # of dt`|read-only|-|Read-only (auto-determined by `min sampling per cycle`)|
+|`per # of dx`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`per # of dy`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`per # of dz`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`phi` (`angle phi`, `rotation angle phi`)|number|-|Set `enable mode expansion` = `1` first and available only in 3D solver|
+|`pml cells x1` (`pml cells x min`)|number|-|Set `enable mode expansion` = `1` first|
+|`pml cells x2` (`pml cells x max`)|number|-|Set `enable mode expansion` = `1` first|
+|`pml cells y1` (`pml cells y min`)|number|-|Set `enable mode expansion` = `1` first|
+|`pml cells y2` (`pml cells y max`)|number|-|Set `enable mode expansion` = `1` first|
+|`pml cells z1` (`pml cells z min`)|number|-|Set `enable mode expansion` = `1` first|
+|`pml cells z2` (`pml cells z max`)|number|-|Set `enable mode expansion` = `1` first|
+|`pml kappa`|number|-|Set `enable mode expansion` = `1` and `advanced pml settings` = `1` first|
+|`pml polynomial`|number|-|Set `enable mode expansion` = `1` and `advanced pml settings` = `1` first|
+|`pml sigma`|number|-|Set `enable mode expansion` = `1` and `advanced pml settings` = `1` first|
+|`px`|number (0/1) or string|-|None|
+|`py`|number (0/1) or string|-|None|
+|`pz`|number (0/1) or string|-|None|
+|`record data in pml`|number (0/1) or string|-|None|
+|`rotation offset`|number|-|Set `enable mode expansion` = `1` first|
+|`sampling frequency`|read-only|-|Read-only (cannot be set)|
+|`spatial interpolation`|choice|`"nearest mesh cell" (1), "none" (2)`|None|
+|`spatial type`|choice|`"point" (1), "linear x" (2), "linear y" (3), "linear z" (4), "2d x" / "2d x normal" (5), "2d y" / "2d y normal" (6), "2d z" / "2d z normal" (7), "3d" (8)`|None|
+|`threshold for pml mode removal`|number|-|Set `enable mode expansion` = `1` and `automatically remove pml modes` = `1` first|
+|`total mode`|number|-|Set `enable mode expansion` = `1` first|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use max refractive index`|number (0/1) or string|-|Set `enable mode expansion` = `1` first|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`wavelength points` (`frequency points (MonitorMode)`)|number|-|None|
+|`wavelength spacing`|number|-|Set `base on source setting` = `0` first|
+|`wavelength span`|number|-|Set `base on source setting` = `0` first|
+|`x max`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x min`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`y max`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y min`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`z max`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z min`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+
+### FDFPMonitor, mode expansion on, 2D or 2.5D solver (`addpowermonitor`, `addfieldmonitor`, `adddftmonitor`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`advanced pml settings`|number|-|Set `enable mode expansion` = `1` first|
+|`angle` (`angle theta`, `rotation angle`, `rotation angle theta`)|number|-|Set `enable mode expansion` = `1` first|
+|`apodization center`|number|-|Set `apodization type` != `"none"` first|
+|`apodization function`|choice|`"gaussian" (1), "bartlett" (2), "blackman" (3), "connes" (4), "cosine" (5), "hanning" (6), "hamming" (7), "welch" (8), "uniform" (9)`|None|
+|`apodization time width`|number|-|Set `apodization type` != `"none"` first|
+|`apodization type`|choice|`"none" (1), "full" (2), "start" (3), "end" (4)`|None|
+|`automatically remove pml modes`|number (0/1) or string|-|Set `enable mode expansion` = `1` first|
+|`base on source setting`|number (0/1) or string|-|None|
+|`bend location`|choice|`"simulation center" (0), "user specified" (1)`|Set `enable mode expansion` = `1` and `bent waveguide` = `1` first|
+|`bend location x`|number|-|Set `enable mode expansion` = `1` and `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend location y`|number|-|Set `enable mode expansion` = `1` and `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend location z`|number|-|Set `enable mode expansion` = `1` and `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend orientation`|number|-|Set `enable mode expansion` = `1` and `bent waveguide` = `1` first|
+|`bend radius`|number|-|Set `enable mode expansion` = `1` and `bent waveguide` = `1` first|
+|`bend waveguide width`|number|-|Set `enable mode expansion` = `1` and `bent waveguide` = `1` first|
+|`bent waveguide`|number (0/1) or string|-|Set `enable mode expansion` = `1` first|
+|`central frequency`|number|-|Set `base on source setting` = `0` first|
+|`central wavelength`|number|-|Set `base on source setting` = `0` first|
+|`components`|choice|`"all", or combination of "ex", "ey", "ez", "hx", "hy", "hz", "px", "py", "pz"`|Set conflicting `px`/`py`/`pz` = `0` first (enabled Poynting components lock their required field components and `"all"`)|
+|`desired sampling`|read-only|-|Read-only (cannot be set)|
+|`direction`|choice|`"forward" (1), "backward" (2)`|None|
+|`enable mode expansion`|number (0/1) or string|-|None|
+|`ex` (`Ex` in RCWAFieldMonitor)|number (0/1) or string|-|Set `py` = `0` and `pz` = `0` first|
+|`ey` (`Ey` in RCWAFieldMonitor)|number (0/1) or string|-|Set `px` = `0` and `pz` = `0` first|
+|`ez` (`Ez` in RCWAFieldMonitor)|number (0/1) or string|-|Set `px` = `0` and `py` = `0` first|
+|`frequency points`|number|-|Set `enable mode expansion` = `1` and `multi-frequency field` = `1` first|
+|`frequency spacing`|number|-|Set `base on source setting` = `0` first|
+|`frequency span`|number|-|Set `base on source setting` = `0` first|
+|`guess value`|number|-|Set `enable mode expansion` = `1` and `use max refractive index` = `0` first|
+|`hx` (`Hx` in RCWAFieldMonitor)|number (0/1) or string|-|Set `py` = `0` and `pz` = `0` first|
+|`hy` (`Hy` in RCWAFieldMonitor)|number (0/1) or string|-|Set `px` = `0` and `pz` = `0` first|
+|`hz` (`Hz` in RCWAFieldMonitor)|number (0/1) or string|-|Set `px` = `0` and `py` = `0` first|
+|`incident axis`|choice|`"x" (1), "y" (2), "z" (3)`|None|
+|`material sampling type`|number (0/1) or string|-|Set `enable mode expansion` = `1` first|
+|`maximum frequency`|number|-|Set `base on source setting` = `0` first|
+|`maximum wavelength`|number|-|Set `base on source setting` = `0` first|
+|`min sampling per cycle`|number|-|None|
+|`minimum frequency`|number|-|Set `base on source setting` = `0` first|
+|`minimum wavelength`|number|-|Set `base on source setting` = `0` first|
+|`mode selection`|choice|`"fundamental mode" (1), "fundamental te mode" (2), "fundamental tm mode" (3), "user select" (4)`|Set `enable mode expansion` = `1` first (in 2D/2.5D, `"fundamental te mode"` requires TE polarization and `"fundamental tm mode"` requires TM polarization)|
+|`multi-frequency field`|number (0/1) or string|-|Set `enable mode expansion` = `1` first|
+|`name`|string|-|None|
+|`number of trial modes`|number|-|Set `enable mode expansion` = `1` first|
+|`nyquist limit`|read-only|-|Read-only (cannot be set)|
+|`per # of dt`|read-only|-|Read-only (auto-determined by `min sampling per cycle`)|
+|`per # of dx`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`per # of dy`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`per # of dz`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`pml cells x1` (`pml cells x min`)|number|-|Set `enable mode expansion` = `1` first|
+|`pml cells x2` (`pml cells x max`)|number|-|Set `enable mode expansion` = `1` first|
+|`pml cells y1` (`pml cells y min`)|number|-|Set `enable mode expansion` = `1` first|
+|`pml cells y2` (`pml cells y max`)|number|-|Set `enable mode expansion` = `1` first|
+|`pml cells z1` (`pml cells z min`)|number|-|Set `enable mode expansion` = `1` first|
+|`pml cells z2` (`pml cells z max`)|number|-|Set `enable mode expansion` = `1` first|
+|`pml kappa`|number|-|Set `enable mode expansion` = `1` and `advanced pml settings` = `1` first|
+|`pml polynomial`|number|-|Set `enable mode expansion` = `1` and `advanced pml settings` = `1` first|
+|`pml sigma`|number|-|Set `enable mode expansion` = `1` and `advanced pml settings` = `1` first|
+|`px`|number (0/1) or string|-|None|
+|`py`|number (0/1) or string|-|None|
+|`pz`|number (0/1) or string|-|None|
+|`record data in pml`|number (0/1) or string|-|None|
+|`rotation offset`|number|-|Set `enable mode expansion` = `1` first|
+|`sampling frequency`|read-only|-|Read-only (cannot be set)|
+|`spatial interpolation`|choice|`"nearest mesh cell" (1), "none" (2)`|None|
+|`spatial type`|choice|`"point" (1), "linear x" (2), "linear y" (3), "linear z" (4), "2d x" / "2d x normal" (5), "2d y" / "2d y normal" (6), "2d z" / "2d z normal" (7), "3d" (8)`|None|
+|`threshold for pml mode removal`|number|-|Set `enable mode expansion` = `1` and `automatically remove pml modes` = `1` first|
+|`total mode`|number|-|Set `enable mode expansion` = `1` first|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use max refractive index`|number (0/1) or string|-|Set `enable mode expansion` = `1` first|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`wavelength points` (`frequency points (MonitorMode)`)|number|-|None|
+|`wavelength spacing`|number|-|Set `base on source setting` = `0` first|
+|`wavelength span`|number|-|Set `base on source setting` = `0` first|
+|`x max`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x min`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`y max`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y min`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`z max`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z min`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+
+### TimeMonitor (`addtimemonitor`, `addtime`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`components`|choice|`"all", or combination of "ex", "ey", "ez", "hx", "hy", "hz", "px", "py", "pz"`|Set conflicting `px`/`py`/`pz` = `0` first (enabled Poynting components lock their required field components and `"all"`)|
+|`ex` (`Ex` in RCWAFieldMonitor)|number (0/1) or string|-|Set `py` = `0` and `pz` = `0` first|
+|`ey` (`Ey` in RCWAFieldMonitor)|number (0/1) or string|-|Set `px` = `0` and `pz` = `0` first|
+|`ez` (`Ez` in RCWAFieldMonitor)|number (0/1) or string|-|Set `px` = `0` and `py` = `0` first|
+|`hx` (`Hx` in RCWAFieldMonitor)|number (0/1) or string|-|Set `py` = `0` and `pz` = `0` first|
+|`hy` (`Hy` in RCWAFieldMonitor)|number (0/1) or string|-|Set `px` = `0` and `pz` = `0` first|
+|`hz` (`Hz` in RCWAFieldMonitor)|number (0/1) or string|-|Set `px` = `0` and `py` = `0` first|
+|`min sampling per cycle`|number|-|None|
+|`name`|string|-|None|
+|`per # of dt`|read-only|-|Read-only (auto-determined by `min sampling per cycle`)|
+|`per # of dx`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`per # of dy`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`per # of dz`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`px`|number (0/1) or string|-|None|
+|`py`|number (0/1) or string|-|None|
+|`pz`|number (0/1) or string|-|None|
+|`record data in pml`|number (0/1) or string|-|None|
+|`sampling rate`|read-only|-|Read-only (cannot be set)|
+|`spatial interpolation`|choice|`"nearest mesh cell" (1), "none" (2)`|None|
+|`spatial type`|choice|`"point" (1), "linear x" (2), "linear y" (3), "linear z" (4), "2d x" / "2d x normal" (5), "2d y" / "2d y normal" (6), "2d z" / "2d z normal" (7), "3d" (8)`|None|
+|`start time`|number|-|None|
+|`stop time`|number|-|Set `stop time type` = `"set stop time"` first|
+|`stop time type`|choice|`"end of simulation" (1), "set stop time" (2)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x min`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`y max`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y min`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`z max`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z min`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+
+### IndexMonitor (`addindexmonitor`, `addindex`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`base on source setting`|number (0/1) or string|-|None|
+|`central frequency`|number|-|Set `base on source setting` = `0` first|
+|`central wavelength`|number|-|Set `base on source setting` = `0` first|
+|`frequency spacing`|number|-|Set `base on source setting` = `0` first|
+|`frequency span`|number|-|Set `base on source setting` = `0` first|
+|`maximum frequency`|number|-|Set `base on source setting` = `0` first|
+|`maximum wavelength`|number|-|Set `base on source setting` = `0` first|
+|`minimum frequency`|number|-|Set `base on source setting` = `0` first|
+|`minimum wavelength`|number|-|Set `base on source setting` = `0` first|
+|`name`|string|-|None|
+|`per # of dx`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`per # of dy`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`per # of dz`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`record data in pml`|number (0/1) or string|-|None|
+|`record surface conductivity`|number (0/1) or string|-|None|
+|`spatial interpolation`|choice|`"nearest mesh cell" (1), "none" (2)`|None|
+|`spatial type`|choice|`"point" (1), "linear x" (2), "linear y" (3), "linear z" (4), "2d x" / "2d x normal" (5), "2d y" / "2d y normal" (6), "2d z" / "2d z normal" (7), "3d" (8)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`wavelength points` (`frequency points (MonitorMode)`)|number|-|None|
+|`wavelength spacing`|number|-|Set `base on source setting` = `0` first|
+|`wavelength span`|number|-|Set `base on source setting` = `0` first|
+|`x max`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x min`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`y max`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y min`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`z max`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z min`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+
+### IndexMonitor (EME) (`addemeindex`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`name`|string|-|None|
+|`per # of dx`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`per # of dy`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`record surface conductivity`|number (0/1) or string|-|None|
+|`spatial type`|choice|`"point" (1), "linear x" (2), "linear y" (3), "linear z" (4), "2d x" / "2d x normal" (5), "2d y" / "2d y normal" (6), "2d z" / "2d z normal" (7), "3d" (8)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x min`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`y max`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y min`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`z max`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z min`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+
+### EMEProfileMonitor (`addemeprofile`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`name`|string|-|None|
+|`per # of dx`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`per # of dy`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`propagation direction resolution`|number|-|None|
+|`spatial type`|choice|`"point" (1), "linear x" (2), "linear y" (3), "linear z" (4), "2d x" / "2d x normal" (5), "2d y" / "2d y normal" (6), "2d z" / "2d z normal" (7), "3d" (8)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x min`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`y max`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y min`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`z max`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z min`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+
+### RCWAFieldMonitor (`addrcwafieldmonitor`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`ex` (`Ex` in RCWAFieldMonitor)|number (0/1) or string|-|None|
+|`ey` (`Ey` in RCWAFieldMonitor)|number (0/1) or string|-|None|
+|`ez` (`Ez` in RCWAFieldMonitor)|number (0/1) or string|-|None|
+|`hx` (`Hx` in RCWAFieldMonitor)|number (0/1) or string|-|None|
+|`hy` (`Hy` in RCWAFieldMonitor)|number (0/1) or string|-|None|
+|`hz` (`Hz` in RCWAFieldMonitor)|number (0/1) or string|-|None|
+|`name`|string|-|None|
+|`spatial type`|choice|`"point" (1), "linear x" (2), "linear y" (3), "linear z" (4), "2d x" / "2d x normal" (5), "2d y" / "2d y normal" (6), "2d z" / "2d z normal" (7), "3d" (8)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x grid custom`|array|-|Available only when `spatial type` spans X (`"linear x"`, `"2d y normal"`, `"2d z normal"`, or `"3d"`) and set `x grid spacing` = `"custom"` first|
+|`x grid spacing`|choice|`"uniform" (1), "custom" (2)`|Available only when `spatial type` spans X (`"linear x"`, `"2d y normal"`, `"2d z normal"`, or `"3d"`)|
+|`x max`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x min`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x number points`|number|-|Available only when `spatial type` spans X (`"linear x"`, `"2d y normal"`, `"2d z normal"`, or `"3d"`) and set `x grid spacing` = `"uniform"` first|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`y grid custom`|array|-|Available only when `spatial type` spans Y (`"linear y"`, `"2d x normal"`, `"2d z normal"`, or `"3d"`) and set `y grid spacing` = `"custom"` first|
+|`y grid spacing`|choice|`"uniform" (1), "custom" (2)`|Available only when `spatial type` spans Y (`"linear y"`, `"2d x normal"`, `"2d z normal"`, or `"3d"`)|
+|`y max`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y min`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y number points`|number|-|Available only when `spatial type` spans Y (`"linear y"`, `"2d x normal"`, `"2d z normal"`, or `"3d"`) and set `y grid spacing` = `"uniform"` first|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`z grid custom`|array|-|Available only when `spatial type` spans Z (`"linear z"`, `"2d x normal"`, `"2d y normal"`, or `"3d"`) and set `z grid spacing` = `"custom"` first|
+|`z grid spacing`|choice|`"uniform" (1), "custom" (2)`|Available only when `spatial type` spans Z (`"linear z"`, `"2d x normal"`, `"2d y normal"`, or `"3d"`)|
+|`z max`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z min`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z number points`|number|-|Available only when `spatial type` spans Z (`"linear z"`, `"2d x normal"`, `"2d y normal"`, or `"3d"`) and set `z grid spacing` = `"uniform"` first|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+
+### ModeMonitor (`addmodemonitor`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`advanced pml settings`|number|-|None|
+|`automatically remove pml modes`|number (0/1) or string|-|None|
+|`base on source setting`|number (0/1) or string|-|None|
+|`bend location`|choice|`"simulation center" (0), "user specified" (1)`|Set `bent waveguide` = `1` first|
+|`bend location x`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend location y`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend location z`|number|-|Set `bent waveguide` = `1` and `bend location` = `"user specified"` first|
+|`bend orientation`|number|-|Set `bent waveguide` = `1` first|
+|`bend radius`|number|-|Set `bent waveguide` = `1` first|
+|`bend waveguide width`|number|-|Set `bent waveguide` = `1` first|
+|`bent waveguide`|number (0/1) or string|-|None|
+|`central frequency`|number|-|Set `base on source setting` = `0` first|
+|`central wavelength`|number|-|Set `base on source setting` = `0` first|
+|`frequency points`|number|-|None|
+|`frequency spacing`|number|-|Set `base on source setting` = `0` first|
+|`frequency span`|number|-|Set `base on source setting` = `0` first|
+|`guess value`|number|-|Set `use max refractive index` = `0` first|
+|`material sampling type`|number (0/1) or string|-|None|
+|`maximum frequency`|number|-|Set `base on source setting` = `0` first|
+|`maximum wavelength`|number|-|Set `base on source setting` = `0` first|
+|`minimum frequency`|number|-|Set `base on source setting` = `0` first|
+|`minimum wavelength`|number|-|Set `base on source setting` = `0` first|
+|`mode selection`|choice|`"fundamental mode" (1), "fundamental te mode" (2), "fundamental tm mode" (3), "user select" (4)`|None|
+|`multi-frequency field`|number (0/1) or string|-|None|
+|`name`|string|-|None|
+|`number of trial modes`|number|-|None|
+|`pml cells x1` (`pml cells x min`)|number|-|None|
+|`pml cells x2` (`pml cells x max`)|number|-|None|
+|`pml cells y1` (`pml cells y min`)|number|-|None|
+|`pml cells y2` (`pml cells y max`)|number|-|None|
+|`pml cells z1` (`pml cells z min`)|number|-|None|
+|`pml cells z2` (`pml cells z max`)|number|-|None|
+|`pml kappa`|number|-|Set `advanced pml settings` = `1` first|
+|`pml polynomial`|number|-|Set `advanced pml settings` = `1` first|
+|`pml sigma`|number|-|Set `advanced pml settings` = `1` first|
+|`record data in pml`|number (0/1) or string|-|None|
+|`record surface conductivity`|number (0/1) or string|-|None|
+|`rotation offset`|number|-|None|
+|`spatial interpolation`|choice|`"nearest mesh cell" (1), "none" (2)`|None|
+|`threshold for pml mode removal`|number|-|Set `automatically remove pml modes` = `1` first|
+|`total mode`|number|-|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use max refractive index`|number (0/1) or string|-|None|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`wavelength points` (`frequency points (MonitorMode)`)|number|-|None|
+|`wavelength spacing`|number|-|Set `base on source setting` = `0` first|
+|`wavelength span`|number|-|Set `base on source setting` = `0` first|
+|`x max`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x min`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`y max`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y min`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`z max`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z min`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+
+### ChargeMonitor (`addchargemonitor`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`name`|string|-|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x min`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|Available only when `spatial type` spans X (not `"point"`, `"linear y"`, `"linear z"`, or `"2d x normal"`)|
+|`y max`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y min`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|Available only when `spatial type` spans Y (not `"point"`, `"linear x"`, `"linear z"`, or `"2d y normal"`)|
+|`z max`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z min`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|Available only when `spatial type` spans Z (not `"point"`, `"linear x"`, `"linear y"`, or `"2d z normal"`)|
 
 ## Doping objects
 
-|Object|Return values|
-|:---|:---|
-|Constant Doping (`adddoping`)|`concentration` `dopant type` `name` `type` `use relative coordinate` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
-|Diffusion Doping (`adddiffusion`)|`concentration` `distribution function` `dopant type` `junction width` `name` `ref concentration` `source face` `type` `use relative coordinate` `x max` `x min` `x pos` `x span` `y max` `y min` `y pos` `y span` `z max` `z min` `z pos` `z span`|
+### Constant Doping (`adddoping`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`concentration`|number|-|None|
+|`dopant type`|choice|`"p" (0), "n" (1)`|None|
+|`name`|string|-|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
+
+### Diffusion Doping (`adddiffusion`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`concentration`|number|-|None|
+|`distribution function`|choice|`"erfc" (0), "gaussian" (1)`|None|
+|`dopant type`|choice|`"p" (0), "n" (1)`|None|
+|`junction width`|number|-|None|
+|`name`|string|-|None|
+|`ref concentration`|number|-|None|
+|`source face`|choice|`"x upper" (0), "y upper" (1), "z upper" (2), "x lower" (3), "y lower" (4), "z lower" (5)`|None|
+|`type`|read-only|-|Read-only (cannot be set)|
+|`use relative coordinate` (`use relative coordinates`)|number (0/1) or string|-|None|
+|`x max`|number|-|None|
+|`x min`|number|-|None|
+|`x pos` (`x`)|number|-|None|
+|`x span`|number|-|None|
+|`y max`|number|-|None|
+|`y min`|number|-|None|
+|`y pos` (`y`)|number|-|None|
+|`y span`|number|-|None|
+|`z max`|number|-|None|
+|`z min`|number|-|None|
+|`z pos` (`z`)|number|-|None|
+|`z span`|number|-|None|
 
 ## Interconnect elements
 
-|Object|Return values|
-|:---|:---|
-|Straight Waveguide (`addelement "Straight Waveguide"`, `addelement "Straight Waveguide Unidirectional"`)|`annotate` `configuration` `delay compensation` `description` `diagnostic size` `digital filter` `dispersion 1` `dispersion 2` `dispersion slope 1` `dispersion slope 2` `effective index 1` `effective index 2` `effective index temperature sensitivity 1` `effective index temperature sensitivity 2` `enabled` `excess loss temperature sensitivity 1` `excess loss temperature sensitivity 2` `filter fit tolerance` `fractional delay` `frequency` `group index 1` `group index 2` `horizontal flipped` `initialize filter taps` `keywords` `label 1` `label 2` `length` `library` `local path` `loss 1` `loss 2` `maximum number of fir taps` `model` `name` `nominal temperature` `number of fir taps` `number of taps estimation` `orthogonal identifier 1` `orthogonal identifier 2` `prefix` `rotated` `run diagnostic` `single tap filter` `temperature` `thermal effects` `thermal fill factor` `type` `url` `vertical flipped` `window function` `x coordinate` `x position` `y coordinate` `y position`|
-|Waveguide Arc Bend (`addelement "Waveguide Arc Bend"`, `addelement "Waveguide Arc Bend Unidirectional"`)|`angle` `annotate` `configuration` `delay compensation` `description` `diagnostic size` `digital filter` `dispersion 1` `dispersion 2` `dispersion slope 1` `dispersion slope 2` `effective index 1` `effective index 2` `effective index temperature sensitivity 1` `effective index temperature sensitivity 2` `enabled` `excess loss temperature sensitivity 1` `excess loss temperature sensitivity 2` `filter fit tolerance` `fractional delay` `frequency` `group index 1` `group index 2` `horizontal flipped` `initialize filter taps` `keywords` `label 1` `label 2` `library` `local path` `loss 1` `loss 2` `maximum number of fir taps` `model` `name` `nominal temperature` `number of fir taps` `number of taps estimation` `orthogonal identifier 1` `orthogonal identifier 2` `prefix` `radius` `rotated` `run diagnostic` `single tap filter` `temperature` `thermal effects` `thermal fill factor` `type` `url` `vertical flipped` `window function` `x coordinate` `x position` `y coordinate` `y position`|
-|Waveguide Coupler (`addelement "Waveguide Coupler"`, `addelement "Waveguide Coupler Unidirectional"`)|`annotate` `configuration` `conjugate` `coupling coefficient 1` `coupling coefficient 2` `coupling coefficients 1` `coupling coefficients 2` `cross over length 1` `cross over length 2` `description` `diagnostic size` `enabled` `filter delay` `filter fit tolerance` `horizontal flipped` `initialize filter taps` `input parameter` `insertion loss` `keywords` `label 1` `label 2` `length` `library` `load from file` `local path` `maximum number of fir taps` `measurement filename 1` `measurement filename 2` `model` `name` `number of fir taps` `number of taps estimation` `orthogonal identifier 1` `orthogonal identifier 2` `prefix` `rotated` `run diagnostic` `single tap filter` `type` `url` `vertical flipped` `window function` `x coordinate` `x position` `y coordinate` `y position`|
-|Waveguide Y Branch (`addelement "Waveguide Y Branch"`, `addelement "Waveguide Splitter"`, `addelement "Waveguide Combiner"`)|`annotate` `configuration` `coupling coefficient 1` `coupling coefficient 2` `cross over length 1` `cross over length 2` `description` `diagnostic size` `enabled` `horizontal flipped` `input parameter` `insertion loss` `keywords` `label 1` `label 2` `length` `library` `local path` `model` `name` `orthogonal identifier 1` `orthogonal identifier 2` `phase shift` `prefix` `rotated` `run diagnostic` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|Waveguide Crossing (`addelement "Waveguide Crossing"`, `addelement "Waveguide Crossing Unidirectional"`)|`annotate` `configuration` `cross talk 1` `cross talk 2` `crosstalk phase 1` `crosstalk phase 2` `description` `diagnostic size` `enabled` `horizontal flipped` `keywords` `label 1` `label 2` `library` `local path` `model` `name` `orthogonal identifier 1` `orthogonal identifier 2` `prefix` `reflection 1` `reflection 2` `rotated` `run diagnostic` `transmission 1` `transmission 2` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|Double Bus Ring Resonator (`addelement "Double Bus Ring Resonator"`, `addelement "Double Bus Ring Resonator Unidirectional"`)|`annotate` `configuration` `coupling coefficient 1 1` `coupling coefficient 1 2` `coupling coefficient 2 1` `coupling coefficient 2 2` `description` `diagnostic size` `dispersion 1` `dispersion 2` `dispersion slope 1` `dispersion slope 2` `effective index 1` `effective index 2` `effective index temperature sensitivity 1` `effective index temperature sensitivity 2` `enabled` `excess loss temperature sensitivity 1` `excess loss temperature sensitivity 2` `filter delay` `filter fit tolerance` `frequency` `group index 1` `group index 2` `horizontal flipped` `initialize filter taps` `keywords` `label 1` `label 2` `length` `library` `local path` `loss 1` `loss 2` `maximum number of fir taps` `model` `name` `nominal temperature` `number of fir taps` `number of taps estimation` `orthogonal identifier 1` `orthogonal identifier 2` `prefix` `rotated` `run diagnostic` `single tap filter` `temperature` `thermal effects` `thermal fill factor` `type` `url` `vertical flipped` `window function` `x coordinate` `x position` `y coordinate` `y position`|
-|Mach Zehnder Interferometer (`addelement "Mach Zehnder Interferometer"`, `addelement "Mach Zehnder Interferometer Unidirectional"`)|`annotate` `configuration` `coupling coefficient 1 1` `coupling coefficient 1 2` `coupling coefficient 2 1` `coupling coefficient 2 2` `description` `diagnostic size` `dispersion 1` `dispersion 2` `dispersion slope 1` `dispersion slope 2` `effective index 1` `effective index 2` `effective index temperature sensitivity 1` `effective index temperature sensitivity 2` `enabled` `excess loss temperature sensitivity 1` `excess loss temperature sensitivity 2` `filter delay` `filter fit tolerance` `frequency` `group index 1` `group index 2` `horizontal flipped` `initialize filter taps` `keywords` `label 1` `label 2` `length 1` `length 2` `library` `local path` `loss 1` `loss 2` `maximum number of fir taps` `model` `name` `nominal temperature` `number of fir taps` `number of taps estimation` `orthogonal identifier 1` `orthogonal identifier 2` `prefix` `rotated` `run diagnostic` `single tap filter` `temperature` `thermal effects` `thermal fill factor` `type` `url` `vertical flipped` `window function` `x coordinate` `x position` `y coordinate` `y position`|
-|Bragg Grating (`addelement "Bragg Grating"`, `addelement "Bragg Grating Unidirectional"`)|`annotate` `apodization filename` `apodization function` `apodization parameter` `apodization table` `chirp coefficient` `chirp filename` `chirp function` `chirp parameter` `chirp table` `configuration` `coupling parameter` `delay compensation` `description` `diagnostic size` `digital filter` `effective index 1` `effective index 2` `effective index change ac` `effective index change dc` `effective index temperature sensitivity 1` `effective index temperature sensitivity 2` `enabled` `excess loss temperature sensitivity 1` `excess loss temperature sensitivity 2` `facet phase left 1` `facet phase left 2` `facet phase right 1` `facet phase right 2` `facet reflectivity left 1` `facet reflectivity left 2` `facet reflectivity right 1` `facet reflectivity right 2` `filter delay` `filter fit tolerance` `frequency` `grating coupling coefficient` `group index 1` `group index 2` `horizontal flipped` `initialize filter taps` `input parameter` `keywords` `label 1` `label 2` `length` `library` `load apodization from file` `load chirp from file` `local path` `loss 1` `loss 2` `maximum number of fir taps` `model` `name` `nominal temperature` `number of fir taps` `number of steps` `number of taps estimation` `orthogonal identifier 1` `orthogonal identifier 2` `period` `phase shift` `prefix` `rotated` `run diagnostic` `single tap filter` `temperature` `thermal effects` `thermal fill factor` `type` `url` `vertical flipped` `window function` `x coordinate` `x position` `y coordinate` `y position`|
-|CW Laser (`addelement "CW Laser"`)|`RIN` `annotate` `automatic seed` `azimuth` `description` `ellipticity` `enable RIN` `enabled` `frequency` `horizontal flipped` `keywords` `label 1` `label 2` `library` `linewidth` `linewidth distribution` `local path` `model` `name` `number of output signals` `orthogonal identifier 1` `orthogonal identifier 2` `output signal mode` `phase` `power` `prefix` `reference power` `rotated` `sample rate` `seed` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|Optical Amplitude Modulator (`addelement "Optical Amplitude Modulator"`)|`annotate` `description` `enabled` `horizontal flipped` `keywords` `library` `local path` `model` `modes` `modulation index` `name` `prefix` `rotated` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|Optical Modulator Measured (`addelement "Optical Modulator Measured"`, `addelement "Optical Modulator Measured Unidirectional"`)|`absorption coefficient a` `absorption coefficient b` `absorption coefficient c` `absorption coefficient d` `annotate` `characteristic impedance` `configuration` `description` `electrode type` `enabled` `frequency` `horizontal flipped` `impedance mismatch` `input parameter` `keywords` `length` `library` `load from file` `local path` `measurement` `measurement filename` `measurement type` `microwave index` `microwave loss` `model` `modes` `name` `number of steps` `optical index` `phase coefficient a` `phase coefficient b` `phase coefficient c` `phase coefficient d` `prefix` `rotated` `source impedance` `terminating impedance` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|Optical Attenuator (`addelement "Optical Attenuator"`, `addelement "Optical Attenuator Unidirectional"`)|`annotate` `attenuation` `configuration` `description` `diagnostic size` `enable return loss` `enabled` `horizontal flipped` `keywords` `library` `local path` `model` `modes` `name` `prefix` `return loss` `rotated` `run diagnostic` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|Optical Switch (`addelement "Optical Switch"`, `addelement "Optical Switch Unidirectional"`)|`annotate` `configuration` `control` `description` `diagnostic size` `enabled` `horizontal flipped` `insertion loss` `isolation` `keywords` `library` `local path` `model` `modes` `name` `prefix` `return loss` `rotated` `run diagnostic` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|Optical Y Switch (`addelement "Optical Y Switch"`, `addelement "Optical Y Switch Unidirectional"`, `addelement "Optical Y Select Unidirectional"`)|`annotate` `configuration` `control` `description` `diagnostic size` `enabled` `horizontal flipped` `insertion loss` `isolation` `keywords` `library` `local path` `model` `modes` `name` `prefix` `return loss` `rotated` `run diagnostic` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|PIN Photodetector (`addelement "PIN Photodetector"`)|`annotate` `automatic seed` `convert noise bins` `dark current` `description` `diagnostic size` `enable power saturation` `enable shot noise` `enable thermal noise` `enabled` `filter delay` `filter fit tolerance` `frequency` `frequency at max power` `horizontal flipped` `initialize filter taps` `input parameter` `keywords` `library` `load from file` `local path` `maximum number of fir taps` `measurement` `measurement filename` `model` `name` `number of fir taps` `number of taps estimation` `prefix` `responsivity` `rotated` `run diagnostic` `saturation power` `seed` `single tap filter` `thermal noise` `type` `url` `vertical flipped` `window function` `x coordinate` `x position` `y coordinate` `y position`|
-|Optical Network Analyzer (`addelement "Optical Network Analyzer"`)|`analysis type` `angle unit` `annotate` `append` `calculate dispersion slope` `center frequency` `data export` `delay` `description` `enabled` `excitation` `filename` `frequency range` `fwhm excursion` `horizontal flipped` `include delays` `input parameter` `input signal index` `input signal selection` `keywords` `label` `library` `limit time range` `local path` `maximum number of iterations` `minimum amplitude` `minimum angle` `minimum loss` `model` `multithreading` `name` `number of input ports` `number of output signals` `number of peaks` `number of points` `number of threads` `orthogonal identifier` `output signal mode` `peak analysis` `peak at maximum` `peak excursion` `peak threshold` `pit excursion` `plot kind` `power` `prefix` `relative to center` `rotated` `sensitivity` `single mode` `start frequency` `start time` `stop frequency` `stop on convergence` `stop time` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|Optical Spectrum Analyzer (`addelement "Optical Spectrum Analyzer"`)|`annotate` `bandwidth` `description` `display memory length` `enabled` `horizontal flipped` `icon type` `include delays` `input signal index` `input signal selection` `keywords` `library` `limit display memory` `limit frequency range` `limit time range` `local path` `model` `name` `plot format` `plot kind` `power unit` `prefix` `reference level` `refresh` `refresh length` `resolution` `rotated` `sensitivity` `spectrogram` `spectrogram time overlap` `spectrogram time window` `spectrogram window function` `start frequency` `start time` `stop frequency` `stop time` `type` `url` `vertical flipped` `window function` `x coordinate` `x position` `y coordinate` `y position`|
-|Optical Oscilloscope (`addelement "Optical Oscilloscope"`)|`annotate` `automatic seed` `convert noise bins` `description` `display memory length` `enabled` `frequency` `frequency at max power` `horizontal flipped` `icon type` `include delays` `input signal index` `input signal selection` `keywords` `library` `limit display memory` `limit time range` `local path` `model` `name` `plot format` `power unit` `prefix` `refresh` `refresh length` `rotated` `seed` `sensitivity` `start time` `stop time` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|Oscilloscope (`addelement "Oscilloscope"`)|`annotate` `description` `display memory length` `enabled` `horizontal flipped` `icon type` `include delays` `input signal index` `input signal selection` `keywords` `library` `limit display memory` `limit time range` `local path` `minimum amplitude` `model` `name` `prefix` `refresh` `refresh length` `rotated` `start time` `stop time` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|Spectrum Analyzer (`addelement "Spectrum Analyzer"`)|`annotate` `bandwidth` `description` `display memory length` `enabled` `frequency range` `horizontal flipped` `icon type` `include delays` `input signal index` `input signal selection` `keywords` `library` `limit display memory` `limit frequency range` `limit time range` `local path` `model` `name` `plot format` `power unit` `prefix` `reference level` `refresh` `refresh length` `remove dc` `resolution` `rotated` `sensitivity` `spectrogram` `spectrogram time overlap` `spectrogram time window` `spectrogram window function` `start time` `stop time` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|Logic Analyzer (`addelement "Logic Analyzer"`)|`annotate` `description` `display memory length` `enabled` `horizontal flipped` `icon type` `include delays` `input signal index` `input signal selection` `keywords` `library` `limit display memory` `limit time range` `local path` `model` `name` `prefix` `refresh` `refresh length` `rotated` `start time` `stop time` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|Eye Diagram (`addelement "Eye Diagram"`)|`BER estimation` `annotate` `binning size` `bit pattern input` `bitrate` `calculate graphs` `calculate measurements` `clock recovery` `color grading` `decision instant` `decision point` `description` `display memory length` `enabled` `eye opening tolerance` `eye period` `horizontal flipped` `icon type` `ignore end periods` `ignore start periods` `include delays` `input signal index` `input signal selection` `keywords` `library` `limit display memory` `limit time range` `local path` `minimum amplitude` `model` `name` `number of levels` `plot waveforms` `prefix` `random sampling` `refresh` `refresh length` `rotated` `signal reference input` `smoothness` `start time` `stop time` `synchronization delay` `threshold` `time unit` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|Data Recovery (`addelement "Data Recovery"`)|`annotate` `bitrate` `decision instant` `decision method` `decision point` `description` `enabled` `horizontal flipped` `keywords` `library` `load threshold from file` `local path` `model` `name` `noise variance` `prefix` `rotated` `synchronization delay` `threshold filename` `threshold table` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|PRBS Generator (`addelement "PRBS Generator"`)|`annotate` `automatic seed` `bitrate` `codeword` `description` `enabled` `horizontal flipped` `keywords` `library` `local path` `measurement filename` `model` `name` `number of output signals` `order` `output` `output signal mode` `prefix` `rotated` `seed` `time window` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|NRZ Pulse Generator (`addelement "NRZ Pulse Generator"`)|`amplitude` `annotate` `bias` `description` `enabled` `fall period` `horizontal flipped` `keywords` `library` `local path` `model` `name` `output signal mode` `overshoot factor` `overshoot period` `pre emphasis` `prefix` `rise period` `rotated` `sample rate` `type` `undershoot factor` `undershoot period` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|LP Bessel Filter (`addelement "LP Bessel Filter"`)|`annotate` `cutoff frequency` `description` `diagnostic size` `enabled` `horizontal flipped` `initialize filter taps` `insertion loss` `keywords` `library` `local path` `model` `name` `order` `prefix` `rotated` `run diagnostic` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|Traveling Wave Electrode (`addelement "Traveling Wave Electrode"`)|`annotate` `characteristic impedance filename` `characteristic impedance table` `characteristic impedance type` `characteristic reactance` `characteristic resistance` `constant junction capacitance` `description` `diagnostic size` `enabled` `filter delay` `filter fit tolerance` `horizontal flipped` `initialize filter taps` `junction capacitance filename` `junction capacitance table` `junction capacitance type` `junction resistance` `keywords` `length` `library` `load characteristic impedance from file` `load junction capacitance from file` `load loss from file` `load microwave index from file` `load source impedance from file` `load terminating impedance from file` `local path` `loss filename` `loss reference frequency` `loss table` `loss type` `maximum number of fir taps` `microwave index` `microwave index filename` `microwave index table` `microwave index type` `microwave loss` `model` `name` `number of fir taps` `number of taps estimation` `optical index` `prefix` `rotated` `run diagnostic` `single tap filter` `source impedance filename` `source impedance table` `source impedance type` `source reactance` `source resistance` `stop frequency` `terminating impedance filename` `terminating impedance table` `terminating impedance type` `terminating reactance` `terminating resistance` `time variant digital filter` `transfer function` `type` `url` `vertical flipped` `window function` `x coordinate` `x position` `y coordinate` `y position`|
-|Digital Logic (`addelement "Digital Logic"`)|`annotate` `description` `enabled` `horizontal flipped` `keywords` `library` `local path` `logic operator` `model` `name` `number of input ports` `prefix` `rotated` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|Digital NOT (`addelement "Digital NOT"`)|`annotate` `description` `enabled` `horizontal flipped` `keywords` `library` `local path` `model` `name` `prefix` `rotated` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|DC Source (`addelement "DC Source"`)|`amplitude` `annotate` `description` `enabled` `horizontal flipped` `keywords` `library` `local path` `model` `name` `number of output signals` `output signal mode` `prefix` `rotated` `sample rate` `type` `url` `vertical flipped` `x coordinate` `x position` `y coordinate` `y position`|
-|Compound Element (`addelement "Compound Element"`)|`analysis script` `annotate` `bitrate` `check internal monitors` `component id` `deadlock resolution` `delay insertion` `description` `diagnostic data export` `diagnostic data filename` `diagnostic size` `diagnostic start frequency` `diagnostic stop frequency` `digital filter type` `enabled` `expandable` `filter delay` `filter fit number of iterations` `filter fit rolloff` `filter fit tolerance` `horizontal flipped` `import file` `initialize filter taps` `internal electrical equivalent` `keywords` `layout name` `library` `local path` `maximum number of fir taps` `maximum number of iir taps` `mcs` `mcs filename` `model` `modes` `name` `number of fir taps` `number of iir taps` `number of output signals` `number of taps estimation` `output signal mode` `prefix` `rotated` `run diagnostic` `run setup script` `sample rate` `scattering data analysis` `setup script` `spt file` `temperature` `time window` `type` `url` `version` `vertical flipped` `window function` `x coordinate` `x position` `y coordinate` `y position`|
-|Optical N Port S-Parameter (`addelement "Optical N Port S-Parameter"`)|`annotate` `configuration` `delay compensation` `description` `diagnostic size` `digital filter type` `enabled` `filter fit number of iterations` `filter fit rolloff` `filter fit tolerance` `fractional delay` `horizontal flipped` `initialize filter taps` `keywords` `library` `load from file` `local path` `maximum number of fir taps` `maximum number of iir taps` `model` `name` `number of fir taps` `number of iir taps` `number of taps estimation` `order` `passivity` `passivity tolerance` `prefix` `reciprocity` `remove disconnected ports` `rotated` `run diagnostic` `s parameters filename` `temperature` `type` `url` `vertical flipped` `window function` `x coordinate` `x position` `y coordinate` `y position`|
+### Straight Waveguide (`addelement "Straight Waveguide"`, `addelement "Straight Waveguide Unidirectional"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`configuration`|string|-|None|
+|`delay compensation`|number (0/1)|-|None|
+|`description`|string|-|None|
+|`diagnostic size`|number|-|None|
+|`digital filter`|number (0/1)|-|None|
+|`dispersion 1`|number|-|None|
+|`dispersion 2`|number|-|None|
+|`dispersion slope 1`|number|-|None|
+|`dispersion slope 2`|number|-|None|
+|`effective index 1`|number|-|None|
+|`effective index 2`|number|-|None|
+|`effective index temperature sensitivity 1`|number|-|None|
+|`effective index temperature sensitivity 2`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`excess loss temperature sensitivity 1`|number|-|None|
+|`excess loss temperature sensitivity 2`|number|-|None|
+|`filter fit tolerance`|number|-|None|
+|`fractional delay`|number (0/1)|-|None|
+|`frequency`|number|-|None|
+|`group index 1`|number|-|None|
+|`group index 2`|number|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`initialize filter taps`|number (0/1)|-|None|
+|`keywords`|string|-|None|
+|`label 1`|string|-|None|
+|`label 2`|string|-|None|
+|`length`|number|-|None|
+|`library`|string|-|None|
+|`local path`|string|-|None|
+|`loss 1`|number|-|None|
+|`loss 2`|number|-|None|
+|`maximum number of fir taps`|number|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`nominal temperature`|number|-|None|
+|`number of fir taps`|number|-|None|
+|`number of taps estimation`|string|-|None|
+|`orthogonal identifier 1`|number|-|None|
+|`orthogonal identifier 2`|number|-|None|
+|`prefix`|string|-|None|
+|`rotated`|number (0/1)|-|None|
+|`run diagnostic`|number (0/1)|-|None|
+|`single tap filter`|number (0/1)|-|None|
+|`temperature`|number|-|None|
+|`thermal effects`|number (0/1)|-|None|
+|`thermal fill factor`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`window function`|string|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Waveguide Arc Bend (`addelement "Waveguide Arc Bend"`, `addelement "Waveguide Arc Bend Unidirectional"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`angle`|number|-|None|
+|`annotate`|number (0/1)|-|None|
+|`configuration`|string|-|None|
+|`delay compensation`|number (0/1)|-|None|
+|`description`|string|-|None|
+|`diagnostic size`|number|-|None|
+|`digital filter`|number (0/1)|-|None|
+|`dispersion 1`|number|-|None|
+|`dispersion 2`|number|-|None|
+|`dispersion slope 1`|number|-|None|
+|`dispersion slope 2`|number|-|None|
+|`effective index 1`|number|-|None|
+|`effective index 2`|number|-|None|
+|`effective index temperature sensitivity 1`|number|-|None|
+|`effective index temperature sensitivity 2`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`excess loss temperature sensitivity 1`|number|-|None|
+|`excess loss temperature sensitivity 2`|number|-|None|
+|`filter fit tolerance`|number|-|None|
+|`fractional delay`|number (0/1)|-|None|
+|`frequency`|number|-|None|
+|`group index 1`|number|-|None|
+|`group index 2`|number|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`initialize filter taps`|number (0/1)|-|None|
+|`keywords`|string|-|None|
+|`label 1`|string|-|None|
+|`label 2`|string|-|None|
+|`library`|string|-|None|
+|`local path`|string|-|None|
+|`loss 1`|number|-|None|
+|`loss 2`|number|-|None|
+|`maximum number of fir taps`|number|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`nominal temperature`|number|-|None|
+|`number of fir taps`|number|-|None|
+|`number of taps estimation`|string|-|None|
+|`orthogonal identifier 1`|number|-|None|
+|`orthogonal identifier 2`|number|-|None|
+|`prefix`|string|-|None|
+|`radius`|number|-|None|
+|`rotated`|number (0/1)|-|None|
+|`run diagnostic`|number (0/1)|-|None|
+|`single tap filter`|number (0/1)|-|None|
+|`temperature`|number|-|None|
+|`thermal effects`|number (0/1)|-|None|
+|`thermal fill factor`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`window function`|string|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Waveguide Coupler (`addelement "Waveguide Coupler"`, `addelement "Waveguide Coupler Unidirectional"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`configuration`|string|-|None|
+|`conjugate`|number (0/1)|-|None|
+|`coupling coefficient 1`|number|-|None|
+|`coupling coefficient 2`|number|-|None|
+|`coupling coefficients 1`|matrix|-|None|
+|`coupling coefficients 2`|matrix|-|None|
+|`cross over length 1`|number|-|None|
+|`cross over length 2`|number|-|None|
+|`description`|string|-|None|
+|`diagnostic size`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`filter delay`|number|-|None|
+|`filter fit tolerance`|number|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`initialize filter taps`|number (0/1)|-|None|
+|`input parameter`|string|-|None|
+|`insertion loss`|number|-|None|
+|`keywords`|string|-|None|
+|`label 1`|string|-|None|
+|`label 2`|string|-|None|
+|`length`|number|-|None|
+|`library`|string|-|None|
+|`load from file`|number (0/1)|-|None|
+|`local path`|string|-|None|
+|`maximum number of fir taps`|number|-|None|
+|`measurement filename 1`|string|-|None|
+|`measurement filename 2`|string|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`number of fir taps`|number|-|None|
+|`number of taps estimation`|string|-|None|
+|`orthogonal identifier 1`|number|-|None|
+|`orthogonal identifier 2`|number|-|None|
+|`prefix`|string|-|None|
+|`rotated`|number (0/1)|-|None|
+|`run diagnostic`|number (0/1)|-|None|
+|`single tap filter`|number (0/1)|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`window function`|string|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Waveguide Y Branch (`addelement "Waveguide Y Branch"`, `addelement "Waveguide Splitter"`, `addelement "Waveguide Combiner"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`configuration`|string|-|None|
+|`coupling coefficient 1`|number|-|None|
+|`coupling coefficient 2`|number|-|None|
+|`cross over length 1`|number|-|None|
+|`cross over length 2`|number|-|None|
+|`description`|string|-|None|
+|`diagnostic size`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`input parameter`|string|-|None|
+|`insertion loss`|number|-|None|
+|`keywords`|string|-|None|
+|`label 1`|string|-|None|
+|`label 2`|string|-|None|
+|`length`|number|-|None|
+|`library`|string|-|None|
+|`local path`|string|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`orthogonal identifier 1`|number|-|None|
+|`orthogonal identifier 2`|number|-|None|
+|`phase shift`|number|-|None|
+|`prefix`|string|-|None|
+|`rotated`|number (0/1)|-|None|
+|`run diagnostic`|number (0/1)|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Waveguide Crossing (`addelement "Waveguide Crossing"`, `addelement "Waveguide Crossing Unidirectional"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`configuration`|string|-|None|
+|`cross talk 1`|number|-|None|
+|`cross talk 2`|number|-|None|
+|`crosstalk phase 1`|number|-|None|
+|`crosstalk phase 2`|number|-|None|
+|`description`|string|-|None|
+|`diagnostic size`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`keywords`|string|-|None|
+|`label 1`|string|-|None|
+|`label 2`|string|-|None|
+|`library`|string|-|None|
+|`local path`|string|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`orthogonal identifier 1`|number|-|None|
+|`orthogonal identifier 2`|number|-|None|
+|`prefix`|string|-|None|
+|`reflection 1`|number|-|None|
+|`reflection 2`|number|-|None|
+|`rotated`|number (0/1)|-|None|
+|`run diagnostic`|number (0/1)|-|None|
+|`transmission 1`|number|-|None|
+|`transmission 2`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Double Bus Ring Resonator (`addelement "Double Bus Ring Resonator"`, `addelement "Double Bus Ring Resonator Unidirectional"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`configuration`|string|-|None|
+|`coupling coefficient 1 1`|number|-|None|
+|`coupling coefficient 1 2`|number|-|None|
+|`coupling coefficient 2 1`|number|-|None|
+|`coupling coefficient 2 2`|number|-|None|
+|`description`|string|-|None|
+|`diagnostic size`|number|-|None|
+|`dispersion 1`|number|-|None|
+|`dispersion 2`|number|-|None|
+|`dispersion slope 1`|number|-|None|
+|`dispersion slope 2`|number|-|None|
+|`effective index 1`|number|-|None|
+|`effective index 2`|number|-|None|
+|`effective index temperature sensitivity 1`|number|-|None|
+|`effective index temperature sensitivity 2`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`excess loss temperature sensitivity 1`|number|-|None|
+|`excess loss temperature sensitivity 2`|number|-|None|
+|`filter delay`|number|-|None|
+|`filter fit tolerance`|number|-|None|
+|`frequency`|number|-|None|
+|`group index 1`|number|-|None|
+|`group index 2`|number|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`initialize filter taps`|number (0/1)|-|None|
+|`keywords`|string|-|None|
+|`label 1`|string|-|None|
+|`label 2`|string|-|None|
+|`length`|number|-|None|
+|`library`|string|-|None|
+|`local path`|string|-|None|
+|`loss 1`|number|-|None|
+|`loss 2`|number|-|None|
+|`maximum number of fir taps`|number|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`nominal temperature`|number|-|None|
+|`number of fir taps`|number|-|None|
+|`number of taps estimation`|string|-|None|
+|`orthogonal identifier 1`|number|-|None|
+|`orthogonal identifier 2`|number|-|None|
+|`prefix`|string|-|None|
+|`rotated`|number (0/1)|-|None|
+|`run diagnostic`|number (0/1)|-|None|
+|`single tap filter`|number (0/1)|-|None|
+|`temperature`|number|-|None|
+|`thermal effects`|number (0/1)|-|None|
+|`thermal fill factor`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`window function`|string|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Mach Zehnder Interferometer (`addelement "Mach Zehnder Interferometer"`, `addelement "Mach Zehnder Interferometer Unidirectional"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`configuration`|string|-|None|
+|`coupling coefficient 1 1`|number|-|None|
+|`coupling coefficient 1 2`|number|-|None|
+|`coupling coefficient 2 1`|number|-|None|
+|`coupling coefficient 2 2`|number|-|None|
+|`description`|string|-|None|
+|`diagnostic size`|number|-|None|
+|`dispersion 1`|number|-|None|
+|`dispersion 2`|number|-|None|
+|`dispersion slope 1`|number|-|None|
+|`dispersion slope 2`|number|-|None|
+|`effective index 1`|number|-|None|
+|`effective index 2`|number|-|None|
+|`effective index temperature sensitivity 1`|number|-|None|
+|`effective index temperature sensitivity 2`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`excess loss temperature sensitivity 1`|number|-|None|
+|`excess loss temperature sensitivity 2`|number|-|None|
+|`filter delay`|number|-|None|
+|`filter fit tolerance`|number|-|None|
+|`frequency`|number|-|None|
+|`group index 1`|number|-|None|
+|`group index 2`|number|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`initialize filter taps`|number (0/1)|-|None|
+|`keywords`|string|-|None|
+|`label 1`|string|-|None|
+|`label 2`|string|-|None|
+|`length 1`|number|-|None|
+|`length 2`|number|-|None|
+|`library`|string|-|None|
+|`local path`|string|-|None|
+|`loss 1`|number|-|None|
+|`loss 2`|number|-|None|
+|`maximum number of fir taps`|number|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`nominal temperature`|number|-|None|
+|`number of fir taps`|number|-|None|
+|`number of taps estimation`|string|-|None|
+|`orthogonal identifier 1`|number|-|None|
+|`orthogonal identifier 2`|number|-|None|
+|`prefix`|string|-|None|
+|`rotated`|number (0/1)|-|None|
+|`run diagnostic`|number (0/1)|-|None|
+|`single tap filter`|number (0/1)|-|None|
+|`temperature`|number|-|None|
+|`thermal effects`|number (0/1)|-|None|
+|`thermal fill factor`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`window function`|string|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Bragg Grating (`addelement "Bragg Grating"`, `addelement "Bragg Grating Unidirectional"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`apodization filename`|string|-|None|
+|`apodization function`|number or string|-|None|
+|`apodization parameter`|number|-|None|
+|`apodization table`|matrix|-|None|
+|`chirp coefficient`|number|-|None|
+|`chirp filename`|string|-|None|
+|`chirp function`|string|-|None|
+|`chirp parameter`|number|-|None|
+|`chirp table`|matrix|-|None|
+|`configuration`|string|-|None|
+|`coupling parameter`|string|-|None|
+|`delay compensation`|number (0/1)|-|None|
+|`description`|string|-|None|
+|`diagnostic size`|number|-|None|
+|`digital filter`|number (0/1)|-|None|
+|`effective index 1`|number|-|None|
+|`effective index 2`|number|-|None|
+|`effective index change ac`|number|-|None|
+|`effective index change dc`|number|-|None|
+|`effective index temperature sensitivity 1`|number|-|None|
+|`effective index temperature sensitivity 2`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`excess loss temperature sensitivity 1`|number|-|None|
+|`excess loss temperature sensitivity 2`|number|-|None|
+|`facet phase left 1`|number|-|None|
+|`facet phase left 2`|number|-|None|
+|`facet phase right 1`|number|-|None|
+|`facet phase right 2`|number|-|None|
+|`facet reflectivity left 1`|number|-|None|
+|`facet reflectivity left 2`|number|-|None|
+|`facet reflectivity right 1`|number|-|None|
+|`facet reflectivity right 2`|number|-|None|
+|`filter delay`|number|-|None|
+|`filter fit tolerance`|number|-|None|
+|`frequency`|number|-|None|
+|`grating coupling coefficient`|number|-|None|
+|`group index 1`|number|-|None|
+|`group index 2`|number|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`initialize filter taps`|number (0/1)|-|None|
+|`input parameter`|string|-|None|
+|`keywords`|string|-|None|
+|`label 1`|string|-|None|
+|`label 2`|string|-|None|
+|`length`|number|-|None|
+|`library`|string|-|None|
+|`load apodization from file`|number (0/1)|-|None|
+|`load chirp from file`|number (0/1)|-|None|
+|`local path`|string|-|None|
+|`loss 1`|number|-|None|
+|`loss 2`|number|-|None|
+|`maximum number of fir taps`|number|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`nominal temperature`|number|-|None|
+|`number of fir taps`|number|-|None|
+|`number of steps`|number|-|None|
+|`number of taps estimation`|string|-|None|
+|`orthogonal identifier 1`|number|-|None|
+|`orthogonal identifier 2`|number|-|None|
+|`period`|number|-|None|
+|`phase shift`|number|-|None|
+|`prefix`|string|-|None|
+|`rotated`|number (0/1)|-|None|
+|`run diagnostic`|number (0/1)|-|None|
+|`single tap filter`|number (0/1)|-|None|
+|`temperature`|number|-|None|
+|`thermal effects`|number (0/1)|-|None|
+|`thermal fill factor`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`window function`|string|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### CW Laser (`addelement "CW Laser"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`automatic seed`|number (0/1)|-|None|
+|`azimuth`|number|-|None|
+|`description`|string|-|None|
+|`ellipticity`|number|-|None|
+|`enable RIN`|number (0/1)|-|None|
+|`enabled`|number (0/1)|-|None|
+|`frequency`|number|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`keywords`|string|-|None|
+|`label 1`|string|-|None|
+|`label 2`|string|-|None|
+|`library`|string|-|None|
+|`linewidth`|number|-|None|
+|`linewidth distribution`|string|-|None|
+|`local path`|string|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`number of output signals`|number|-|None|
+|`orthogonal identifier 1`|number|-|None|
+|`orthogonal identifier 2`|number|-|None|
+|`output signal mode`|string|-|None|
+|`phase`|number|-|None|
+|`power`|number|-|None|
+|`prefix`|string|-|None|
+|`reference power`|number|-|None|
+|`RIN`|number|-|None|
+|`rotated`|number (0/1)|-|None|
+|`sample rate`|number|-|None|
+|`seed`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Optical Amplitude Modulator (`addelement "Optical Amplitude Modulator"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`description`|string|-|None|
+|`enabled`|number (0/1)|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`local path`|string|-|None|
+|`model`|string|-|None|
+|`modes`|array|-|None|
+|`modulation index`|number|-|None|
+|`name`|string|-|None|
+|`prefix`|string|-|None|
+|`rotated`|number (0/1)|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Optical Modulator Measured (`addelement "Optical Modulator Measured"`, `addelement "Optical Modulator Measured Unidirectional"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`absorption coefficient a`|number|-|None|
+|`absorption coefficient b`|number|-|None|
+|`absorption coefficient c`|number|-|None|
+|`absorption coefficient d`|number|-|None|
+|`annotate`|number (0/1)|-|None|
+|`characteristic impedance`|number|-|None|
+|`configuration`|string|-|None|
+|`description`|string|-|None|
+|`electrode type`|string|-|None|
+|`enabled`|number (0/1)|-|None|
+|`frequency`|number|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`impedance mismatch`|number (0/1)|-|None|
+|`input parameter`|string|-|None|
+|`keywords`|string|-|None|
+|`length`|number|-|None|
+|`library`|string|-|None|
+|`load from file`|number (0/1)|-|None|
+|`local path`|string|-|None|
+|`measurement`|matrix|-|None|
+|`measurement filename`|string|-|None|
+|`measurement type`|string|-|None|
+|`microwave index`|number|-|None|
+|`microwave loss`|number|-|None|
+|`model`|string|-|None|
+|`modes`|array|-|None|
+|`name`|string|-|None|
+|`number of steps`|number|-|None|
+|`optical index`|number|-|None|
+|`phase coefficient a`|number|-|None|
+|`phase coefficient b`|number|-|None|
+|`phase coefficient c`|number|-|None|
+|`phase coefficient d`|number|-|None|
+|`prefix`|string|-|None|
+|`rotated`|number (0/1)|-|None|
+|`source impedance`|number|-|None|
+|`terminating impedance`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Optical Attenuator (`addelement "Optical Attenuator"`, `addelement "Optical Attenuator Unidirectional"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`attenuation`|number|-|None|
+|`configuration`|string|-|None|
+|`description`|string|-|None|
+|`diagnostic size`|number|-|None|
+|`enable return loss`|number (0/1)|-|None|
+|`enabled`|number (0/1)|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`local path`|string|-|None|
+|`model`|string|-|None|
+|`modes`|array|-|None|
+|`name`|string|-|None|
+|`prefix`|string|-|None|
+|`return loss`|number|-|None|
+|`rotated`|number (0/1)|-|None|
+|`run diagnostic`|number (0/1)|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Optical Switch (`addelement "Optical Switch"`, `addelement "Optical Switch Unidirectional"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`configuration`|string|-|None|
+|`control`|string|-|None|
+|`description`|string|-|None|
+|`diagnostic size`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`insertion loss`|number|-|None|
+|`isolation`|number|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`local path`|string|-|None|
+|`model`|string|-|None|
+|`modes`|array|-|None|
+|`name`|string|-|None|
+|`prefix`|string|-|None|
+|`return loss`|number|-|None|
+|`rotated`|number (0/1)|-|None|
+|`run diagnostic`|number (0/1)|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Optical Y Switch (`addelement "Optical Y Switch"`, `addelement "Optical Y Switch Unidirectional"`, `addelement "Optical Y Select Unidirectional"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`configuration`|string|-|None|
+|`control`|string|-|None|
+|`description`|string|-|None|
+|`diagnostic size`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`insertion loss`|number|-|None|
+|`isolation`|number|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`local path`|string|-|None|
+|`model`|string|-|None|
+|`modes`|array|-|None|
+|`name`|string|-|None|
+|`prefix`|string|-|None|
+|`return loss`|number|-|None|
+|`rotated`|number (0/1)|-|None|
+|`run diagnostic`|number (0/1)|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### PIN Photodetector (`addelement "PIN Photodetector"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`automatic seed`|number (0/1)|-|None|
+|`convert noise bins`|number (0/1)|-|None|
+|`dark current`|number|-|None|
+|`description`|string|-|None|
+|`diagnostic size`|number|-|None|
+|`enable power saturation`|number (0/1)|-|None|
+|`enable shot noise`|number (0/1)|-|None|
+|`enable thermal noise`|number (0/1)|-|None|
+|`enabled`|number (0/1)|-|None|
+|`filter delay`|number|-|None|
+|`filter fit tolerance`|number|-|None|
+|`frequency`|number|-|None|
+|`frequency at max power`|number|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`initialize filter taps`|number (0/1)|-|None|
+|`input parameter`|string|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`load from file`|number (0/1)|-|None|
+|`local path`|string|-|None|
+|`maximum number of fir taps`|number|-|None|
+|`measurement`|matrix|-|None|
+|`measurement filename`|string|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`number of fir taps`|number|-|None|
+|`number of taps estimation`|string|-|None|
+|`prefix`|string|-|None|
+|`responsivity`|number|-|None|
+|`rotated`|number (0/1)|-|None|
+|`run diagnostic`|number (0/1)|-|None|
+|`saturation power`|number|-|None|
+|`seed`|number|-|None|
+|`single tap filter`|number (0/1)|-|None|
+|`thermal noise`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`window function`|string|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Optical Network Analyzer (`addelement "Optical Network Analyzer"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`analysis type`|number or string|-|None|
+|`angle unit`|string|-|None|
+|`annotate`|number (0/1)|-|None|
+|`append`|number (0/1)|-|None|
+|`calculate dispersion slope`|number (0/1)|-|None|
+|`center frequency`|number|-|None|
+|`data export`|number (0/1)|-|None|
+|`delay`|number|-|None|
+|`description`|string|-|None|
+|`enabled`|number (0/1)|-|None|
+|`excitation`|string|-|None|
+|`filename`|string|-|None|
+|`frequency range`|number|-|None|
+|`fwhm excursion`|number|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`include delays`|number (0/1)|-|None|
+|`input parameter`|string|-|None|
+|`input signal index`|number|-|None|
+|`input signal selection`|string|-|None|
+|`keywords`|string|-|None|
+|`label`|string|-|None|
+|`library`|string|-|None|
+|`limit time range`|number (0/1)|-|None|
+|`local path`|string|-|None|
+|`maximum number of iterations`|number|-|None|
+|`minimum amplitude`|number|-|None|
+|`minimum angle`|number|-|None|
+|`minimum loss`|number|-|None|
+|`model`|string|-|None|
+|`multithreading`|number (0/1)|-|None|
+|`name`|string|-|None|
+|`number of input ports`|number|-|None|
+|`number of output signals`|number|-|None|
+|`number of peaks`|number|-|None|
+|`number of points`|number|-|None|
+|`number of threads`|number|-|None|
+|`orthogonal identifier`|number|-|None|
+|`output signal mode`|string|-|None|
+|`peak analysis`|number (0/1)|-|None|
+|`peak at maximum`|number (0/1)|-|None|
+|`peak excursion`|number|-|None|
+|`peak threshold`|number|-|None|
+|`pit excursion`|number|-|None|
+|`plot kind`|string|-|None|
+|`power`|number|-|None|
+|`prefix`|string|-|None|
+|`relative to center`|number (0/1)|-|None|
+|`rotated`|number (0/1)|-|None|
+|`sensitivity`|number|-|None|
+|`single mode`|number (0/1)|-|None|
+|`start frequency`|number|-|None|
+|`start time`|number|-|None|
+|`stop frequency`|number|-|None|
+|`stop on convergence`|number (0/1)|-|None|
+|`stop time`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Optical Spectrum Analyzer (`addelement "Optical Spectrum Analyzer"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`bandwidth`|number|-|None|
+|`description`|string|-|None|
+|`display memory length`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`icon type`|string|-|None|
+|`include delays`|number (0/1)|-|None|
+|`input signal index`|number|-|None|
+|`input signal selection`|string|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`limit display memory`|number (0/1)|-|None|
+|`limit frequency range`|number (0/1)|-|None|
+|`limit time range`|number (0/1)|-|None|
+|`local path`|string|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`plot format`|string|-|None|
+|`plot kind`|string|-|None|
+|`power unit`|string|-|None|
+|`prefix`|string|-|None|
+|`reference level`|number|-|None|
+|`refresh`|number (0/1)|-|None|
+|`refresh length`|number|-|None|
+|`resolution`|number|-|None|
+|`rotated`|number (0/1)|-|None|
+|`sensitivity`|number|-|None|
+|`spectrogram`|number (0/1)|-|None|
+|`spectrogram time overlap`|number|-|None|
+|`spectrogram time window`|number|-|None|
+|`spectrogram window function`|string|-|None|
+|`start frequency`|number|-|None|
+|`start time`|number|-|None|
+|`stop frequency`|number|-|None|
+|`stop time`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`window function`|string|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Optical Oscilloscope (`addelement "Optical Oscilloscope"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`automatic seed`|number (0/1)|-|None|
+|`convert noise bins`|number (0/1)|-|None|
+|`description`|string|-|None|
+|`display memory length`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`frequency`|number|-|None|
+|`frequency at max power`|number|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`icon type`|string|-|None|
+|`include delays`|number (0/1)|-|None|
+|`input signal index`|number|-|None|
+|`input signal selection`|string|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`limit display memory`|number (0/1)|-|None|
+|`limit time range`|number (0/1)|-|None|
+|`local path`|string|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`plot format`|string|-|None|
+|`power unit`|string|-|None|
+|`prefix`|string|-|None|
+|`refresh`|number (0/1)|-|None|
+|`refresh length`|number|-|None|
+|`rotated`|number (0/1)|-|None|
+|`seed`|number|-|None|
+|`sensitivity`|number|-|None|
+|`start time`|number|-|None|
+|`stop time`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Oscilloscope (`addelement "Oscilloscope"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`description`|string|-|None|
+|`display memory length`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`icon type`|string|-|None|
+|`include delays`|number (0/1)|-|None|
+|`input signal index`|number|-|None|
+|`input signal selection`|string|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`limit display memory`|number (0/1)|-|None|
+|`limit time range`|number (0/1)|-|None|
+|`local path`|string|-|None|
+|`minimum amplitude`|number|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`prefix`|string|-|None|
+|`refresh`|number (0/1)|-|None|
+|`refresh length`|number|-|None|
+|`rotated`|number (0/1)|-|None|
+|`start time`|number|-|None|
+|`stop time`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Spectrum Analyzer (`addelement "Spectrum Analyzer"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`bandwidth`|number|-|None|
+|`description`|string|-|None|
+|`display memory length`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`frequency range`|number|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`icon type`|string|-|None|
+|`include delays`|number (0/1)|-|None|
+|`input signal index`|number|-|None|
+|`input signal selection`|string|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`limit display memory`|number (0/1)|-|None|
+|`limit frequency range`|number (0/1)|-|None|
+|`limit time range`|number (0/1)|-|None|
+|`local path`|string|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`plot format`|string|-|None|
+|`power unit`|string|-|None|
+|`prefix`|string|-|None|
+|`reference level`|number|-|None|
+|`refresh`|number (0/1)|-|None|
+|`refresh length`|number|-|None|
+|`remove dc`|number (0/1)|-|None|
+|`resolution`|number|-|None|
+|`rotated`|number (0/1)|-|None|
+|`sensitivity`|number|-|None|
+|`spectrogram`|number (0/1)|-|None|
+|`spectrogram time overlap`|number|-|None|
+|`spectrogram time window`|number|-|None|
+|`spectrogram window function`|string|-|None|
+|`start time`|number|-|None|
+|`stop time`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Logic Analyzer (`addelement "Logic Analyzer"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`description`|string|-|None|
+|`display memory length`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`icon type`|string|-|None|
+|`include delays`|number (0/1)|-|None|
+|`input signal index`|number|-|None|
+|`input signal selection`|string|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`limit display memory`|number (0/1)|-|None|
+|`limit time range`|number (0/1)|-|None|
+|`local path`|string|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`prefix`|string|-|None|
+|`refresh`|number (0/1)|-|None|
+|`refresh length`|number|-|None|
+|`rotated`|number (0/1)|-|None|
+|`start time`|number|-|None|
+|`stop time`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Eye Diagram (`addelement "Eye Diagram"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`BER estimation`|string|-|None|
+|`binning size`|number|-|None|
+|`bit pattern input`|string|-|None|
+|`bitrate`|number|-|None|
+|`calculate graphs`|number (0/1)|-|None|
+|`calculate measurements`|number (0/1)|-|None|
+|`clock recovery`|string|-|None|
+|`color grading`|number (0/1)|-|None|
+|`decision instant`|number|-|None|
+|`decision point`|number|-|None|
+|`description`|string|-|None|
+|`display memory length`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`eye opening tolerance`|number|-|None|
+|`eye period`|number|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`icon type`|string|-|None|
+|`ignore end periods`|number|-|None|
+|`ignore start periods`|number|-|None|
+|`include delays`|number (0/1)|-|None|
+|`input signal index`|number|-|None|
+|`input signal selection`|string|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`limit display memory`|number (0/1)|-|None|
+|`limit time range`|number (0/1)|-|None|
+|`local path`|string|-|None|
+|`minimum amplitude`|number|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`number of levels`|number|-|None|
+|`plot waveforms`|number (0/1)|-|None|
+|`prefix`|string|-|None|
+|`random sampling`|number (0/1)|-|None|
+|`refresh`|number (0/1)|-|None|
+|`refresh length`|number|-|None|
+|`rotated`|number (0/1)|-|None|
+|`signal reference input`|string|-|None|
+|`smoothness`|number|-|None|
+|`start time`|number|-|None|
+|`stop time`|number|-|None|
+|`synchronization delay`|number|-|None|
+|`threshold`|number|-|None|
+|`time unit`|string|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Data Recovery (`addelement "Data Recovery"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`bitrate`|number|-|None|
+|`decision instant`|number|-|None|
+|`decision method`|string|-|None|
+|`decision point`|number|-|None|
+|`description`|string|-|None|
+|`enabled`|number (0/1)|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`load threshold from file`|number (0/1)|-|None|
+|`local path`|string|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`noise variance`|number|-|None|
+|`prefix`|string|-|None|
+|`rotated`|number (0/1)|-|None|
+|`synchronization delay`|number|-|None|
+|`threshold filename`|string|-|None|
+|`threshold table`|matrix|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### PRBS Generator (`addelement "PRBS Generator"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`automatic seed`|number (0/1)|-|None|
+|`bitrate`|number|-|None|
+|`codeword`|string|-|None|
+|`description`|string|-|None|
+|`enabled`|number (0/1)|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`local path`|string|-|None|
+|`measurement filename`|string|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`number of output signals`|number|-|None|
+|`order`|number|-|None|
+|`output`|string|-|None|
+|`output signal mode`|string|-|None|
+|`prefix`|string|-|None|
+|`rotated`|number (0/1)|-|None|
+|`seed`|number|-|None|
+|`time window`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### NRZ Pulse Generator (`addelement "NRZ Pulse Generator"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`amplitude`|number|-|None|
+|`annotate`|number (0/1)|-|None|
+|`bias`|number|-|None|
+|`description`|string|-|None|
+|`enabled`|number (0/1)|-|None|
+|`fall period`|number|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`local path`|string|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`output signal mode`|string|-|None|
+|`overshoot factor`|number|-|None|
+|`overshoot period`|number|-|None|
+|`pre emphasis`|number (0/1)|-|None|
+|`prefix`|string|-|None|
+|`rise period`|number|-|None|
+|`rotated`|number (0/1)|-|None|
+|`sample rate`|number|-|None|
+|`type`|read-only|-|None|
+|`undershoot factor`|number|-|None|
+|`undershoot period`|number|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### LP Bessel Filter (`addelement "LP Bessel Filter"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`cutoff frequency`|number|-|None|
+|`description`|string|-|None|
+|`diagnostic size`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`initialize filter taps`|number (0/1)|-|None|
+|`insertion loss`|number|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`local path`|string|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`order`|number|-|None|
+|`prefix`|string|-|None|
+|`rotated`|number (0/1)|-|None|
+|`run diagnostic`|number (0/1)|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Traveling Wave Electrode (`addelement "Traveling Wave Electrode"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`characteristic impedance filename`|string|-|None|
+|`characteristic impedance table`|matrix|-|None|
+|`characteristic impedance type`|string|-|None|
+|`characteristic reactance`|number|-|None|
+|`characteristic resistance`|number|-|None|
+|`constant junction capacitance`|number|-|None|
+|`description`|string|-|None|
+|`diagnostic size`|number|-|None|
+|`enabled`|number (0/1)|-|None|
+|`filter delay`|number|-|None|
+|`filter fit tolerance`|number|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`initialize filter taps`|number (0/1)|-|None|
+|`junction capacitance filename`|string|-|None|
+|`junction capacitance table`|matrix|-|None|
+|`junction capacitance type`|string|-|None|
+|`junction resistance`|number|-|None|
+|`keywords`|string|-|None|
+|`length`|number|-|None|
+|`library`|string|-|None|
+|`load characteristic impedance from file`|number (0/1)|-|None|
+|`load junction capacitance from file`|number (0/1)|-|None|
+|`load loss from file`|number (0/1)|-|None|
+|`load microwave index from file`|number (0/1)|-|None|
+|`load source impedance from file`|number (0/1)|-|None|
+|`load terminating impedance from file`|number (0/1)|-|None|
+|`local path`|string|-|None|
+|`loss filename`|string|-|None|
+|`loss reference frequency`|number|-|None|
+|`loss table`|matrix|-|None|
+|`loss type`|string|-|None|
+|`maximum number of fir taps`|number|-|None|
+|`microwave index`|number|-|None|
+|`microwave index filename`|string|-|None|
+|`microwave index table`|matrix|-|None|
+|`microwave index type`|string|-|None|
+|`microwave loss`|number|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`number of fir taps`|number|-|None|
+|`number of taps estimation`|string|-|None|
+|`optical index`|number|-|None|
+|`prefix`|string|-|None|
+|`rotated`|number (0/1)|-|None|
+|`run diagnostic`|number (0/1)|-|None|
+|`single tap filter`|number (0/1)|-|None|
+|`source impedance filename`|string|-|None|
+|`source impedance table`|matrix|-|None|
+|`source impedance type`|string|-|None|
+|`source reactance`|number|-|None|
+|`source resistance`|number|-|None|
+|`stop frequency`|number|-|None|
+|`terminating impedance filename`|string|-|None|
+|`terminating impedance table`|matrix|-|None|
+|`terminating impedance type`|string|-|None|
+|`terminating reactance`|number|-|None|
+|`terminating resistance`|number|-|None|
+|`time variant digital filter`|number (0/1)|-|None|
+|`transfer function`|matrix|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`window function`|string|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Digital Logic (`addelement "Digital Logic"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`description`|string|-|None|
+|`enabled`|number (0/1)|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`local path`|string|-|None|
+|`logic operator`|string|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`number of input ports`|number|-|None|
+|`prefix`|string|-|None|
+|`rotated`|number (0/1)|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Digital NOT (`addelement "Digital NOT"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`description`|string|-|None|
+|`enabled`|number (0/1)|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`local path`|string|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`prefix`|string|-|None|
+|`rotated`|number (0/1)|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### DC Source (`addelement "DC Source"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`amplitude`|number|-|None|
+|`annotate`|number (0/1)|-|None|
+|`description`|string|-|None|
+|`enabled`|number (0/1)|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`local path`|string|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`number of output signals`|number|-|None|
+|`output signal mode`|string|-|None|
+|`prefix`|string|-|None|
+|`rotated`|number (0/1)|-|None|
+|`sample rate`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Compound Element (`addelement "Compound Element"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`analysis script`|string|-|None|
+|`annotate`|number (0/1)|-|None|
+|`bitrate`|number|-|None|
+|`check internal monitors`|number (0/1)|-|None|
+|`component id`|string|-|None|
+|`deadlock resolution`|string|-|None|
+|`delay insertion`|number (0/1)|-|None|
+|`description`|string|-|None|
+|`diagnostic data export`|number (0/1)|-|None|
+|`diagnostic data filename`|string|-|None|
+|`diagnostic size`|number|-|None|
+|`diagnostic start frequency`|number|-|None|
+|`diagnostic stop frequency`|number|-|None|
+|`digital filter type`|string|-|None|
+|`enabled`|number (0/1)|-|None|
+|`expandable`|number (0/1)|-|None|
+|`filter delay`|number|-|None|
+|`filter fit number of iterations`|number|-|None|
+|`filter fit rolloff`|number|-|None|
+|`filter fit tolerance`|number|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`import file`|string|-|None|
+|`initialize filter taps`|number (0/1)|-|None|
+|`internal electrical equivalent`|number (0/1)|-|None|
+|`keywords`|string|-|None|
+|`layout name`|string|-|None|
+|`library`|string|-|None|
+|`local path`|string|-|None|
+|`maximum number of fir taps`|number|-|None|
+|`maximum number of iir taps`|number|-|None|
+|`mcs`|number (0/1)|-|None|
+|`mcs filename`|string|-|None|
+|`model`|string|-|None|
+|`modes`|array|-|None|
+|`name`|string|-|None|
+|`number of fir taps`|number|-|None|
+|`number of iir taps`|number|-|None|
+|`number of output signals`|number|-|None|
+|`number of taps estimation`|string|-|None|
+|`output signal mode`|string|-|None|
+|`prefix`|string|-|None|
+|`rotated`|number (0/1)|-|None|
+|`run diagnostic`|number (0/1)|-|None|
+|`run setup script`|number (0/1)|-|None|
+|`sample rate`|number|-|None|
+|`scattering data analysis`|number (0/1)|-|None|
+|`setup script`|string|-|None|
+|`spt file`|string|-|None|
+|`temperature`|number|-|None|
+|`time window`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`version`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`window function`|string|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|
+
+### Optical N Port S-Parameter (`addelement "Optical N Port S-Parameter"`)
+
+|Property|Value Type|Options|Prerequisites|
+|:---|:---|:---|:---|
+|`annotate`|number (0/1)|-|None|
+|`configuration`|string|-|None|
+|`delay compensation`|number (0/1)|-|None|
+|`description`|string|-|None|
+|`diagnostic size`|number|-|None|
+|`digital filter type`|string|-|None|
+|`enabled`|number (0/1)|-|None|
+|`filter fit number of iterations`|number|-|None|
+|`filter fit rolloff`|number|-|None|
+|`filter fit tolerance`|number|-|None|
+|`fractional delay`|number (0/1)|-|None|
+|`horizontal flipped`|number (0/1)|-|None|
+|`initialize filter taps`|number (0/1)|-|None|
+|`keywords`|string|-|None|
+|`library`|string|-|None|
+|`load from file`|number (0/1)|-|None|
+|`local path`|string|-|None|
+|`maximum number of fir taps`|number|-|None|
+|`maximum number of iir taps`|number|-|None|
+|`model`|string|-|None|
+|`name`|string|-|None|
+|`number of fir taps`|number|-|None|
+|`number of iir taps`|number|-|None|
+|`number of taps estimation`|string|-|None|
+|`order`|number|-|None|
+|`passivity`|number (0/1)|-|None|
+|`passivity tolerance`|number|-|None|
+|`prefix`|string|-|None|
+|`reciprocity`|number (0/1)|-|None|
+|`remove disconnected ports`|number (0/1)|-|None|
+|`rotated`|number (0/1)|-|None|
+|`run diagnostic`|number (0/1)|-|None|
+|`s parameters filename`|string|-|None|
+|`temperature`|number|-|None|
+|`type`|read-only|-|None|
+|`url`|string|-|None|
+|`vertical flipped`|number (0/1)|-|None|
+|`window function`|string|-|None|
+|`x coordinate`|number|-|None|
+|`x position`|number|-|None|
+|`y coordinate`|number|-|None|
+|`y position`|number|-|None|

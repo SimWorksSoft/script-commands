@@ -1,0 +1,96 @@
+---
+title: 基础数学
+description: 介绍处理复数、向量、三角函数、对数、取整、矩阵生成与坐标转换等基础数学函数。
+keywords: Basic math,Elementary math functions,Vector operation,Trigonometric,Logarithmic,Matrix generation,Coordinate conversion,Abs,Dot,Max,Min,Sin,Cos
+businessId: Script-Commands_basic-maths
+language: zh-CN
+sort:
+published: true
+date: 2024-02-06T07:26:35.295Z
+tags: 
+editor: markdown
+dateCreated: 2024-01-05T07:46:39.145Z
+---
+
+# 基础数学
+
+**This section describes the elementary math functions.**
+
+- [`abs`](abs-zh.md)
+- [`angle`](angle-zh.md)
+- [`real`](real-zh.md)
+- [`imag`](imag-zh.md)
+- [`conj`](conj-zh.md)
+- [`pow`](pow-zh.md)
+- [`dot`](dot-zh.md)
+- [`cross`](cross-zh.md)
+- [`cumprod`](cumprod-zh.md)
+- [`cumsum`](cumsum-zh.md)
+- [`all`](all-zh.md)
+- [`any`](any-zh.md)
+- [`iscolumn`](iscolumn-zh.md)
+- [`isrow`](isrow-zh.md)
+- [`ceil`](ceil-zh.md)
+- [`fix`](fix-zh.md)
+- [`floor`](floor-zh.md)
+- [`round`](round-zh.md)
+- [`int`](int-zh.md)
+- [`max`](max-zh.md)
+- [`maxi`](maxi-zh.md)
+- [`min`](min-zh.md)
+- [`mini`](mini-zh.md)
+- [`findpeaks`](findpeaks-zh.md)
+- [`sort`](sort-zh.md)
+- [`sort2`](sort2-zh.md)
+- [`flip`](flip-zh.md)
+- [`inf`](inf-zh.md)
+- [`nan`](nan-zh.md)
+- [`mod`](mod-zh.md)
+- [`prod`](prod-zh.md)
+- [`rem`](rem-zh.md)
+- [`sign`](sign-zh.md)
+- [`acos`](acos-zh.md)
+- [`asin`](asin-zh.md)
+- [`atan`](atan-zh.md)
+- [`atan2`](atan2-zh.md)
+- [`cos`](cos-zh.md)
+- [`sin`](sin-zh.md)
+- [`tan`](tan-zh.md)
+- [`acosd`](acosd-zh.md)
+- [`asind`](asind-zh.md)
+- [`atand`](atand-zh.md)
+- [`atan2d`](atan2d-zh.md)
+- [`cosd`](cosd-zh.md)
+- [`sind`](sind-zh.md)
+- [`tand`](tand-zh.md)
+- [`log`](log-zh.md)
+- [`log10`](log10-zh.md)
+- [`exp`](exp-zh.md)
+- [`frexp`](frexp-zh.md)
+- [`ldexp`](ldexp-zh.md)
+- [`sqrt`](sqrt-zh.md)
+- [`sum`](sum-zh.md)
+- [`union`](union-zh.md)
+- [`complement`](complement-zh.md)
+- [`intersection`](intersection-zh.md)
+- [`compan`](compan-zh.md)
+- [`cart2cyl`](cart2cyl-zh.md)
+- [`cart2sph`](cart2sph-zh.md)
+- [`sph2cart`](sph2cart-zh.md)
+- [`cyl2sph`](cyl2sph-zh.md)
+- [`linspace`](linspace-zh.md)
+- [`logspace`](logspace-zh.md)
+- [`eye`](eye-zh.md)
+- [`ones`](ones-zh.md)
+- [`zeros`](zeros-zh.md)
+- [`rand`](rand-zh.md)
+- [`srand`](srand-zh.md)
+- [`meshgrid`](meshgrid-zh.md)
+- [`ndgrid`](ndgrid-zh.md)
+- [`size`](size-zh.md)
+- [`length`](length-zh.md)
+- [`sizeof`](sizeof-zh.md)
+- [`squeeze`](squeeze-zh.md)
+- [`reshape`](reshape-zh.md)
+- [`rot90`](rot90-zh.md)
+- [`indexbyxy`](indexbyxy-zh.md)
