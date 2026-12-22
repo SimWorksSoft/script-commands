@@ -15,13 +15,13 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # deleteall
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Deletes all the objects.
+**描述**
+删除所有对象。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`deleteall;`| Deletes all the objects.|
+|`deleteall;`| 删除所有对象。|
 
-**See also**
+**另见**
 [`delete`](delete-zh.md)

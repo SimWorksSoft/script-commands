@@ -15,29 +15,29 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # get
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Gets the specific property value from selected object. 
+**描述**
+获取选中对象的指定属性值。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`get`|Lists all the properties that can be gained from the selected object.|
-|`get('property_name');`|Gets the value of the property named *'property_name'* from the selected object. |
-|`get('property_name', k);`|Gets the value of the property named *'property_name'*  from the *k* th selected object when multiple objects are selected. The objects are ordered by their location in object tree. The uppermost selected object is given the index 1, and the index numbers increase as you go down the tree. |
+|`get`|列出可从选中对象获取的所有属性。|
+|`get('property_name');`|从选中对象获取名为 *'property_name'* 的属性值。|
+|`get('property_name', k);`|当选中多个对象时，从第 *k* 个选中对象获取名为 *'property_name'* 的属性值。对象按其在对象树中的位置排序，最上方的选中对象索引为 1，沿对象树向下索引依次递增。|
 
-**Example**
+**示例**
 
-Add a new rectangle structure and rename it. Then select it and list all its properties that can be gained.
+添加一个新的矩形结构并重命名，然后选中它并列出所有可获取的属性。
 ```msf
 addrect;                       # add a rectangle structure
 set('name', 'new_rectangle');  # rename
 
 select('new_rectangle');
-get                            # list all the properties that can be gained 
+get                            # list all the properties that can be gained
 get('type')                    # new_rectangle's type: Rectangle
 ```
 
-Result:
+结果：
 ```msf
 val =
 first rotation                 
@@ -72,21 +72,21 @@ z span
 
 ```
 
-Get x pos (m) of new_rectangle:
+获取 new_rectangle 的 x pos (m)：
 ```msf
 select('new_rectangle');
 x_pos = get('x pos')        # get x pos (m) of new_rectangle
 ```
 
-Result:
+结果：
 ```msf
 x_pos=
         0
 ```
 
-**See also**
+**另见**
 [`select`](../setting-objects/select-zh.md), [`addrect`](../setting-objects/addrect-zh.md), [`set`](../setting-objects/set-zh.md)
 
-## Return the properties of each object
+## 返回各对象的属性
 
-The properties that `get` returns for every object type and every INTERCONNECT element, including the variants that depend on the solver dimension and on element options, are listed on the [Object Properties List](../object-properties-list-zh.md) page. `set` accepts the same names.
+`get` 针对每种对象类型及每个 INTERCONNECT 元件返回的属性（包括取决于求解器维度和元件选项的变体），均列于[对象属性列表](../object-properties-list-zh.md)页面。`set` 接受相同的属性名称。

@@ -15,20 +15,20 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # autoarrange
 
 [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Arranges the port positions and dimensions of the specified compound element automatically, equivalent to the Arrange button on the Ports page of the element editor.
+**描述**
+自动排列指定复合元件的端口位置和尺寸，等效于元件编辑器中 Ports 页面上的 Arrange 按钮。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`autoarrange("element");`|Arranges the port positions and dimensions of the compound element named *element*. This command does not return anything.|
+|`autoarrange("element");`|自动排列名为 *element* 的复合元件的端口位置和尺寸。此命令不返回任何值。|
 
-**Example**
-Arrange the ports of the compound element named *COMPOUND_1*.
+**示例**
+自动排列名为 *COMPOUND_1* 的复合元件的端口。
 
 ```msf
 autoarrange("COMPOUND_1");
 ```
 
-**See also**
+**另见**
 [`createcompound`](createcompound-zh.md)

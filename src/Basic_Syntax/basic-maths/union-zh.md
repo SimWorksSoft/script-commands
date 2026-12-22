@@ -15,10 +15,10 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # union
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns a vector set that is the union of the two sets A  and B.
+**描述**
+返回一个向量集合，即集合 A 和集合 B 的并集。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = union(A, B);`|Returns a vector set that is the union of the two sets A  and B.|
+|`out = union(A, B);`|返回一个向量集合，即集合 A 和集合 B 的并集。|

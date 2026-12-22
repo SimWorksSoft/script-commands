@@ -15,16 +15,16 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # reshape
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-`reshape` does what its name implies, it reshapes the input matrix so that the return value has the number of rows and columns specified by the last two arguments. `reshape` will not reshape the matrix if the product of the new row and column dimensions does not equal the product of the existing row and column dimensions.
+**描述**
+`reshape` 顾名思义，用于重塑输入矩阵的形状，使返回矩阵具有由后两个参数指定的行数和列数。如果新的行数与列数之积不等于原矩阵行数与列数之积，`reshape` 将不会重塑该矩阵。
 
-**Syntax**
-|Code|	Function|
+**语法**
+|代码|	功能|
 |:---|:---|
-|`B = reshape ( A, sz )`|Returns a new matrix *B* from *A* reshaped by a vector *sz*.|
-|`out = reshape ( A, sz1, ... szN )`|Returns a new matrix *B* from *A* reshaped by *sz1, ... szN.*|
+|`B = reshape ( A, sz )`|返回由 *A* 按向量 *sz* 重塑后得到的新矩阵 *B*。|
+|`out = reshape ( A, sz1, ... szN )`|返回由 *A* 按 *sz1, ... szN* 重塑后得到的新矩阵 *B*。|
 
-**Examples**
+**示例**
 ```msf
 m = [7,8,9;1,2,3;4,5,6;7,8,9];
 
@@ -35,7 +35,7 @@ szn1 = size(n1)
 szn2 = size(n2)
 ```
 
-Result:
+结果：
 ```msf
 szn1 =
              2             6

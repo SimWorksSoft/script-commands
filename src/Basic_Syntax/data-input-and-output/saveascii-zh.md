@@ -15,22 +15,22 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # saveascii
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Saves data to .mdfascii (MaxCloud Data File by Ascii) file.
+**描述**
+将数据保存到 .mdfascii（MaxCloud ASCII 数据文件）文件中。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`saveascii('file_path');`|Saves all current variables to the specified .mdfascii file. If it is not an absolute path, the current path is the work path.|
-|`saveascii('file_path', var1, var2, ... );`|Saves the specified variables to the .mdfascii file.|
+|`saveascii('file_path');`|将当前所有变量保存到指定的 .mdfascii 文件中。如果路径不是绝对路径，则默认当前路径为工作路径。|
+|`saveascii('file_path', var1, var2, ... );`|将指定的变量保存到 .mdfascii 文件中。|
 
-**Example**  
+**示例**  
 ```msf
 b=[1,2];
 jh=[3,4;5,7];
 saveascii('data',b,jh);
 ```
-The .mdfascii file data.mdfascii will be saved in the work path.
+.mdfascii 文件 data.mdfascii 将保存在工作路径中。
 
-**See also**
+**另见**
 [`loadascii`](loadascii-zh.md)

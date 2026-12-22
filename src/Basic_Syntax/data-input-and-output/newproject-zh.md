@@ -16,15 +16,15 @@ dateCreated: 2022-12-13T07:23:18.418Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
 
-**Description**
+**描述**
 
-Creates a new project. If a project is currently open, it will be closed immediately without saving any changes.
+创建一个新工程。如果当前已打开某个工程，则会立即关闭该工程且不保存任何更改。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 | :--- | :--- |
-| `newproject;` | Creates a new project and discards any unsaved changes in the current project. |
+| `newproject;` | 创建一个新工程，并丢弃当前工程中所有未保存的更改。 |
 
-**See also**
+**另见**
 [`delete`](delete-zh.md)

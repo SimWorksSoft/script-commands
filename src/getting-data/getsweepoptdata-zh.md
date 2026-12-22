@@ -16,21 +16,21 @@ dateCreated: 2022-06-14T08:40:10.224Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
 
-**Description**
-Gets result from the parameter sweep, optimization, or s-matrix sweep.
-For S-Matrix sweeps, only FDTD and EME are supported.
+**描述**
+从参数扫描、优化或 S 矩阵扫描中获取结果。
+对于 S 矩阵扫描，仅支持 FDTD 和 EME。
 
-**Syntax**
-|Code	|Function
+**语法**
+|代码|功能|
 |:---|:---|
-|`getsweepoptdata('sweep_name', 'dataset_name') `|Gets the dataset named *'dataset_name'*  from the parameter sweep, optimization, or s-matrix named *'sweep_name'* . |
-|`getsweepoptdata('sweep_name', 'dataset_name', 'data_name') `|Gets the data named *'data_name'* in the dataset named *'dataset_name'* of the designated parameter sweep, optimization, or s-matrix sweep. |
+|`getsweepoptdata('sweep_name', 'dataset_name')`|从名为 *'sweep_name'* 的参数扫描、优化或 S 矩阵扫描中获取名为 *'dataset_name'* 的数据集。|
+|`getsweepoptdata('sweep_name', 'dataset_name', 'data_name')`|从指定的参数扫描、优化或 S 矩阵扫描中，获取名为 *'dataset_name'* 的数据集里名为 *'data_name'* 的数据。|
 
-**Example**
-Get the data 'fom history' in the dataset 'fom history' from the optimization called 'new optimization'.
+**示例**
+从名为 'new optimization' 的优化中获取数据集 'fom history' 里的 'fom history' 数据。
 ```msf
 fom_history = getsweepoptdata('new_optimization', 'fom history', 'fom history');
 ```
 
-**See also**
+**另见**
 [`getdata`](getdata-zh.md), [`getsweep`](../setting-objects/getsweep-zh.md)

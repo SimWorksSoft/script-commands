@@ -16,15 +16,15 @@ dateCreated: 2022-06-14T08:40:47.121Z
 
 [`EME`](https://simworks.net/solver/EME)
 
-**Description**
+**描述**
 
-Adds a EMEport to the activated EME port group.
+向当前激活的 EME 端口组中添加一个 EME 端口（EMEport）。
 
-**Syntax**
+**语法**
 
-|Code|Function|
+|代码|功能|
 |:---|:---|
-|`addemeport;`| Adds a EMEport to the activated EME port group. |
+|`addemeport;`| 向当前激活的 EME 端口组中添加一个 EME 端口（EMEport）。 |
 
-**See also**
+**另见**
 [`addmodeport`](addmodeport-zh.md)

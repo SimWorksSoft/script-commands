@@ -15,18 +15,18 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # rem
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Calculates the remainder of A / B.
+**描述**
+计算 A / B 的余数。
 
-*Note:*
-The `mod( A, B )` is equivalent to `rem( A, B)`. `mod` is a built-in function, and is much faster when operating on matrices. `rem` is provided mostly for MATLAB compatibility.
+*注意：*
+`mod( A, B )` 与 `rem( A, B)` 等价。`mod` 是内置函数，在对矩阵进行运算时速度要快得多。`rem` 主要是为了兼容 MATLAB 而提供的。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = rem(A, B);`|Calculates the remainder of A / B.|
+|`out = rem(A, B);`|计算 A / B 的余数。|
 
-**Example**
+**示例**
 ```msf
 x = 10;
 y = 3;
@@ -34,11 +34,11 @@ y = 3;
 z = rem(x, y)
 
 ```
-Result:
+结果：
 ```msf
 z =
              1
 ```
 
-**See also** 
+**另见** 
 [`mod`](mod-zh.md)

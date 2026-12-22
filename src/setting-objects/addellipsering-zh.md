@@ -15,18 +15,19 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addellipsering
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds an elliptic ring structure to the simulation environment according to the current view plane in the composite viewer window.
-For example, if the current view plane is ZX plane, `addellipsering` function will constitute an elliptic ring in ZX plane and extrude it along the y direction.
 
-**Syntax**
-|Code|Function|
+**描述**
+根据复合视图窗口中的当前视图平面，向仿真环境中添加一个椭圆环结构。
+例如，如果当前视图平面是 ZX 平面，`addellipsering` 函数将在 ZX 平面中构建一个椭圆环，并沿 y 方向拉伸。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`addellipsering;`|Adds an elliptic ring structure to the simulation environment according to the current view plane in the composite viewer window.|
-|`addellipsering(x_pos, y_pos, z_pos);`|Adds an elliptic ring structure with designated center position *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment according to the current view plane in the composite viewer window.|
+|`addellipsering;`|根据复合视图窗口中的当前视图平面，向仿真环境中添加一个椭圆环结构。|
+|`addellipsering(x_pos, y_pos, z_pos);`|根据复合视图窗口中的当前视图平面，向仿真环境中添加一个具有指定中心位置 *x_pos*、*y_pos*、*z_pos*（单位：m）的椭圆环结构。|
 
-**Example**
-Create an elliptic ring, then set its radius (m), radius 2 (m) and width (m).
+**示例**
+创建一个椭圆环，然后设置其半径（m）、半径 2（m）和宽度（m）。
 
 ```msf
 addellipsering;
@@ -35,5 +36,5 @@ set('radius 2', 1e-6);
 set('width', 8e-7);
 ```
 
-**See also**
+**另见**
 [`set`](set-zh.md), [`addcirclering`](addcirclering-zh.md)

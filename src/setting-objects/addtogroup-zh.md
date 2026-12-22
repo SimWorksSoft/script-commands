@@ -15,13 +15,13 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addtogroup
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds the selected object into designated group or structure group.
+**描述**
+将所选对象添加到指定的组或结构组中。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`addtogroup('group_name');`|Adds the selected object into the group or structure group named *'group_name'* .|
+|`addtogroup('group_name');`|将所选对象添加到名为 *'group_name'* 的组或结构组中。|
 
-**See also**
+**另见**
 [`addgroup`](addgroup-zh.md), [`addstructuregroup`](addstructuregroup-zh.md)

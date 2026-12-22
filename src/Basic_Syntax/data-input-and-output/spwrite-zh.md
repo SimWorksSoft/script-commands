@@ -15,19 +15,19 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # spwrite
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Writes sparse matrix to the designated file.
+**描述**
+将稀疏矩阵写入指定文件。
 
-The `spwrite` function takes at least two arguments. The 1st argument is the string that identifies the file to write to. The file is opened with write permission, destroying any pre-existing contents. The file closed after the matrix is written.
+`spwrite` 函数至少接受两个参数。第 1 个参数是用于标识目标写入文件的字符串。文件以写入权限打开，原有内容将被清除。矩阵写入完成后关闭文件。
 
-The default format for the sparse matrix is the internal storage format: compressed row-wise storage.
+稀疏矩阵的默认格式为内部存储格式：按行压缩存储（compressed row-wise storage）。
 
-A third, and optional argument, is a string specifying either the default, or an optional output format. The value of the string can be either 'sparse' (default) or 'graph'. The graph output is a file suitable for use with the Metis or Chaco graph partitioning/re-ordering software.
+第三个参数为可选参数，是一个字符串，用于指定默认或可选的输出格式。该字符串的值可以是 `'sparse'`（默认）或 `'graph'`。`'graph'` 输出格式生成的文件适用于 Metis 或 Chaco 图划分/重排序软件。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = spwrite( FILENAME, SPM, FORMAT )`|Writes the sparse matrix *SPM* to the file named *FILENAME* according to the designated format *FORMAT*.|
+|`out = spwrite( FILENAME, SPM, FORMAT )`|按指定格式 *FORMAT* 将稀疏矩阵 *SPM* 写入名为 *FILENAME* 的文件中。|
 
-**See also**
+**另见**
 [`write`](write-zh.md)

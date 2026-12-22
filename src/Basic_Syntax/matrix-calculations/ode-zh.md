@@ -15,18 +15,18 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # ode
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Integrates Ordinary Differential Equations.
+**描述**
+常微分方程数值积分。
 
-`ode` integrates a system of N first order ordinary differential equations of the form:
+`ode` 对如下形式的 N 个一阶常微分方程组进行积分：
 $$dy(i)/dt = f(t, y(1), y(2), ..., y(N))$$
 
-y(i) given at t.
+其中 y(i) 在 t 处给定。
 
-The arguments to `ode` are:
+`ode` 的参数如下：
 
 - rhsf
-A function that evaluates dy(i)/dt at t. The function takes two arguments and returns dy/dt. An example that generates dy/dt for Van der Pol's equation is shown below.
+用于在 t 处计算 dy(i)/dt 的函数。该函数接受两个参数并返回 dy/dt。下面展示了用于计算 Van der Pol 方程 dy/dt 的示例。
 ```msf
 function xp = vdpol(t, x)
     xp = zeros(2, 1);
@@ -36,35 +36,35 @@ end;
 ```
 
 - ystart
-The initial values of y, y(tstart).
+y 的初始值，即 y(tstart)。
 
 - tstart
-The initial value of the independent variable.
+自变量的初始值。
 
 - tend
-The final value of the independent variable.
+自变量的终止值。
 
 - dtout
-The output interval. The vector y will be saved at tstart, increments of tstart + dtout, and tend. If dtout is not specified, then the default is to store output at 101 values of the independent variable.
+输出时间间隔。向量 y 将在 tstart、按 tstart + dtout 递增的位置以及 tend 处保存。如果未指定 dtout，则默认在自变量的 101 个值处存储输出。
 
 - relerr
-The relative error tolerance. Default value is 1e-6.
+相对误差容限。默认值为 1e-6。
 
 - abserr
-The absolute error tolerance. At each step, `ode` requires that:
+绝对误差容限。在每一步中，`ode` 要求局部误差向量和解向量的每个分量都满足：
 $$abs(local error) <= abs(y)*relerr + abserr$$
 
-For each component of the local error and solution vectors. The default value is 1e-6.
+默认值为 1e-6。
 
 - uout
-Optional. A user-supplied function that computes an arbitrary output during the integration. The *uout* must return a row-matrix at each dtout during the integration. It is entirely up to the user what to put in the matrix. The matrix is used to build up a larger matrix of the output, with one row for each dtout. The resulting matrix is returned by `ode` when the integration is complete.
+可选参数。用户自定义函数，用于在积分过程中计算任意输出。在积分过程中的每个 dtout 处，*uout* 必须返回一个行矩阵。矩阵中存放的内容完全由用户决定。该矩阵用于构建一个更大的输出矩阵，每个 dtout 对应一行。积分完成后，`ode` 将返回该结果矩阵。
 
-The Fortran source code for `ode` is completely explained and documented in the text, 'Computer Solution of Ordinary Differential Equations: The Initial Value Problem' by L. F. Shampine and M. K. Gordon.
+`ode` 的 Fortran 源代码在 L. F. Shampine 和 M. K. Gordon 所著的《Computer Solution of Ordinary Differential Equations: The Initial Value Problem》一书中有完整的解释和文档说明。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`out = ode( rhsf, tstart, tend, ystart, dtout, relerr, abserr, uout );`|Integrates a system of N first order ordinary differential equations.|
+|`out = ode( rhsf, tstart, tend, ystart, dtout, relerr, abserr, uout );`|对 N 个一阶常微分方程组进行数值积分。|
 
-**See also**
+**另见**
 [`backsub`](backsub-zh.md), [`filter`](../advanced-maths/filter-zh.md)

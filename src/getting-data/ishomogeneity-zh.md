@@ -15,15 +15,15 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # ishomogeneity
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Checks out whether the refractive index of the material is same as the index from index monitor.
+**描述**
+检查材料的折射率是否与折射率监视器测得的折射率一致。
 
-**Syntax**
-|Code	|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`ret = ishomogeneity(myname,index0,epsilon);`|Checks out whether the refractive index of the material *index0* is same as the index from the index monitor named *myname*. If each element of *abs(real(index - index0))* is smaller than *0.5\* epsilon*,  returns 1, otherwise returns 0. |
-|`ret = ishomogeneity(myname,index0);`|Checks out whether the refractive index of the material *index0* is same as the index from the index monitor named *myname*. In this case, the *epsilon* is 2.2205e-16 .|
-|`ret = ishomogeneity(myname);`|Checks out whether the refractive index of the material *index0* is same as the index from the index monitor named *myname*. In this case, the *index0* and *epsilon* are 1 and 2.2205e-16 respectively.|
+|`ret = ishomogeneity(myname,index0,epsilon);`|检查材料折射率 *index0* 是否与名为 *myname* 的折射率监视器测得的折射率一致。如果 *abs(real(index - index0))* 的每个元素都小于 *0.5\* epsilon*，则返回 1，否则返回 0。|
+|`ret = ishomogeneity(myname,index0);`|检查材料折射率 *index0* 是否与名为 *myname* 的折射率监视器测得的折射率一致。此情况下 *epsilon* 为 2.2205e-16。|
+|`ret = ishomogeneity(myname);`|检查材料折射率 *index0* 是否与名为 *myname* 的折射率监视器测得的折射率一致。此情况下 *index0* 和 *epsilon* 分别为 1 和 2.2205e-16。|
 
-**See also**
+**另见**
 [`getdata`](getdata-zh.md)

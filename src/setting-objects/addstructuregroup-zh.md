@@ -15,14 +15,14 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addstructuregroup
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds a structure group into the simulation environment.
+**描述**
+向仿真环境中添加一个结构组。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`addstructuregroup;`|Adds a structure group into the simulation environment.|
-|`addstructuregroup(x_pos, y_pos, z_pos);`|Adds a structure group with designated center position(also the origin of the local coordinate system)  *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment.|
+|`addstructuregroup;`|向仿真环境中添加一个结构组。|
+|`addstructuregroup(x_pos, y_pos, z_pos);`|向仿真环境中添加一个指定中心位置（同时也是局部坐标系原点）为 *x_pos*、*y_pos*、*z_pos*（单位：m）的结构组。|
 
-**See also**
+**另见**
 [`group`](setting-objects-overview-zh.md#group), [`addgroup`](addgroup-zh.md)

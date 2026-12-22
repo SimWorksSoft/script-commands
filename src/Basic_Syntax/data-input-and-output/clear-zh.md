@@ -15,16 +15,16 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # clear
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Clears all or specified stored workspace variables.
+**描述**
+清除所有或指定的工作区存储变量。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`clear;`| Clears all workspace variables and returns the number of variables cleared successfully. |
-|`clear('var_name_1', 'var_name_2', ...);`|Clears the designated variables named *'var_name_1'*, *'var_name_2'*, ... in workspace. Then returns the number of variables cleared successfully. |
+|`clear;`| 清除所有工作区变量，并返回成功清除的变量数量。 |
+|`clear('var_name_1', 'var_name_2', ...);`|清除工作区中名为 *'var_name_1'*、*'var_name_2'*、... 的指定变量，然后返回成功清除的变量数量。 |
 
-**Example**
+**示例**
 ```msf
 b = 1;
 c = 2;

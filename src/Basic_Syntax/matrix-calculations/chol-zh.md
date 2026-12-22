@@ -15,17 +15,17 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # chol
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Cholesky factorization, uses the LAPACK subroutine DPOTRF and ZPOTRF.
+**描述**
+Cholesky 分解，使用 LAPACK 子程序 DPOTRF 和 ZPOTRF。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`U=chol(A)`| Computes the Cholesky factorization of the input matrix. The input matrix must be real symmetric positive definite, or complex Hermitian positive definite.| 
+|`U=chol(A)`| 计算输入矩阵的 Cholesky 分解。输入矩阵必须为实对称正定矩阵或复 Hermitian 正定矩阵。| 
 
-`chol()` produces an upper triangular matrix $U$, where $U'* U = A$.
+`chol()` 生成一个上三角矩阵 $U$，满足 $U'* U = A$。
 
-**Example**
+**示例**
 
 ```msf
 a = [    54,           36,           78  
@@ -36,7 +36,7 @@ u=chol(a);
 
 u.' * u
 ```
-Result:
+结果：
 ```msf
 a =
             54            36            78

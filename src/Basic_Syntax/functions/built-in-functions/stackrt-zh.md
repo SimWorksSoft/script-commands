@@ -16,42 +16,42 @@ dateCreated: 2022-12-27T07:25:22.150Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
 
-**Description**
+**描述**
 
-Calculates the reflectance and transmittance of a plane wave incident upon a multilayer thin-film structure.  
-The function returns the fraction of transmitted and reflected power (`Ts`, `Tp`, `Rs`, `Rp`), as well as the complex reflection and transmission coefficients (`ts`, `tp`, `rs`, `rp`), for both S and P polarizations.
+计算平面波入射到多层薄膜结构上的反射率和透射率。  
+该函数返回 S 偏振和 P 偏振的透射与反射功率比例（`Ts`、`Tp`、`Rs`、`Rp`），以及复反射系数和复透射系数（`ts`、`tp`、`rs`、`rp`）。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 |:---|:---|
-| `RT = stackrt(n, d, f);` | Calculates the reflectance and transmittance with default incident angle 0°. |
-| `RT = stackrt(n, d, f, theta);` | Calculates the reflectance and transmittance with specified incident angles. |
+| `RT = stackrt(n, d, f);` | 使用默认入射角 0° 计算反射率和透射率。 |
+| `RT = stackrt(n, d, f, theta);` | 使用指定入射角计算反射率和透射率。 |
 
-The meanings of the parameters in the above tabulation are illustrated as following:
+上表中各参数的含义说明如下：
 
-| name | type | default | description |
+| 名称 | 类型 | 默认值 | 描述 |
 |:---|:---|:---|:---|
-| `n` | vector, matrix, or array |  | Refractive indices of each layer. For isotropic non-dispersive materials, `n` is an Nlayers $\times$ 1 vector. For isotropic dispersive materials, `n` is an Nlayers $\times$ Nfreqs matrix where rows correspond to layers and columns correspond to frequency points. For diagonal anisotropic materials: `n` can be Nlayers $\times$ 3 (non-dispersive) or Nlayers $\times$ Nfreqs $\times$ 3 (dispersive), where the third dimension of size 3 contains the diagonal components $[n_x, n_y, n_z]$ (with the constraint $n_x = n_y$); or Nlayers $\times$ 9 (non-dispersive) or Nlayers $\times$ Nfreqs $\times$ 9 (dispersive), where the third dimension of size 9 contains the flattened diagonal tensor in row-major order: $n_{11}, n_{21}, n_{31}, n_{12}, n_{22}, n_{32}, n_{13}, n_{23}, n_{33}$, requiring all off-diagonal components to be zero.|
-| `d` | vector |  | Thickness of each layer in meters. The first and last elements should be 0, representing semi-infinite incident and substrate media. |
-| `f` | vector |  | Frequency vector in Hz. Can be defined as $f = c / lambda$ . |
-| `theta` | vector or scalar | 0 | Incident angle in degrees. |
+| `n` | vector, matrix, or array |  | 各层折射率。对于各向同性非色散材料，`n` 为 Nlayers $\times$ 1 向量。对于各向同性色散材料，`n` 为 Nlayers $\times$ Nfreqs 矩阵，其中行对应膜层，列对应频率点。对于对角各向异性材料：`n` 可以是 Nlayers $\times$ 3（非色散）或 Nlayers $\times$ Nfreqs $\times$ 3（色散），其中大小为 3 的第三维包含对角分量 $[n_x, n_y, n_z]$（约束条件为 $n_x = n_y$）；或者为 Nlayers $\times$ 9（非色散）或 Nlayers $\times$ Nfreqs $\times$ 9（色散），其中大小为 9 的第三维按行优先顺序包含展平的对角张量：$n_{11}, n_{21}, n_{31}, n_{12}, n_{22}, n_{32}, n_{13}, n_{23}, n_{33}$，要求所有非对角分量均为零。 |
+| `d` | vector |  | 各层厚度，单位为米。第一个和最后一个元素应为 0，表示半无限入射介质和基底介质。 |
+| `f` | vector |  | 频率向量，单位为 Hz。可定义为 $f = c / lambda$。 |
+| `theta` | vector or scalar | 0 | 入射角，单位为度。 |
 
-The output `RT` is a dataset containing the following results:
+输出 `RT` 是一个数据集，包含以下结果：
 
-| Output | Description |
+| 输出 | 描述 |
 |:---|:---|
-| `RT.Rs`, `RT.Rp`, `RT.Ts`, `RT.Tp` | S/P polarization reflectance and transmittance (power ratios) |
-| `RT.rs`, `RT.rp`, `RT.ts`, `RT.tp` | S/P polarization complex reflection and transmission coefficients — provided for isotropic and uniaxial anisotropic inputs (optical axis along z, $n_x = n_y$) |
-| `RT.Rss`, `RT.Rpp`, `RT.Rsp`, `RT.Rps`, `RT.Tss`, `RT.Tpp`, `RT.Tsp`, `RT.Tps` | Cross‑polarization power coefficients — additionally provided for diagonal anisotropic inputs |
-| `RT.rss`, `RT.rpp`, `RT.rsp`, `RT.rps`, `RT.tss`, `RT.tpp`, `RT.tsp`, `RT.tps` | Cross‑polarization complex coefficients — additionally provided for diagonal anisotropic inputs |
-| `RT.f` | Frequency vector |
-| `RT.lambda` | Wavelength vector in meters |
-| `RT.theta` | Angle vector in degrees |
+| `RT.Rs`, `RT.Rp`, `RT.Ts`, `RT.Tp` | S/P 偏振反射率和透射率（功率比） |
+| `RT.rs`, `RT.rp`, `RT.ts`, `RT.tp` | S/P 偏振复反射系数和复透射系数——适用于各向同性和单轴各向异性输入（光轴沿 z 轴，$n_x = n_y$） |
+| `RT.Rss`, `RT.Rpp`, `RT.Rsp`, `RT.Rps`, `RT.Tss`, `RT.Tpp`, `RT.Tsp`, `RT.Tps` | 交叉偏振功率系数——为对角各向异性输入额外提供 |
+| `RT.rss`, `RT.rpp`, `RT.rsp`, `RT.rps`, `RT.tss`, `RT.tpp`, `RT.tsp`, `RT.tps` | 交叉偏振复系数——为对角各向异性输入额外提供 |
+| `RT.f` | 频率向量 |
+| `RT.lambda` | 波长向量，单位为米 |
+| `RT.theta` | 角度向量，单位为度 |
 
-**Example**
+**示例**
 
-**1** This example demonstrates a frequency sweep at normal incidence for a 3-layer film structure (air / SiO₂ / Si / substrate) over the wavelength range of 400 nm to 1000 nm.
+**1** 本示例演示在 400 nm 至 1000 nm 波长范围内，对 3 层薄膜结构（空气 / SiO₂ / Si / 基底）进行正入射频率扫描。
 
 ```msf
 c = 299792458;
@@ -74,7 +74,7 @@ plot(lambda_plot, RT.Rs, 'r-', lambda_plot, RT.Rp, 'g-', lambda_plot, RT.Ts, 'b-
 legend('Rs','Rp','Ts','Tp');
 ```
 
-**2** This example demonstrates a frequency sweep for a single uniaxial anisotropic layer (optical axis along z) using the 9‑component diagonal tensor format.
+**2** 本示例演示使用 9 分量对角张量格式对单个单轴各向异性层（光轴沿 z 轴）进行频率扫描。
 
 ```msf
 clear;
@@ -126,5 +126,6 @@ plot(lambda_plot, RT.Rs, 'r-', lambda_plot, RT.Rp, 'g-', lambda_plot, RT.Ts, 'b-
 legend('Rs','Rp','Ts','Tp');
 ```
 
-**See also**
+**另见**
+
 [`stackfield`](stackfield-zh.md)

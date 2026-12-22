@@ -14,21 +14,21 @@ dateCreated: 2022-06-14T08:40:10.224Z
 
 # getdataset
 
-[`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-Gets the result from the sources, monitors, or analysis-groups in the form of dataset.
+[`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
+**描述**
+以数据集（dataset）形式从光源、监视器或分析组中获取结果。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`getdataset('object_name', 'dataset_name')` |Gets the result named 'dataset_name' from the sources, monitors, or analysis-groups named 'object_name' in the form of dataset.|
+|`getdataset('object_name', 'dataset_name')`|以数据集形式从名为 'object_name' 的光源、监视器或分析组中获取名为 'dataset_name' 的结果。|
 
-**Example**
-Gets the electric field dataset from the FDFP Monitor named 'new_FPFP' of the Analysis Group in FDTD.
+**示例**
+从 FDTD 中 Analysis Group 下名为 'new_FDFP' 的 FDFP 监视器获取电场数据集。
 
 ```msf
 E_dtset = getdataset('FDTD::Analysis Group::new_FDFP', 'E');
 ```
 
-**See also**
+**另见**
 [`getdata`](getdata-zh.md)

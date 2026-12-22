@@ -16,18 +16,20 @@ dateCreated: 2022-12-27T07:25:22.150Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
 
-**Description**
-Returns the set $\bar{x}$, $\bar{y}$, $\bar{z}$ of color matching functions of chromaticity system *CIE 1931* or *CIE 1964* in designated wavelength band (unit: nm), the result is dimensionless.
+**描述**
 
-**Syntax**
-|Code|Function|
+返回指定波长波段（单位：nm）内 *CIE 1931* 或 *CIE 1964* 色度系统的颜色匹配函数组 $\bar{x}$、$\bar{y}$、$\bar{z}$，结果为无量纲量。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`D = chromatchfun('chromaticity_system');`|Gets the set of designated color matching functions in default wavelength band. The parameter *'chromaticity_system'* can be *'CIE 1931'* or *'CIE 1964'*. The first row of the result *D* is the wavelength (unit: nm), the second, third and fourth rows of the result *D* are $\bar{x}$, $\bar{y}$, $\bar{z}$ respectively.|
-|`D = chromatchfun('chromaticity_system', lambda);`|Gets the set of designated color matching functions in wavelength band designated by wavelength parameter *lambda*. The parameter *'chromaticity_system'* can be *'CIE 1931'* or *'CIE 1964'*. The first row of the result *D* is the wavelength (unit: nm), the second, third and fourth rows of the result *D* are $\bar{x}$, $\bar{y}$, $\bar{z}$ respectively.|
+|`D = chromatchfun('chromaticity_system');`|获取默认波长波段内指定的颜色匹配函数组。参数 *'chromaticity_system'* 可以为 *'CIE 1931'* 或 *'CIE 1964'*。结果 *D* 的第一行为波长（单位：nm），第二、三、四行分别为 $\bar{x}$、$\bar{y}$、$\bar{z}$。|
+|`D = chromatchfun('chromaticity_system', lambda);`|获取由波长参数 *lambda* 指定的波长波段内的颜色匹配函数组。参数 *'chromaticity_system'* 可以为 *'CIE 1931'* 或 *'CIE 1964'*。结果 *D* 的第一行为波长（单位：nm），第二、三、四行分别为 $\bar{x}$、$\bar{y}$、$\bar{z}$。|
 
-**Example**  
+**示例**  
 
-This example shows how to get the list of available color matching functions and plot them.
+本示例展示了如何获取可用的颜色匹配函数列表并将其绘制出来。
 
 ```msf
 D1 = chromatchfun('CIE 1931'); # CIE 1931
@@ -51,9 +53,10 @@ title('CIE 1931 and CIE 1964');
 
 ```
 
-Result:
+结果：
 
 ![](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/chromatchfun_example_20241018.png)
 
-**See also**
+**另见**
+
 [`chromatch`](chromatch-zh.md)

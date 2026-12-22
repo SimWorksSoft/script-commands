@@ -15,15 +15,15 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # inv
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Computes the inverse of a matrix.
+**描述**
+计算矩阵的逆。
 
-`inv( A )` computes the inverse of A. The `inv` function, because it uses the `solve` function, uses a symmetric/hermitian solver if the coefficient matrix is symmetric/hermitian.
+`inv( A )` 计算矩阵 A 的逆。由于 `inv` 函数内部调用了 `solve` 函数，因此当系数矩阵为对称矩阵或 Hermitian 矩阵时，会自动使用对称/Hermitian 求解器。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = inv(P);`|Computes the inverse of a matrix *P*.|
+|`out = inv(P);`|计算矩阵 *P* 的逆。|
 
-**See also**
+**另见**
 [`pinv`](pinv-zh.md)

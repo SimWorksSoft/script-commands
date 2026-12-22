@@ -15,22 +15,22 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # sort2
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Rearranges matrix according to the given index.
+**描述**
+根据给定的索引重新排列矩阵。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`[fxy2,xs,ys] = sort2(fyx, y, x);`|Rearranges matrix according to the given index.|
+|`[fxy2,xs,ys] = sort2(fyx, y, x);`|根据给定的索引重新排列矩阵。|
 
-**Example**
+**示例**
 
 ```msf
 aa = [1,2,3;4,5,6;3,1,4]
 
 sort2( aa, [1,2,3],[1,3,2] )
 ```
-Result:
+结果：
 
 ```msf
 aa =
@@ -45,5 +45,5 @@ val =
 
 ```
 
-**See also**
+**另见**
 [`sort`](sort-zh.md)

@@ -15,23 +15,24 @@ dateCreated: 2024-01-05T08:20:59.367Z
 # addattribute
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Adds specific attributes to the defined dataset.
 
-**Syntax**
-|Code| Function|
+**描述**
+向已定义的数据集添加指定属性。
+
+**语法**
+|代码| 功能|
 |:---|:---|
-|`R.addattribute("a_name",a);`|Adds the scalar attribute named *a_name* whose value is  *a* to the dataset *R*.|
-|`R.addattribute("a_name",ax,ay,az);`|Adds the vector attribute named *a_name* whose value is *a_vector* to the existing dataset *R*. The components of the vector are *ax*, *ay* and *az*. |
-|`R.addattribute("a_name", [data]);`|Adds the attribute "a_name" to the unstructured dataset R.|
+|`R.addattribute("a_name",a);`|向数据集 *R* 添加名为 *a_name*、值为 *a* 的标量属性。|
+|`R.addattribute("a_name",ax,ay,az);`|向现有数据集 *R* 添加名为 *a_name*、值为 *a_vector* 的矢量属性，矢量的分量为 *ax*、*ay* 和 *az*。|
+|`R.addattribute("a_name", [data]);`|向非结构化数据集 *R* 添加属性 "a_name"。|
 
-where `[data]` can be in one of the forms below:
+其中 `[data]` 可以为以下形式之一：
 - vertex_scalar_attribute[npts; nparameter_1; nparameter_2; ...; 1]
 - vertex_vector_attribute[npts; nparameter_1; nparameter_2; ...; 3]
 
-npts is the number of vertices, the length of geometric parameters 'x', 'y', 'z'.
+npts 为顶点数量，即几何参数 'x'、'y'、'z' 的长度。
 
-**Example**
+**示例**
 ```msf
 ### generate a matrix dataset
 x = 3;
@@ -67,10 +68,10 @@ unstructureddata.addattribute("Attribute",Attribute);
 visualize(unstructureddata);
 ```
 
-Results:
+结果：
 ![matrixdataset](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/Script_Commands_addattribute_matrixdataset.png)
 
 ![unstructureddataset](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/Script_Commands_addattribute_unstructureddataset.png)
 
-**See also**
+**另见**
 [`dataset`](script-variables-overview-zh.md#dataset), [`matrixdataset`](matrixdataset-zh.md), [`unstructureddataset`](unstructureddataset-zh.md), [`addparameter`](addparameter-zh.md)

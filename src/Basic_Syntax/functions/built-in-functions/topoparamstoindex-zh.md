@@ -15,25 +15,29 @@ dateCreated: 2022-12-27T07:25:22.150Z
 # topoparamstoindex
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-`topoparamstoindex` is a dedicated script function for topology optimization in inverse design, and it is exclusively used in the topology optimization workflow of inverse design. The core function of this function is to map the topology optimization parameters of the device structure to the corresponding permittivity distribution.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+`topoparamstoindex` 是逆向设计中用于拓扑优化的专用脚本函数，专门应用于逆向设计的拓扑优化工作流中。该函数的核心功能是将器件结构的拓扑优化参数映射为对应的介电常数分布。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`eps = topoparamstoindex(params, rho);`|`params` is a structure that controls the filter parameters. `rho` is the original structural parameter matrix in topology optimization (normalized to the range [0,1]). `eps` is the permittivity distribution output by topology optimization (with the same matrix dimension as `rho`).|
+|`eps = topoparamstoindex(params, rho);`|`params` 为控制滤波器参数的结构体；`rho` 为拓扑优化中的原始结构参数矩阵（归一化至 [0,1] 范围）；`eps` 为拓扑优化输出的介电常数分布（矩阵维度与 `rho` 相同）。|
 
-`params` Structure Parameter Description
+`params` 结构体参数说明
 
-|Name|Unit|Default|Description|
+|名称|单位|默认值|描述|
 |:---|:---|:---|:---|
-|`beta`||1|The steepness of the filter optimization. The larger the value, the steeper the transition of the topology parameters, and the clearer the gradient characteristics of the objective function.|
-|`dx`/`dy`/`dz`|m||The width setting of the filter. Currently, only 2D topology optimization is supported, and `dz` needs to be set to 0.|
-|`eps_levels`|||The permittivity levels, corresponding to the permittivity when the topology parameter `rho=0` and `rho=1` respectively. The second value needs to be larger than the first one.|
-|`eta`||0.5|The binarization threshold of the filter. When the value is less than 0.5, the optimization tends to the permittivity corresponding to `rho=0`; when the value is greater than 0.5, it tends to the permittivity corresponding to `rho=1`.|
-|`filter_radius`|m|2e-7|The filter radius, which determines the minimum length of the feature size and smoothes the structural optimization.|
+|`beta`||1|滤波优化的陡峭度。该值越大，拓扑参数的过渡越陡峭，目标函数的梯度特征越明显。|
+|`dx`/`dy`/`dz`|m||滤波器的宽度设置。目前仅支持二维拓扑优化，`dz` 需设为 0。|
+|`eps_levels`|||介电常数水平，分别对应拓扑参数 `rho=0` 和 `rho=1` 时的介电常数。第二个值需大于第一个值。|
+|`eta`||0.5|滤波器的二值化阈值。当该值小于 0.5 时，优化趋向于 `rho=0` 对应的介电常数；当大于 0.5 时，趋向于 `rho=1` 对应的介电常数。|
+|`filter_radius`|m|2e-7|滤波半径，决定特征尺寸的最小长度，并对结构优化进行平滑处理。|
 
-**Example**
+**示例**
+
 ```msf
 clear;
 clc;
@@ -43,5 +47,6 @@ rho = rand(100, 100); # Generate random topology optimization parameters
 eps = topoparamstoindex(params, rho);
 ```
 
-**See also**
+**另见**
+
 [`topoparamstogradient`](topoparamstogradient-zh.md)

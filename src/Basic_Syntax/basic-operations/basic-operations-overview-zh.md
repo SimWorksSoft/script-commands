@@ -14,7 +14,7 @@ dateCreated: 2022-12-27T02:32:51.069Z
 
 # 基本操作
 
-**This section introduces the basic operations including various operations on variables, file operations and data type conversion.** 
+**本节介绍基本操作，包括各种变量操作、文件操作以及数据类型转换。**
 
 - [`disp`](disp-zh.md)
 - [`finite`](finite-zh.md)

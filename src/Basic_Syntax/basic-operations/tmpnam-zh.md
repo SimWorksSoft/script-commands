@@ -15,13 +15,13 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # tmpnam
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Generates temporary file name.
+**描述**
+生成临时文件名。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`out = tmpnam( )`|Returns a string that is not the name of an existing file. `tmpnam` generates a different name each time it is called. |
+|`out = tmpnam( )`|返回一个不与现有文件重名的字符串。每次调用 `tmpnam` 都会生成一个不同的名称。|
 
-**See also**
+**另见**
 [`fopen`](../data-input-and-output/fopen-zh.md), [`fclose`](../data-input-and-output/fclose-zh.md), [`fread`](../data-input-and-output/fread-zh.md), [`write`](../data-input-and-output/write-zh.md), [`fprintf`](../data-input-and-output/fprintf-zh.md)

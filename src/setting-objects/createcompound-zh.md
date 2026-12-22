@@ -15,21 +15,21 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # createcompound
 
 [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Creates a compound element with the currently selected elements.
+**描述**
+使用当前选中的元件创建一个复合元件。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`createcompound;`|Creates a compound element with the currently selected elements.|
+|`createcompound;`|使用当前选中的元件创建一个复合元件。|
 
-**Example**
-Select all elements and create a compound element with them.
+**示例**
+选中所有元件并使用它们创建一个复合元件。
 
 ```msf
 selectall;
 createcompound;
 ```
 
-**See also**
+**另见**
 [`addtogroup`](addtogroup-zh.md)

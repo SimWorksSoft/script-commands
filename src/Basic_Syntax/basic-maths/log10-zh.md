@@ -15,15 +15,15 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # log10
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns the base-10 logarithm of its input parameter. 
+**描述**
+返回输入参数以 10 为底的对数。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`out = log10( A );`|Returns the base-10 logarithm of its input parameter. If the input parameter is a matrix, an element-by-element log10 operation is performed.|
+|`out = log10( A );`|返回输入参数以 10 为底的对数。如果输入参数是矩阵，则按元素执行 `log10` 运算。|
 
->Note:The `log10` function is not implemented yet for COMPLEX data.
+>注意：`log10` 函数目前尚未支持复数（COMPLEX）数据。
 
-**See also**
+**另见**
 [`log`](log-zh.md)

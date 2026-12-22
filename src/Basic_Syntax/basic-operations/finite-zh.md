@@ -15,20 +15,20 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # finite
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Tests variable for finite values.
+**描述**
+检测变量是否为有限值。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = finite( A );`|`finite` returns a matrix, the same size as the input (A), consisting of ones and zeros. The elements of the return matrix are 1 where the elements of A are finite, or zero where the elements of A are `Inf` or `NaN`.|
+|`out = finite( A );`|`finite` 返回一个与输入（A）大小相同、由 1 和 0 组成的矩阵。当 A 中对应元素为有限值时，返回矩阵的对应元素为 1；当 A 中对应元素为 `Inf` 或 `NaN` 时，返回矩阵的对应元素为 0。|
 
-**Example**
+**示例**
 ```msf
 a = [1, inf(), 3; 4, 5, 6; inf(), 8, nan()]
 b = finite (a)
 ```
-Result:
+结果：
 ```msf
 a =
              1           inf             3
@@ -40,5 +40,5 @@ b =
              0             1             0
 ```
 
-**See also**
+**另见**
 [`isinf`](isinf-zh.md), [`isnan`](isnan-zh.md)

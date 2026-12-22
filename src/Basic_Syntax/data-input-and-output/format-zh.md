@@ -15,37 +15,37 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # format
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Sets the printing format.
+**描述**
+设置打印格式。
 
-`format` sets the output print format for all numeric output. If no arguments are supplied, then the output print formats are reset to the default values.
+`format` 用于设置所有数值输出的输出打印格式。如果未提供任何参数，则将输出打印格式重置为默认值。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = format( )`|Sets the output print format for all numeric output. If no arguments are supplied, then the output print formats are reset to the default values.|
-|`out = format( PRECISION )`|Sets the output print format for all numeric output with  designated precision.|
-|`out = format( WIDTH, PRECISION )`|Sets the output print format for all numeric output with  designated minimum field width and  precision.|
+|`out = format( )`|设置所有数值输出的输出打印格式。如果未提供参数，则将输出打印格式重置为默认值。|
+|`out = format( PRECISION )`|按指定的精度设置所有数值输出的输出打印格式。|
+|`out = format( WIDTH, PRECISION )`|按指定的最小字段宽度和精度设置所有数值输出的输出打印格式。|
 
-The meanings of the input parameters are as follows:
+输入参数的含义如下：
 
 - PRECISION
-Represents the precision with which numbers will be printed. For instance, if PRECISION has a value of 4, then 4 significant digits will be printed for numeric values.
+表示数值打印的精度。例如，如果 PRECISION 的值为 4，则数值将打印 4 位有效数字。
 
 - WIDTH
-Represents the minimum field width of the formatted output.
+表示格式化输出的最小字段宽度。
 
-`format` returns a 2-element matrix containing the previous width and precision values. Subsequently, this matrix can be used to reset format.
+`format` 返回一个包含先前宽度和精度值的 2 元素矩阵。随后可以使用该矩阵重置格式。
 
-**Example**
-Example 1:
+**示例**
+示例 1：
 
 ```msf
 123456789.123456789
 format(10);
 123456789.123456789
 ```
-Result:
+结果：
 ```msf
 val =
    123456789
@@ -55,7 +55,7 @@ val =
 
 ```
 
-Example 2:
+示例 2：
 
 ```msf
 format();
@@ -66,7 +66,7 @@ format(15,10);
 a
 
 ```
-Result:
+结果：
 
 ```msf 
 a =

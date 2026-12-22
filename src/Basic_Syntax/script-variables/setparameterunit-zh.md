@@ -15,16 +15,17 @@ dateCreated: 2024-01-05T08:20:59.367Z
 # setparameterunit
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Sets the unit type to the defined parameter which means that variable is physically meaningful in the 'SI' system. The setting is "number" by default.
-*unit_type* includes: *'number'*, *'length'*, *'time'*, *'frequency'*.
 
-**Syntax**
-|Code| Description|
+**描述**
+为已定义的参数设置单位类型，表示该变量在国际单位制（SI）中具有物理意义。默认设置为 "number"。
+*unit_type* 包括：*'number'*、*'length'*、*'time'*、*'frequency'*。
+
+**语法**
+|代码| 描述|
 |:---|:---|
-|`R.setparameterunit('p_name', 'unit_type')`|Sets the unit type to the parameter named *'p_name'*.|
+|`R.setparameterunit('p_name', 'unit_type')`|为名为 *'p_name'* 的参数设置单位类型。|
 
-**Example**
+**示例**
 ```msf
 x = 3;
 y = 4;

@@ -15,18 +15,18 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # hess
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Finds the Hessenberg form of a matrix.
+**描述**
+求矩阵的 Hessenberg 形式。
 
-Produces a unitary matrix P and a Hessenberg matrix H so that:
+生成一个酉矩阵 P 和一个 Hessenberg 矩阵 H，使得：
 $$A = P * H * P^{'} \\ P^{'} * P = eye(size(P)) $$
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`[P,H]=hess(A);`|Produces a unitary matrix P and a Hessenberg matrix H.|
+|`[P,H]=hess(A);`|生成一个酉矩阵 P 和一个 Hessenberg 矩阵 H。|
 
-**Example**
+**示例**
 
 ```msf
 a = [2,3,1;45,3,5;8,9,6]
@@ -37,7 +37,7 @@ p*h*(p.')
 p*p.'
 
 ```
-Result:
+结果：
 ```msf
 a =
              2             3             1

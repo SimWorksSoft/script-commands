@@ -15,18 +15,18 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # indexbyxy
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns designated elements according to input vectors *x, y*.
 
-The `indexbyxy` function will call the `sort` function to sort *x, y* and get the index 
-information ( *y.ind, x.ind* ) returned by `sort` function. Then returns the elements indexed by *y.ind, x.ind*, namely *fyx(y.ind, x.ind)*.
+**描述**
+根据输入向量 *x, y* 返回指定元素。
 
-**Syntax**
-|Code|Function|
+`indexbyxy` 函数会调用 `sort` 函数对 *x, y* 进行排序，并获取 `sort` 函数返回的索引信息（*y.ind, x.ind*），然后返回由 *y.ind, x.ind* 索引的元素，即 *fyx(y.ind, x.ind)*。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = indexbyxy(y, x, fyx);`|Returns designated elements according to input vectors *y, x*.|
+|`out = indexbyxy(y, x, fyx);`|根据输入向量 *y, x* 返回指定元素。|
 
-**Example**
+**示例**
 
 ```msf
 fyx = rand(3,3)
@@ -38,7 +38,7 @@ out = indexbyxy(y, x, fyx)
 
 ```
 
-Result:
+结果：
 ```msf
 fyx =
    0.225171864   0.400170177   0.252445549

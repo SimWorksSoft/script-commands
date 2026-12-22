@@ -15,25 +15,25 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getsolverdata
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-Gets data in current solvers.
+**描述**
+获取当前求解器中的数据。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`getsolverdata('solver_results');`|Gets data in the current solver.|
+|`getsolverdata('solver_results');`|获取当前求解器中的数据。|
 
-**Example**
-Get the data named 'dimension' from the 3D FDTD solver.  
+**示例**
+从 3D FDTD 求解器中获取名为 'dimension' 的数据。
 ```msf
-dim=getsolverdata('dimension');
+dim=getsolverdata('dimension')
 
 dim
 ```
-Result:
+结果：
 ```msf
 dim =
              3
 ```
-**See also**
+**另见**
 [`getdata`](getdata-zh.md)

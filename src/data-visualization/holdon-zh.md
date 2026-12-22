@@ -15,13 +15,14 @@ dateCreated: 2022-06-14T08:41:08.154Z
 # holdon
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Maintains the plot in the current figure so that the new plot can be added to the current figure together.
 
-**Syntax**
-|Code| Function |
+**描述**
+保持当前图形中的绘图，以便将新绘图叠加添加到当前图形中。
+
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`holdon;`|Maintains the plot in the current figure so that the new plot can be added to the current figure together.|
+|`holdon;`|保持当前图形中的绘图，以便将新绘图叠加添加到当前图形中。|
 
-**See also**
+**另见**
 [`holdoff`](holdoff-zh.md)

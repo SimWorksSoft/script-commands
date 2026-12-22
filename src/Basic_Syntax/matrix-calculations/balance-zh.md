@@ -15,17 +15,17 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # balance
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Balances a matrix for equal row and column norms.
+**描述**
+平衡矩阵以使行范数和列范数近似相等。
 
-`balance` uses the LAPACK subroutines DGEBAL and ZGEBAL to balance the input matrix so that the row and column norms are approximately equal. `balance` returns t and ab.
+`balance` 使用 LAPACK 子程序 DGEBAL 和 ZGEBAL 对输入矩阵进行平衡处理，使其行范数和列范数近似相等。`balance` 返回 t 和 ab。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`[t,ab]=balance(A);` |Balances a matrix for equal row and column norms.|
+|`[t,ab]=balance(A);` |平衡矩阵以使行范数和列范数近似相等。|
 
-**Example**
+**示例**
 ```msf
 a =[ 0,  0, 1, 0;0,0,0,1;11,10,0,0;10,11,0,0]
    
@@ -35,7 +35,7 @@ a =[ 0,  0, 1, 0;0,0,0,1;11,10,0,0;10,11,0,0]
 inv(t)*a*t - ab
 ```
 
-Result:
+结果：
 ```msf
 a =
              0             0             1             0
@@ -61,4 +61,4 @@ val =
              0             0             0             0            
 ```
 
-Only square matrices are allowed.
+仅支持方阵。

@@ -15,14 +15,15 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addgroup
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds a group into the simulation environment.
 
-**Syntax**
-|Code|Function|
+**描述**
+向仿真环境中添加一个组。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`addgroup;`|Adds a group into the simulation environment.|
-|`addgroup(x_pos, y_pos, z_pos);`|Adds a group with designated center position(also the origin of the local coordinate system) *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment.|
+|`addgroup;`|向仿真环境中添加一个组。|
+|`addgroup(x_pos, y_pos, z_pos);`|向仿真环境中添加一个具有指定中心位置（同时也是局部坐标系原点）*x_pos*、*y_pos*、*z_pos*（单位：m）的组。|
 
-**See also**
+**另见**
 [`group`](setting-objects-overview-zh.md#group), [`addstructuregroup`](addstructuregroup-zh.md)

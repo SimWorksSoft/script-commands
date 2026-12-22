@@ -15,44 +15,44 @@ dateCreated: 2024-01-05T07:43:53.430Z
 # filter
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Calculates discrete time recursive filter.
+**描述**
+计算离散时间递归滤波器。
 
-*principle:*
-`filter` is an implementation of the standard difference equation:
+*原理：*
+`filter` 实现了标准差分方程：
 $$y[n] = b(1)*x[n] + b(2)*x[n-1] + ... + b(z+1)*x[n-z] \\ - a(2)*y[n-1] - a(p+1)*y[n-p]$$
 
-The `filter` is implemented using a method described as a 'Direct Form II Transposed' filter. For more information see Chapter 6 of 'Discrete-Time Signal Processing' by Oppenheim and Schafer.
+`filter` 采用“直接 II 型转置（Direct Form II Transposed）”滤波器方法实现。更多信息请参阅 Oppenheim 与 Schafer 所著《离散时间信号处理》（*Discrete-Time Signal Processing*）第 6 章。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`out = filter( B, A, X );`|Implements a discrete time recursive filter according to  parameters *B*, *A*, *X*.  The meanings of the parameters can be seen below.|
-|`out = filter( B, A, X, Zi );`|Implements a discrete time recursive filter according to parameters *B*, *A*, *X*, *Zi*. The meanings of the parameters can be seen below.|
+|`out = filter( B, A, X );`|根据参数 *B*、*A*、*X* 实现离散时间递归滤波器。各参数的含义见下文。|
+|`out = filter( B, A, X, Zi );`|根据参数 *B*、*A*、*X*、*Zi* 实现离散时间递归滤波器。各参数的含义见下文。|
 
-The inputs to `filter` are:
+`filter` 的输入参数如下：
 - B
-The numerator coefficients, or zeros of the system transfer function. The coefficients are specified in a vector like:
+系统传递函数的分子系数（即零点）。系数通过如下形式的向量指定：
   [ b(1) , b(2) , ... b(z) ] 
 - A
-The denominator coefficients, or the poles of the system transfer function. The coefficients are specified in a vector like:
+系统传递函数的分母系数（即极点）。系数通过如下形式的向量指定：
   [ a(1) , a(2) , ... a(p) ]  
 - X
-A vector of the `filter` inputs.
+`filter` 的输入向量。
 - Zi
-[Optional] The initial delays of the filter.
-The `filter` outputs are in a struct with element names:
+[可选] 滤波器的初始延迟。
+`filter` 的输出为一个结构体，包含以下字段：
 - y
-The filter output. y is a vector of the same dimension as X.
+滤波器的输出。y 是与 X 维度相同的向量。
 - zf
-A vector of the final values of the filter delays.
+滤波器最终延迟值的向量。
 
-*Note:*
-The a(1) coefficient must be non-zero, as the other coefficients are divided by a(1).
+*注意：*
+系数 a(1) 必须非零，因为其余系数都会除以 a(1)。
 
-**Example**
+**示例**
 
-Below is an implementation of a simple lowpass filter using the `filter` function. The lowpass filter depends on the following difference equation:
+下面展示了使用 `filter` 函数实现一个简单低通滤波器的示例。该低通滤波器基于以下差分方程：
 $$y[n] = \frac{1}{1+ T_{s}\omega_{c}}y[n-1] + \frac{T_{s}\omega_{c}}{1+ T_{s}\omega_{c}}x[n]$$
 
 ```msf
@@ -100,12 +100,12 @@ ylabel('sf');
 title('filtered signal');
 
 ```
-Result:
-original signal:
+结果：
+原始信号：
 ![original_signal.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/original_signal.png)
 
-total signal:
+合成信号：
 ![total_signal.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/total_signal.png)
 
-filtered signal:
+滤波后信号：
 ![filtered_signal.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/filtered_signal.png)

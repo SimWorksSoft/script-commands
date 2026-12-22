@@ -16,17 +16,18 @@ dateCreated: 2022-06-14T08:40:58.420Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
 
-**Description**
+**描述**
 
-This command switches the software from the Run layout back to the Design layout.
+该命令将软件从运行布局（Run layout）切换回设计布局（Design layout）。
 
-If the user has enabled the **Clear simulation result when switch to design layout** option in Preferences, all simulation results will be automatically deleted upon switching.
+如果用户在偏好设置中启用了 **Clear simulation result when switch to design layout**（切换到设计布局时清除仿真结果）选项，切换时所有仿真结果将被自动删除。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 | :--- | :--- |
-| `switchtodesign;` | Switches from the Run layout back to the Design layout |
+| `switchtodesign;` | 从运行布局切换回设计布局。 |
 
-**See also**
+**另见**
+
 [`switchtorun`](switchtorun-zh.md)

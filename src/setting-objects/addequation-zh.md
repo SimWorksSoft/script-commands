@@ -15,14 +15,15 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addequation
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds a structure determined by specific equation to the simulation environment.
 
-**Syntax**
-|Code|Function|
+**描述**
+向仿真环境中添加一个由特定方程定义的结构。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`addequation;`|Adds a structure determined by specific equation to the simulation environment.|
-|`addequation(x_pos, y_pos, z_pos);`|Adds a structure determined by specific equation with designated center position *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment.|
+|`addequation;`|向仿真环境中添加一个由特定方程定义的结构。|
+|`addequation(x_pos, y_pos, z_pos);`|向仿真环境中添加一个具有指定中心位置 *x_pos*、*y_pos*、*z_pos*（单位：m）且由特定方程定义的结构。|
 
-**See also**
+**另见**
 [`addrect`](addrect-zh.md)

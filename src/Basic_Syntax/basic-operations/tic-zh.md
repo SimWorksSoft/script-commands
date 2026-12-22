@@ -15,15 +15,15 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # tic
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Starts the timer.
+**描述**
+启动计时器。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`tic( )`|Internally marks the time at which it was invoked. To measure elapsed time, use `tic` in conjunction with `toc`.|
+|`tic( )`|在内部记录被调用的时刻。如需测量经过的时间，请将 `tic` 与 `toc` 配合使用。|
 
-**Example**
+**示例**
 
 ```msf
 tic();
@@ -32,7 +32,7 @@ eig(a);
 toc()
 ```
 
-The above would measure the time spent generating the 100x100 random matrix, and calculating the eigenvectors and eigenvalues.
+上述代码将测量生成 100x100 随机矩阵以及计算其特征向量和特征值所花费的时间。
 
-**See also**
+**另见**
 [`toc`](toc-zh.md)

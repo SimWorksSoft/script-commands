@@ -15,27 +15,27 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addtriangle
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds a triangle structure which can be seen as a 3 vertex, triangle shaped polygon to the simulation environment according to the current view plane in the composite viewer window.
-For example, if the current view plane is ZX plane, `addtriangle` function will constitute a triangle  in ZX plane using a set of three z, x coordinates called vertices and extrude it along the y direction.
+**描述**
+根据复合视图窗口中的当前视图平面，向仿真环境中添加一个三角形结构（可视为具有 3 个顶点的三角形多边形）。
+例如，如果当前视图平面为 ZX 平面，`addtriangle` 函数将使用一组包含三个 z、x 坐标（称为顶点）的点在 ZX 平面内构建一个三角形，并沿 y 方向拉伸。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`addtriangle;`|Adds a triangle structure to the simulation environment.|
-|`addtriangle(x_pos, y_pos, z_pos);`|Adds a triangle structure to the simulation environment with designated center position *x_pos*, *y_pos*, and *z_pos*(unit: m).|
+|`addtriangle;`|向仿真环境中添加一个三角形结构。|
+|`addtriangle(x_pos, y_pos, z_pos);`|向仿真环境中添加一个指定中心位置为 *x_pos*、*y_pos* 和 *z_pos*（单位：m）的三角形结构。|
 
-**Example**
-Switch to the ZX view, then run the following script to create a triangle with the specified vertices decided by matrix "trg".
+**示例**
+切换到 ZX 视图，然后运行以下脚本，创建一个顶点由矩阵 "trg" 决定的三角形。
 
 ```msf
-trg = [1,0;2,2;4,0]*1e-6;  # to store the coordinates of three corners of triangle, unit: m
+trg = [1, 0; 2, 2; 4, 0] * 1e-6;  # to store the coordinates of three corners of triangle, unit: m
 
 addtriangle;
 set("name", "new_triangle"); 
 set("vertices", trg);
-set("y span", 6e-6);  # unit: m
+set("y span", 6e-6);    # unit: m
 ```
 
-**See also**
+**另见**
 [`set`](set-zh.md), [`addpoly`](addpoly-zh.md)

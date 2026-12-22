@@ -15,18 +15,21 @@ dateCreated: 2022-12-27T07:25:22.150Z
 # chromatchxy
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns the x and y chromaticity values according to the input X, Y, and Z tristimulus values which are calculated by chromatch function. The chromatchxy function assumes that the wavelength unit of the spectral power distribution is nanometer, such as $W/(m^2 · nm)$. 
 
-$x$ and $y$ values are dimensionless and can be calculated as follows:
+**描述**
+
+根据由 `chromatch` 函数计算得到的输入 X、Y 和 Z 三刺激值，返回 x 和 y 色度值。`chromatchxy` 函数假设光谱功率分布的波长单位为纳米，例如 $W/(m^2 · nm)$。
+
+$x$ 和 $y$ 为无量纲量，计算公式如下：
 $$x=\frac{X}{X+Y+Z},y=\frac{Y}{X+Y+Z}$$
 
-**Syntax**
-|Code|Function|
-|:---|:---|
-|`[x, y] = chromatchxy(X, Y, Z);`|Returns the *x* and *y* chromaticity values according to the input *X, Y, Z*, which are calculated by chromatch function.|
+**语法**
 
-**Example**
+|代码|功能|
+|:---|:---|
+|`[x, y] = chromatchxy(X, Y, Z);`|根据由 `chromatch` 函数计算得到的输入 *X, Y, Z*，返回 *x* 和 *y* 色度值。|
+
+**示例**
 
 ```msf
 # create a dummy spectrum
@@ -42,5 +45,6 @@ spectrum = exp(-(lambda-550).^2 ./ (30).^2);  # spectral power distribution
 
 ```
 
-**See also**
+**另见**
+
 [`chromatchxy`](chromatchxy-zh.md)

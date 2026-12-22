@@ -15,13 +15,13 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # mini
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns the index of the minimum value.
+**描述**
+返回最小值的索引。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out =  mini( A );`|Returns the index of the minimum value. If *A* is a vector, returns the index of the minimum value. If *A* is a M \* N matrix, returns a row-vector of the row indices of the minimum column values of A.|
+|`out =  mini( A );`|返回最小值的索引。如果 *A* 是向量，则返回最小值的索引。如果 *A* 是 M \* N 矩阵，则返回一个行向量，包含 *A* 每列最小值的行索引。|
 
-**See also**
+**另见**
 [`max`](max-zh.md), [`maxi`](maxi-zh.md), [`min`](min-zh.md)

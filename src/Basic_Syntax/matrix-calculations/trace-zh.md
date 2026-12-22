@@ -15,13 +15,13 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # trace
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Computes the trace of a matrix.
+**描述**
+计算矩阵的迹。
 
-**Syntax**
-|Code|Fucntion|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = trace( A );`|Computes the trace of a matrix *A*.|
+|`out = trace( A );`|计算矩阵 *A* 的迹。|
 
-**See also**
+**另见**
 [`diag`](diag-zh.md)

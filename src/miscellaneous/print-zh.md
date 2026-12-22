@@ -14,9 +14,9 @@ dateCreated: 2022-06-14T08:40:38.464Z
 
 # print
 
-Right-click to show the operation menu, then left-click the print option.
+右键单击打开操作菜单，然后左键单击 print 选项。
 ![ScriptWorkspace_Print](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/ScriptWorkspace_Print_250424_5.png)
 
-Result:
+结果：
 
 ![ScriptWorkspace_Print_Result](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/ScriptWorkspace_Print_Result_250424_5.png)

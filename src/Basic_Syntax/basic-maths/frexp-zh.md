@@ -15,22 +15,23 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # frexp
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Converts floating-point number to fractional and integral components.
 
-`frexp` returns a struct containing  f (0.5 <= abs(f) <= 1) and exponent e, the input A can be represented:
+**描述**
+将浮点数分解为小数部分（尾数）和整数部分（指数）。
+
+`frexp` 返回一个包含 f（0.5 <= abs(f) <= 1）和指数 e 的结构体，输入 A 可表示为：
 $$A = f * 2^{e}$$
 
-If A is zero, then both e and f are zero.
+如果 A 为零，则 e 和 f 均为零。
 
-`frexp` operates on REAL matrices of any dimension.
+`frexp` 可作用于任意维度的实数矩阵。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`out = frexp( A );`|Returns a struct with elements f and e. `frexp` splits A into a normalized fraction which is returned in f and has the absolute value in interval [0.5, 1.0], and a power of 2 which is returned in e.|
+|`out = frexp( A );`|返回一个包含字段 f 和 e 的结构体。`frexp` 将 A 分解为一个归一化小数（返回在 f 中，其绝对值位于区间 [0.5, 1.0] 内）和一个 2 的幂次（返回在 e 中）。|
 
-**Example**
+**示例**
 ```msf
 out = frexp(5)
 
@@ -38,7 +39,7 @@ out.f*2.^out.e
 
 ```
 
-Result:
+结果：
 ```msf
 out =
   struct with fields:
@@ -48,5 +49,5 @@ val =
              5
 ```
 
-**See also**
+**另见**
 [`ldexp`](ldexp-zh.md)

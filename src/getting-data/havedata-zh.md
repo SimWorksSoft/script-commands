@@ -15,23 +15,23 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # havedata
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-Queries if the selected object(including solver, source, monitor, and analysis group) has the desired data.
+**描述**
+查询选中对象（包括求解器、光源、监视器和分析组）是否包含所需数据。
 
-**Syntax**
-|Code	|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`havedata`|Lists all the datasets that the selected object has.|
-|`havedata('object_name', 'data_name');`| Returns 1 if the object named *'object_name'* has the data named 'data_name'.|
+|`havedata`|列出选中对象包含的所有数据集。|
+|`havedata('object_name', 'data_name');`|如果名为 *'object_name'* 的对象包含名为 'data_name' 的数据，则返回 1。|
 
-**Example**
-Select the FDFP monitor in FDTD, then run the following code.
+**示例**
+在 FDTD 中选中 FDFP 监视器，然后运行以下代码。
 
 ```msf
 havedata()
 ```
 
-Result:
+结果：
 ```msf
 val =
 E (vector: Ex, Ey, Ez )  
@@ -40,5 +40,5 @@ P (vector: Px, Py, Pz )
 power                  
 T
 ```
-**See also**
+**另见**
 [`havesweepoptdata`](havesweepoptdata-zh.md)

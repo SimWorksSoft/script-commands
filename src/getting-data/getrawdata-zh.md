@@ -15,23 +15,23 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getrawdata
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-Gets raw data from the designated object.
+**描述**
+从指定对象获取原始数据。
 
-**Syntax**
-|Code	|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`getrawdata`|Lists all the raw data that can be gained from the selected object.|
-|`getrawdata('obj_name', 'data_name');`|Gets raw data *'data_name'* from the designated object named *'obj_name'* .|
+|`getrawdata`|列出可从选中对象获取的所有原始数据。|
+|`getrawdata('obj_name', 'data_name');`|从名为 *'obj_name'* 的指定对象获取名为 *'data_name'* 的原始数据。|
 
-**Example**
+**示例**
 ```msf
 select('FDTD::FDFP Monitor');
 getrawdata
 
 ```
 
-Result:
+结果：
 ```msf
 val =
 dx
@@ -46,5 +46,5 @@ x
 y
 z  
 ```
-**See also**
+**另见**
 [`getdata`](getdata-zh.md)

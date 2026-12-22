@@ -15,22 +15,23 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # floor
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns the largest integer not greater than the argument. If the argument is a matrix, then the floor operation is performed on an element-by-element basis.
 
-**Syntax**
-|Code| Function |
+**描述**
+返回不大于输入参数的最大整数（向下取整）。如果输入参数是矩阵，则逐元素执行向下取整操作。
+
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = floor(X);`|Returns the largest integer not greater than the argument. If the argument is a matrix, then the floor operation is performed on an element-by-element basis.|
+|`out = floor(X);`|返回不大于输入参数的最大整数。如果输入参数是矩阵，则逐元素执行向下取整操作。|
 
-**Example**
+**示例**
 ```msf
 X = [-1.5, 2.3; 1.5 ,0]
 
 out = floor(X)
 ```
 
-Result:
+结果：
 ```msf
 X =
           -1.5           2.3
@@ -41,5 +42,5 @@ out =
 
 ```
 
-**See also**
+**另见**
 [`ceil`](ceil-zh.md)

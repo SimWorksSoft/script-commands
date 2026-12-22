@@ -15,14 +15,18 @@ dateCreated: 2022-06-14T08:40:58.420Z
 # addmesh
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds a mesh into the current simulation project.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+在当前仿真工程中添加一个网格。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`addmesh;`|Adds a mesh into the current simulation project.|
-|`addmesh(x_pos, y_pos, z_pos);`|Adds a mesh into the current simulation project. The *x_pos*, *y_pos*, *z_pos*(unit: m) are the center position of the mesh.|
+|`addmesh;`|在当前仿真工程中添加一个网格。|
+|`addmesh(x_pos, y_pos, z_pos);`|在当前仿真工程中添加一个网格。*x_pos*、*y_pos*、*z_pos*（单位：m）为网格的中心位置。|
 
-**See also**
+**另见**
+
 [`addfdtd`](addfdtd-zh.md), [`addfde`](addfde-zh.md), [`addfdfd`](addfdfd-zh.md)

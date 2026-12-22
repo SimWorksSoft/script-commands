@@ -15,25 +15,26 @@ dateCreated: 2022-12-27T07:25:22.150Z
 # bestoverlap
 
 [`FDE`](https://simworks.net/solver/FDE)
-**Description**
 
-Before using the `bestoverlap` function, the target mode for comparison (e.g., `model_1`) must first be added to the _Mode Workspace_. After re-solving for the modes, this function will calculate the index of the mode in the current mode list (e.g., `model_2`) that best matches the target mode stored in the _Mode Workspace_. The best match is determined by maximizing the absolute value of the overlap integral defined above.
+**描述**
 
-**Syntax**
+在使用 `bestoverlap` 函数之前，必须先将用于比较的目标模式（例如 `model_1`）添加到 _Mode Workspace_ 中。重新求解模式后，该函数会计算当前模式列表中与存储在 _Mode Workspace_ 内的目标模式（例如 `model_2`）最匹配的模式索引。最佳匹配通过最大化上述定义的重叠积分的绝对值来确定。
 
-|Code|Function|
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`mode_id = bestoverlap('mode_name');`| Calculates the index of the mode that best matches the target mode _mode_name_. _mode_name_ is the name of the target mode stored in the _Mode Workspace_, and _mode_id_ is the index of the best matching mode in the current mode list.|
+|`mode_id = bestoverlap('mode_name');`|计算与目标模式 _mode_name_ 最匹配的模式索引。_mode_name_ 是存储在 _Mode Workspace_ 中的目标模式名称，_mode_id_ 是当前模式列表中最佳匹配模式的索引。|
 
-**Example**
+**示例**
 
-In the case study [Polarization Converter Using A Tapered Waveguide](https://www.simworks.net/case-detail/polarization-converter-using-a-tapered-waveguide), _model_3_ is used as the target mode for matching. After re-solving for the modes, _model_4_ in the mode list is identified as the best matching mode.
+在案例 [Polarization Converter Using A Tapered Waveguide](https://www.simworks.net/case-detail/polarization-converter-using-a-tapered-waveguide) 中，将 _model_3_ 作为目标模式进行匹配。重新求解模式后，模式列表中的 _model_4_ 被识别为最佳匹配模式。
 
 ```msf
 mode_id = bestoverlap('model_3')
 ```
 
-Result:
+结果：
 ```msf
 mode_id = 4
 ```

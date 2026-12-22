@@ -15,19 +15,19 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # saveproject
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Saves the project file according to the file path.
+**描述**
+根据文件路径保存工程文件。
 
-**Syntax**
-|Code | Function |
+**语法**
+|代码 | 功能 |
 |:---|:---|
-|`saveproject;`|Saves current project.|
-|`saveproject('file_path');`|Saves the project file to the location specified by *'file_path'*.|
+|`saveproject;`|保存当前工程。|
+|`saveproject('file_path');`|将工程文件保存到 *'file_path'* 指定的位置。|
 
-**Example**
+**示例**
 ```msf
 saveproject('F:\projects\new_project.mpps');
 ```
 
-**See also**
+**另见**
 [`loadproject`](loadproject-zh.md)

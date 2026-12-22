@@ -15,21 +15,23 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # ceil
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns the smallest integer not less than the input argument.
 
-**Syntax**
-|Code| Function |
+**描述**
+返回不小于输入参数的最小整数（向上取整）。
+
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = ceil ( a );`|Returns the smallest integer not less than the input argument. If the argument is a matrix, then the ceil operation is performed on an element-by-element basis.|
+|`out = ceil ( a );`|返回不小于输入参数的最小整数。如果输入参数是矩阵，则逐元素执行向上取整操作。|
 
-**Example**
+**示例**
 ```msf
 b = rand(2, 3).*10
 
 out = ceil( b )
 ```
-Result:
+
+结果：
 ```msf
 b =
      7.4853313     6.4248842   0.889701694

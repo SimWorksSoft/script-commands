@@ -16,30 +16,30 @@ dateCreated: 2022-12-27T07:25:22.150Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
 
-**Description**
+**描述**
 
-Returns far fields decomposed into plane wave spectrum (or Fourier series). In a 3D simulation, the far field is projected to a 1-meter hemisphere, while in a 2D simulation, it is projected to a 1-meter semicircular ring.
+返回分解为平面波谱（或傅里叶级数）的远场。在三维仿真中，远场被投影到半径为 1 米的半球面上；在二维仿真中，远场被投影到半径为 1 米的半圆环上。
 
-**Syntax**
+**语法**
 
-|Code|Function|
+|代码|功能|
 |:---|:---|
-|`[Exfm, Eyfm, Ezfm] = farfieldas(myname, lambda_i, index, k_num1, k_num2);`|Projecting the given FDFP monitor to the far field, where `index` specifies the refractive index at the location of the FDFP monitor. Returns the far field projection including three electric field components $E_x^{fm}, E_y^{fm}, E_z^{fm}$ in Cartesian coordinate system, which can be used in 3D simulation. This returns an $N \times M$ matrix if 1 wavelength point is projected, or a $N \times M \times P$ matrix if more than 1 wavelength point is projected, where $N$ and $M$ correspond to the resolution of the projection (k_num1, and k_num2), and $P$ corresponds to the number of frequency points projected.|
-|`[Exfm, Eyfm, Ezfm] = farfieldas(myname, lambda_i, index, k_num1 );`|Projecting the given FDFP monitor to the far field, where `index` specifies the refractive index at the location of the FDFP monitor. Returns the far field projection including three electric field components $E_x^{fm}, E_y^{fm}, E_z^{fm}$ in Cartesian coordinate system, which can be used in 2D simulation. The result is an $N \times M$ matrix where the first dimension is the resolution of the far field projection, and the second dimension is the number of wavelength points projected.|
+|`[Exfm, Eyfm, Ezfm] = farfieldas(myname, lambda_i, index, k_num1, k_num2);`|将指定的 FDFP 监视器投影到远场，其中 `index` 指定 FDFP 监视器位置处的折射率。返回直角坐标系下的远场投影，包含三个电场分量 $E_x^{fm}, E_y^{fm}, E_z^{fm}$，适用于三维仿真。若投影 1 个波长点，返回 $N \times M$ 矩阵；若投影多于 1 个波长点，返回 $N \times M \times P$ 矩阵，其中 $N$ 和 $M$ 对应投影分辨率（`k_num1` 和 `k_num2`），$P$ 对应投影的频率点数。|
+|`[Exfm, Eyfm, Ezfm] = farfieldas(myname, lambda_i, index, k_num1 );`|将指定的 FDFP 监视器投影到远场，其中 `index` 指定 FDFP 监视器位置处的折射率。返回直角坐标系下的远场投影，包含三个电场分量 $E_x^{fm}, E_y^{fm}, E_z^{fm}$，适用于二维仿真。结果为 $N \times M$ 矩阵，第一维为远场投影分辨率，第二维为投影的波长点数。|
 
-The meanings of the parameters in the above tabulation are illustrated as following:
+上表中各参数的含义说明如下：
 
-|name|type|default|description|
+|名称|类型|默认值|描述|
 |:---|:---|:---|:---|
-|myname|string|--|the name of the FDFP monitor|
-|lambda_i|vector|1|the serial number of wavelength points|
-|index|number|1|the index at the FDFP monitor center|
-|k_num1|number|200(3D), 1000(2D)|the number of samples of kx|
-|k_num2|number|200(3D)|the number of samples of ky|
+|myname|string|--|FDFP 监视器的名称|
+|lambda_i|vector|1|波长点的序号|
+|index|number|1|FDFP 监视器中心处的折射率|
+|k_num1|number|200(3D), 1000(2D)|$k_x$ 的采样点数|
+|k_num2|number|200(3D)|$k_y$ 的采样点数|
 
-**Example**
+**示例**
 
-This example demonstrates how to calculate the far field of a 3D monitor. The electric field intensity $|E|^2$ is used to represent far field results.
+本示例演示如何计算三维监视器的远场。使用电场强度 $|E|^2$ 表示远场结果。
 
 ```msf
 # 3D simulation
@@ -55,9 +55,10 @@ E2 = abs(Exfm).^2 + abs(Eyfm).^2 + abs(Ezfm).^2;
 image(ux, uy, E2);
 ```
 
-$|E|^2$:
+$|E|^2$：
 
 ![E2](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/farfield_farfieldas_E2.png)
 
-**See also**
+**另见**
+
 [`farfieldeql`](farfieldeql-zh.md), [`farfieldeql2d`](farfieldeql2d-zh.md)

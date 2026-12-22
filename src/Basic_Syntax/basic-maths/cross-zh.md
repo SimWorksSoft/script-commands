@@ -15,13 +15,14 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # cross
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Computes the vector cross product.
 
-**Syntax**
-|Code| Function |
+**描述**
+计算向量的叉积。
+
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = cross(A, B);`|Computes the vector cross product of vector A and B(two 3-by-1 matrices). If A and B are matrices, they must be 3 \* n matrices, the `cross` function will calculate the cross product between A(:, m) and B(:, m).|
+|`out = cross(A, B);`|计算向量 A 和 B（两个 3×1 矩阵）的叉积。如果 A 和 B 为矩阵，则它们必须为 3 \* n 矩阵，`cross` 函数将计算 A(:, m) 与 B(:, m) 之间的叉积。|
 
-**See also**
+**另见**
 [`dot`](dot-zh.md)

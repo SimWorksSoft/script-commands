@@ -15,18 +15,18 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # ldexp
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Multiplies floating point number by integral power of 2.
+**描述**
+将浮点数乘以 2 的整数次幂。
 
-`ldexp` returns a numeric matrix which contains the value(s) resulting from the operation:
-$$X * 2^{EXP}$$        
+`ldexp` 返回一个数值矩阵，包含以下运算的结果值：
+$$X * 2^{EXP}$$
 
-The dimensions of X and EXP must be the same. Optionally, EXP can be a scalar, independent of the size of X.
+*X* 和 *EXP* 的维度必须相同。或者，*EXP* 可以是一个标量，与 *X* 的尺寸无关。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`out = ldexp( X , EXP );`|Multiplies floating point number *X* by integral ( *EXP* ) power of 2.|
+|`out = ldexp( X , EXP );`|将浮点数 *X* 乘以 2 的整数（*EXP*）次幂。|
 
-**See also**
+**另见**
 [`frexp`](frexp-zh.md)

@@ -15,13 +15,13 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # fwrite
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Binary stream output. 
+**描述**
+二进制流输出。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = fwrite ( 'file_name', type, data )`| `fwrite` writes *data* to the file identified by *'file_name'*. The *data* is cast, or converted to the data type identified in *type*. `fwrite` roughly mimics the C programming language's `fwrite` library function. The *data* can either be a dense numeric matrix, or a string matrix. The size of the matrix does not need to be specified because the entire matrix is written. If *data* is a string matrix, then the first character of each element is written to the file named *file_name*, after being coerced to type *type*. Allowable type arguments are num and string. |
+|`out = fwrite ( 'file_name', type, data )`| `fwrite` 将 *data* 写入由 *'file_name'* 指定的文件中。*data* 会被强制转换或转换为 *type* 指定的数据类型。`fwrite` 大致模拟了 C 语言的 `fwrite` 库函数。*data* 可以是稠密数值矩阵或字符串矩阵。无需指定矩阵大小，因为整个矩阵都会被写入。如果 *data* 是字符串矩阵，则每个元素的第一个字符在强制转换为 *type* 类型后，将被写入名为 *file_name* 的文件中。允许的 *type* 参数为 num 和 string。 |
 
-**See also**
+**另见**
 [`fread`](fread-zh.md), [`fseek`](../basic-operations/fseek-zh.md), [`fclose`](fclose-zh.md), [`fopen`](fopen-zh.md), [`write`](write-zh.md)

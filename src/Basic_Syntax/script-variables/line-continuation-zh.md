@@ -15,17 +15,18 @@ dateCreated: 2024-01-05T08:20:59.367Z
 # line continuation ( ... )
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Continues the current command on the following line.
 
-**Syntax**
-|Code|Function|
+**描述**
+在下一行继续当前命令。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`...`|Continues the current command on the following line.|
+|`...`|在下一行继续当前命令。|
 
-**Example**
+**示例**
 
-The following two expressions are equivalent:
+以下两个表达式是等价的：
 
 ```msf
 a = 1+2+3+4
@@ -34,7 +35,7 @@ b = 1+2+3...
     +4
 ```
 
-Result :
+结果：
 ```msf
 a =
             10

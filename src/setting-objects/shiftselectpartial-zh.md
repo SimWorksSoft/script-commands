@@ -16,20 +16,20 @@ dateCreated: 2022-06-14T08:40:47.121Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
 
-**Description**
+**描述**
 
-Performs a partial (fuzzy) additive multi‑selection. Adds objects that fuzzily match the specified name or type to the current selection.  
-Supports fuzzy filtering by `name` or `type` with the same syntax as `select`.
+执行部分（模糊）追加多选操作。将名称或类型模糊匹配指定条件的对象添加到当前选择中。  
+支持按 `name` 或 `type` 进行模糊筛选，语法与 `select` 相同。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 | :--- | :--- |
-| `shiftselectpartial;` | Performs partial selection based on default criteria. |
-| `shiftselectpartial('pattern');` | Adds objects whose name fuzzily matches *'pattern'*. Equivalent to `shiftselectpartial('name','pattern')`. |
-| `shiftselectpartial('param1','param2');` | Parameters follow the same rules as in `select` (see `select` documentation). |
+| `shiftselectpartial;` | 根据默认条件执行部分选择。 |
+| `shiftselectpartial('pattern');` | 追加选中名称模糊匹配 *'pattern'* 的对象。等效于 `shiftselectpartial('name','pattern')`。 |
+| `shiftselectpartial('param1','param2');` | 参数规则与 `select` 相同（参见 `select` 文档）。 |
 
-**Note** Can only multi‑select items within the same group.
+**注意** 仅可对同一组内的项目进行多选。
 
-**See also**
+**另见**
 [`select`](select-zh.md), [`shiftselect`](shiftselect-zh.md)

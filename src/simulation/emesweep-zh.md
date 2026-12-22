@@ -16,21 +16,22 @@ dateCreated: 2022-06-14T08:40:58.420Z
 
 [`EME`](https://simworks.net/solver/EME)
 
-**Description**
+**描述**
 
-Once the EME solver enters Analysis mode, this command is used to execute sweep tasks. The following three modes are available:
-- Propagation sweep : Sweeps across the length of a cell group span.
-- Wavelength sweep : Performs a wavelength sweep.
-- Mode convergence sweep : Sweeps the number of modes.
-For specific parameter settings, please refer to the [EME analysis window](https://simworks.net/zh-CN/knowledge-base/eme-simulation-control-panel).
+当 EME 求解器进入分析模式后，可使用该命令执行扫描任务。支持以下三种模式：
+- 传播扫描（Propagation sweep）：扫描单元组跨度的长度。
+- 波长扫描（Wavelength sweep）：执行波长扫描。
+- 模式收敛扫描（Mode convergence sweep）：扫描模式数量。
+具体参数设置请参见 [EME 分析窗口](https://simworks.net/zh-CN/knowledge-base/eme-simulation-control-panel)。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 | :--- | :--- |
-| `emesweep;` , `emesweep("propagation sweep");` |  Run propagation sweep. |
-|`emesweep("wavelength sweep");`| Run wavelength sweep. |
-|`emesweep("mode convergence sweep");`| Run mode convergence sweep. |
+| `emesweep;` , `emesweep("propagation sweep");` | 运行传播扫描。 |
+| `emesweep("wavelength sweep");` | 运行波长扫描。 |
+| `emesweep("mode convergence sweep");` | 运行模式收敛扫描。 |
 
-**See also**
+**另见**
+
 [`emepropagate`](emepropagate-zh.md)

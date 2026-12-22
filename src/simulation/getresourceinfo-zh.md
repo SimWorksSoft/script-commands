@@ -15,21 +15,24 @@ dateCreated: 2022-06-14T08:40:58.420Z
 # getresourceinfo
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-Gets the basic resource information of CPU and GPU.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+获取 CPU 和 GPU 的基本资源信息。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`getresourceinfo` |Lists all the basic information of CPU and GPU.|
+|`getresourceinfo` |列出 CPU 和 GPU 的所有基本信息。|
 
-**Example**
+**示例**
 
-List all the basic information of CPU and GPU.
+列出 CPU 和 GPU 的所有基本信息。
 ```msf
 getresourceinfo
 ```
-Result:
+结果：
 ```msf
 val =
 CPU:
@@ -46,5 +49,6 @@ NVIDIA GPU:
         tcc: 0
 ```
 
-**See also**
+**另见**
+
 [`get`](../getting-data/get-zh.md)

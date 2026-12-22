@@ -14,9 +14,9 @@ dateCreated: 2022-06-14T08:40:58.420Z
 
 # 仿真
 
-**This section introduces the functions that can be used to control simulation.**
+**本节介绍可用于控制仿真的函数。**
 
-## Add Solver
+## 添加求解器
 
 - [`addfdtd`](addfdtd-zh.md)
 - [`addfde`](addfde-zh.md)
@@ -26,7 +26,7 @@ dateCreated: 2022-06-14T08:40:58.420Z
 - [`addrcwa`](addrcwa-zh.md)
 - [`addmesh`](addmesh-zh.md)
 
-## Simulation Control
+## 仿真控制
 
 - [`run`](run-zh.md)
 - [`switchtorun`](switchtorun-zh.md)
@@ -39,7 +39,7 @@ dateCreated: 2022-06-14T08:40:58.420Z
 - [`emesweep`](emesweep-zh.md)
 - [`getresourceinfo`](getresourceinfo-zh.md)
 
-## Job Management
+## 作业管理
 
 - [`clearjobs`](clearjobs-zh.md)
 - [`listjobs`](listjobs-zh.md)

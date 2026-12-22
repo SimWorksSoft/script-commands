@@ -15,16 +15,16 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # save
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
+**描述**
 
-Saves the current project. This command is consistent with `saveproject`.
+保存当前工程。该命令与 `saveproject` 一致。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 | :--- | :--- |
-| `save;` | Saves the current project to the default project file. |
-| `save('project_name');` | Saves the current project to the specified *'project_name'* location. |
+| `save;` | 将当前工程保存到默认工程文件中。 |
+| `save('project_name');` | 将当前工程保存到指定的 *'project_name'* 位置。 |
 
-**See also**
+**另见**
 [`saveproject`](saveproject-zh.md)

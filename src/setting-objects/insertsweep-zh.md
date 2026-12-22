@@ -15,22 +15,23 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # insertsweep
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Inserts a sweep item as a parent to an existing analysis item. The existing item becomes a child of the newly inserted sweep.
-The outer item can be a parameter sweep or an S-matrix sweep, the optimization cannot be used as an outer sweep.
 
-**Syntax**
-|Code|Function|
-|:---|:---|
-|`insertsweep('name', type);`|Inserts an outer parameter sweep around 'name'. If type is not provided, by default type 0 will be applied to inserts an outer parameter sweep.|
+**描述**
+在现有分析项的父级插入一个扫描项，现有项将成为新插入扫描项的子项。
+外层项可以是参数扫描（parameter sweep）或 S 矩阵扫描（S-matrix sweep），优化（optimization）不能作为外层扫描项。
 
-The meanings of the parameters in the above tabulation are illustrated as following:
-|Name|Type|Default|Description|
-|:---:|:---:|:---:|:---|
-|name|struct|-|`name` is the absolute name of the existing analysis item.
-|type|number|0|`type = 0` for an outer parameter sweep, `type = 2` for an outer S-matrix sweep, other values are invalid.|
+**语法**
+| 代码 | 功能 |
+| :--- | :--- |
+| `insertsweep('name', type);` | 在 `'name'` 外层插入一个参数扫描。如果未提供 `type`，默认使用 `type = 0` 插入外层参数扫描。 |
 
-**Example**
+上述表格中各参数的含义如下所示：
+| 名称 | 类型 | 默认值 | 说明 |
+| :---: | :---: | :---: | :--- |
+| name | struct | - | `name` 为现有分析项的绝对名称。 |
+| type | number | 0 | `type = 0` 表示外层参数扫描，`type = 2` 表示外层 S 矩阵扫描，其他值无效。 |
+
+**示例**
 ```msf
 addsweep(0);
 setsweep('sweep', 'name', 'inner');
@@ -38,5 +39,5 @@ insertsweep('inner');               # outer parameter sweep
 setsweep('sweep_1', 'name', 'outer');
 ```
 
-**See also**
+**另见**
 [`addsweep`](addsweep-zh.md), [`deletesweep`](deletesweep-zh.md), [`setsweep`](setsweep-zh.md)

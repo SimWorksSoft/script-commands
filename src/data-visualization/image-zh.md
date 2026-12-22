@@ -15,17 +15,18 @@ dateCreated: 2022-06-14T08:41:08.154Z
 # image
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Draws an image according to the designated data. 
 
-**Syntax**
-|Code|Function|
+**描述**
+根据指定数据绘制图像。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`image(z);`|Draws an image according to the designated data *z*. |
-|`image(x,y,z);`|Draws an image according to the designated data *z* versus *x*, *y*. |
+|`image(z);`|根据指定数据 *z* 绘制图像。|
+|`image(x,y,z);`|根据指定数据 *z* 关于 *x*、*y* 绘制图像。|
 
-**Example**
-Show the 2D Gaussian distribution using image function.
+**示例**
+使用 `image` 函数显示二维高斯分布。
 ```msf
 # prepare data
 x0 = linspace(-2, 2, 500);
@@ -41,8 +42,8 @@ xlabel('x');
 ylabel('y');
 title('2D Gaussian');
 ```
-Result:
+结果：
 ![image_example.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/image_example.png)
 
-**See also**
+**另见**
 [`figure`](figure-zh.md), [`plot`](plot-zh.md)

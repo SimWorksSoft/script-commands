@@ -15,13 +15,13 @@ dateCreated: 2024-01-05T07:43:53.430Z
 # czt1d
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-Computes the 1D chirped z-transform(or inverse chirped z-transform) for the defined signal.
+**描述**
+计算指定信号的一维线性调频 Z 变换（或逆线性调频 Z 变换）。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`czt1d(x_t, t, omega, type);`|If *type* is 0, calculates the 1D chirped z-transform of time signal *x_t* at each desired angular frequency *omega* . The input signal *x_t* is a function of the independent variable *t* (usually time) and *omega* is angular frequency in frequency domain. If *type* is not 0, iczt(inverse chirped z-transform) will be operated.|
+|`czt1d(x_t, t, omega, type);`|若 *type* 为 0，则计算时域信号 *x_t* 在每个所需角频率 *omega* 处的一维线性调频 Z 变换。输入信号 *x_t* 是自变量 *t*（通常为时间）的函数，*omega* 是频域中的角频率。若 *type* 不为 0，则执行逆线性调频 Z 变换（iczt）。|
 
-**See also**
+**另见**
 [`czt`](czt-zh.md)

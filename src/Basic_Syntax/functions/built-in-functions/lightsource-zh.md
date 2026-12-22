@@ -15,17 +15,20 @@ dateCreated: 2022-12-27T07:25:22.150Z
 # lightsource
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns the desired set of light source from the available lists of *D50*, *D65*, or *Standard Illuminant A*.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+从可用的 *D50*、*D65* 或 *Standard Illuminant A* 光源列表中返回所需的光源数据。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`S = lightsource('function');`|Gets the desired set of light source from the list of available ones. In this function, the number 1 represents "D50", the number 2 represents "D65", and the number 3 represents "Standard Illuminant A". The first row of result matrix *S* is the wavelength (unit: nm), the second row is the relative radiance spectrum of the light source. |
+|`S = lightsource('function');`|从可用光源列表中获取所需的光源数据。在该函数中，数字 1 表示 "D50"，数字 2 表示 "D65"，数字 3 表示 "Standard Illuminant A"。结果矩阵 *S* 的第一行为波长（单位：nm），第二行为光源的相对辐射光谱。|
 
-**Example**
+**示例**
 
-This example shows how to get the list of available light sources and plot them.
+本示例展示了如何获取可用的光源列表并将其绘制出来。
 
 ```msf
 # The first row is the wavelength,(360-830), unit: nm
@@ -50,8 +53,9 @@ title('light source : D50, D65, Standard_Illuminant_A');
 
 ```
 
-Result:
+结果：
 ![](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/lightsource_example.png)
 
-**See also**
+**另见**
+
 [`chromaspacexy`](chromaspacexy-zh.md)

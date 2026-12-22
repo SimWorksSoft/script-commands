@@ -15,21 +15,21 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getemeanalysis
 
 [`EME`](https://simworks.net/solver/EME)
-**Description**
+**描述**
 
-Retrieves current parameter settings or results from the EME Analysis Window.
+从 EME 分析窗口获取当前参数设置或结果。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 | :--- | :--- |
-| `getemeanalysis('parameter');` | Returns the value of the specified parameter (e.g., 'energy conservation', 'tolerance'). |
+| `getemeanalysis('parameter');` | 返回指定参数的值（例如 'energy conservation'、'tolerance'）。 |
 
-**Example**
+**示例**
 
 ```msf
 energy_parameter = getemeanalysis('energy conservation');
 ```
 
-**See also**
+**另见**
 [`get`](get-zh.md)

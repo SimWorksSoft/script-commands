@@ -15,16 +15,16 @@ dateCreated: 2022-12-13T07:15:13.580Z
 # continue
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Terminates the current iteration and starts the next iteration of `for` or `while` loop.
+**描述**
+终止当前迭代，并开始 `for` 或 `while` 循环的下一次迭代。
 
-**Syntax** 
-The `continue` statement forces execution of the next iteration of the inner-most `for` or `while` loop to begin immediately. 
+**语法** 
+`continue` 语句强制立即开始最内层 `for` 或 `while` 循环的下一次迭代。
 ```msf
 continue;
 ```
 
-**Example**  
+**示例**  
 ```msf
 for  i = 1:4
     
@@ -34,11 +34,11 @@ for  i = 1:4
     printf("i = %d\n", i);
 end
 ```
-Result:
+结果：
 ```msf
 i = 1
 i = 3
 i = 4
 ```
-**See also**
+**另见**
 [`break`](break-zh.md)

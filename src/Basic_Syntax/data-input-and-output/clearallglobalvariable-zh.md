@@ -15,13 +15,13 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # clearallglobalvariable
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-Clears all the global variables. 
+**描述**
+清除所有全局变量。
 
-**Syntax**
-|Code|	Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`clearallglobalvariable;`|Clears all the global variables.|
+|`clearallglobalvariable;`|清除所有全局变量。|
 
-**See also**
+**另见**
 [`clearglobalvariable`](clearglobalvariable-zh.md)

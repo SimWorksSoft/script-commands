@@ -15,26 +15,26 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # spconvert
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Converts a full column matrix to sparse storage.
+**描述**
+将满列矩阵转换为稀疏存储。
 
-`spconvert` converts its argument to, or from, the sparse storage format. If the argument is a 3 (or 4) column full matrix, the argument is converted to sparse storage format. The 1st two columns are taken as the row and column indices for the elements in the third column. The rows of the input matrix do not have to be in any particular order. If there are duplicate elements (same row and column number), then they are summed.
+`spconvert` 将其参数转换为稀疏存储格式，或从稀疏存储格式转换回来。如果参数是一个 3 列（或 4 列）的满矩阵，则会将其转换为稀疏存储格式。前两列作为第三列元素的行索引和列索引。输入矩阵的行无需按任何特定顺序排列。如果存在重复元素（相同的行号和列号），则会对它们求和。
 
-If the argument is a sparse matrix, then it is converted to a full matrix with 3 columns. The first two columns are the row and column indices of each non-zero element, and the third column contains the corresponding element values (columns 3 and 4 if the matrix is complex).
+如果参数是一个稀疏矩阵，则会将其转换为一个 3 列的满矩阵。前两列是每个非零元素的行索引和列索引，第三列包含对应的元素值（如果矩阵为复数矩阵，则为第 3 列和第 4 列）。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`out = spconvert ( A );`|Converts a full column matrix to sparse storage.|
+|`out = spconvert ( A );`|将满列矩阵转换为稀疏存储。|
 
-**Example**
-Creates a sparse matrix of zeros with 1000 rows, and 1000 columns.
+**示例**
+创建一个 1000 行 1000 列的全零稀疏矩阵。
 
 ```msf
 s = spconvert([ 1000, 1000, 0 ])
 show(s);
 ```
-Result:
+结果：
 ```msf
 s =
 	[all zeros]
@@ -47,5 +47,5 @@ s =
 	storage             :	sparse
 ```
 
-**See also**
+**另见**
 [`sparse`](sparse-zh.md), [`full`](full-zh.md)

@@ -15,14 +15,18 @@ dateCreated: 2022-06-14T08:40:58.420Z
 # addfde
 
 [`FDE`](https://simworks.net/solver/FDE)
-**Description**
-Adds a FDE solver into the current simulation project.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+在当前仿真工程中添加一个 FDE 求解器。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`addfde;`|Adds a FDE solver into the current simulation project.|
-|`addfde(x_pos, y_pos, z_pos);`|Adds a FDE solver into the current simulation project. The *x_pos*, *y_pos*, *z_pos*(unit: m) are the center position of the FDE simulation region.|
+|`addfde;`|在当前仿真工程中添加一个 FDE 求解器。|
+|`addfde(x_pos, y_pos, z_pos);`|在当前仿真工程中添加一个 FDE 求解器。*x_pos*、*y_pos*、*z_pos*（单位：m）为 FDE 仿真区域的中心位置。|
 
-**See also**
+**另见**
+
 [`addfdtd`](addfdtd-zh.md), [`addfdfd`](addfdfd-zh.md)

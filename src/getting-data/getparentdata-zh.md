@@ -15,13 +15,13 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getparentdata
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Gets data in parent object.
+**描述**
+获取父对象中的数据。
 
-**Syntax**
-|Code	|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`getparentdata('data_name'); `|Gets the data named *'data_name'* in parent object. The function can only be used in analysis group or analysis data which has parent object. |
+|`getparentdata('data_name');`|获取父对象中名为 *'data_name'* 的数据。该函数仅可用于具有父对象的分析组或分析数据中。|
 
-**See also**
+**另见**
 [`selectparent`](selectparent-zh.md)

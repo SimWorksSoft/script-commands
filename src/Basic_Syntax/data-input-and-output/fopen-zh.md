@@ -15,25 +15,25 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # fopen
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Opens the designated file.
+**描述**
+打开指定的文件。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`file_id = fopen('file_path');`|Opens the file according to the designated path. The output *file_id* is the number used to identify the opened file.|
-|`file_id = fopen('file_path', 'access_type');`|Opens the file according to the designated access type. The output *file_id* is the number used to identify the opened file.|
+|`file_id = fopen('file_path');`|根据指定路径打开文件。输出 *file_id* 是用于标识已打开文件的编号。|
+|`file_id = fopen('file_path', 'access_type');`|根据指定的访问类型打开文件。输出 *file_id* 是用于标识已打开文件的编号。|
 
-The `fopen` functions allows user to specify the file access mode. The allowed file access modes are as follows:
+`fopen` 函数允许用户指定文件访问模式。支持的文件访问模式如下：
 
-|Access type string|Description|
+|访问类型字符串|说明|
 |:---|:---|
-|'r'|Opens a file for reading. The file to be opened must exist.|
-|'w'|Opens an existing file or creates a new file for writing. The existing contents will be covered.|
-|'a'|Opens an existing file or creates a new file for appending. The new contents will be written after the existing contents.|
-|'r+'|Opens a file for reading and writing and the file must exist. The existing contents will be covered.|
-|'w+'|Opens an existing file or creates a new file for reading and writing. The existing contents will be covered.|
-|'a+'|Opens an existing file or creates a new file for reading and appending. The new contents will be written after the existing contents.|
+|'r'|以只读方式打开文件。要打开的文件必须已存在。|
+|'w'|打开现有文件或创建新文件用于写入。原有内容将被覆盖。|
+|'a'|打开现有文件或创建新文件用于追加写入。新内容将写在原有内容之后。|
+|'r+'|以读写方式打开文件，且文件必须已存在。原有内容将被覆盖。|
+|'w+'|打开现有文件或创建新文件用于读写。原有内容将被覆盖。|
+|'a+'|打开现有文件或创建新文件用于读取和追加写入。新内容将写在原有内容之后。|
 
-**See also**
+**另见**
 [`fclose`](fclose-zh.md)

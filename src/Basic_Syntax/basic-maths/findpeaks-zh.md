@@ -15,15 +15,16 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # findpeaks
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Finds the peaks from the spectrum or others.
 
-**Syntax**
-|Code| Function|
+**描述**
+从光谱或其他数据中查找峰值。
+
+**语法**
+|代码| 功能|
 |:---|:---|
-|`[val, ind] = findpeaks(D, num);` |Returns the indexes of local maxima(peaks) *ind* and values of local maxima(peaks) *val* of the input vector or matrix *D*. The parameter *num* is the number of local maxima(peaks) to be returned. If the number of local maxima that can actually be found is less than the value of *num* , then the `findpeaks` function will return the local maxima that can actually be found and throw a warning.|
+|`[val, ind] = findpeaks(D, num);`|返回输入向量或矩阵 *D* 的局部极大值（峰值）索引 *ind* 及对应的峰值 *val*。参数 *num* 指定要返回的局部极大值（峰值）数量。如果实际可找到的局部极大值数量小于 *num*，则 `findpeaks` 函数会返回实际找到的局部极大值并抛出警告。|
 
-**Example**
+**示例**
 
 ```msf
 closeall;
@@ -58,7 +59,7 @@ ylabel('y');
 
 ```
 
-Result:
+结果：
 ```msf
 > peaks_ind
 peaks_ind =
@@ -75,9 +76,10 @@ peaks_val2 =
 
 ```
 
-The figures show the output of the example code:
-vector:
+下图展示了示例代码的输出结果：
+
+向量 `vector`：
 ![/findpeaks_example_vector.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/findpeaks_example_vector.png)
 
-matrix d:
+矩阵 `d`：
 ![findpeaks_example_matrix.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/findpeaks_example_matrix.png)

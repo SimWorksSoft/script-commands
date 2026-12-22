@@ -15,15 +15,16 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # imag
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns the imaginary part of the input.
 
-**Syntax**
-|Code| Function |
+**描述**
+返回输入的虚部。
+
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = imag(A);`|Returns the imaginary part of the input. If the argument is a matrix then the imag operation is performed on an element-by-element basis.|
+|`out = imag(A);`|返回输入的虚部。如果参数是矩阵，则逐元素执行取虚部操作。|
 
-**Example**
+**示例**
 
 ```msf
 X = [1+2j, 1+3j; 2, 1-2j ]
@@ -32,7 +33,7 @@ out = imag(X)
 
 ```
 
-Result:
+结果：
 ```msf
 X =
               1 +           2i              1 +           3i
@@ -42,5 +43,6 @@ out =
              0            -2
 
 ```
-**See also**
+
+**另见**
 [`real`](real-zh.md)

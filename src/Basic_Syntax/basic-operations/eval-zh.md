@@ -15,20 +15,20 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # eval
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Evaluates expressions.
-The `eval` function evaluates the statement contained in the string argument 'S'. `eval` returns the result of the statement in 'S'. `eval` can be used within functions and can distinguish local and argument variables from global.
+**描述**
+计算表达式。
+`eval` 函数会执行字符串参数 `'S'` 中包含的语句，并返回 `'S'` 中语句的执行结果。`eval` 可在函数内部使用，并且能够区分局部变量、参数变量与全局变量。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = eval( 'S' );`|Evaluates expressions *'S'*.|
+|`out = eval( 'S' );`|计算表达式 *'S'*。|
 
-**Example**
+**示例**
 ```msf
 eval('printf("Hello!")');
 ```
-Result:
+结果：
 
 ```msf
 Hello!

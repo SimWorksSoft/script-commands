@@ -15,18 +15,19 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # removesweepresult
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Removes a result to a parameter sweep, or a figure-of-merit row to an optimization. It is invalid on an S-matrix sweep.
 
-**Syntax**
-|Code|Function|
-|:---|:---|
-|`removesweepresult('name', 'result_name');`|Removes a result to a parameter sweep, or a figure-of-merit row to an optimization.|
+**描述**
+从参数扫描中移除一个结果，或从优化项中移除一个评价函数（figure-of-merit）行。该命令对 S 矩阵扫描无效。
 
-**Example**
+**语法**
+| 代码 | 功能 |
+| :--- | :--- |
+| `removesweepresult('name', 'result_name');` | 从参数扫描中移除一个结果，或从优化项中移除一个评价函数行。 |
+
+**示例**
 ```msf
 removesweepresult('width_sweep', 'T');
 ```
 
-**See also**
+**另见**
 [`addsweepresult`](addsweepresult-zh.md), [`removesweepparameter`](removesweepparameter-zh.md)

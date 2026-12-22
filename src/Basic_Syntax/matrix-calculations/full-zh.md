@@ -15,24 +15,24 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # full
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Converts sparse storage to full (dense) storage.
+**描述**
+将稀疏存储转换为满（稠密）存储。
 
-`full` converts its argument from the sparse storage format to the full, or dense, storage format.
+`full` 将其参数从稀疏存储格式转换为满（或稠密）存储格式。
 
-**Syntax**
-|Code|Fucntion|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = full( A );`|Converts its argument from the sparse storage format to the full, or dense, storage format.|
+|`out = full( A );`|将其参数从稀疏存储格式转换为满（或稠密）存储格式。|
 
-**Example**
+**示例**
 ```msf
 d = [1, 1, 10; 2, 4, 20; 3, 1, 12; 5, 2, 13; 1, 4, 3]
 s = spconvert(d)
 f = full(s)
 ```
 
-Result:
+结果：
 ```msf
 d =
              1             1            10
@@ -54,5 +54,5 @@ f =
              0            13             0             0
 ```
 
-**See also**
+**另见**
 [`sparse`](sparse-zh.md), [`spconvert`](spconvert-zh.md)

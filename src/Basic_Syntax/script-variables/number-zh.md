@@ -15,59 +15,61 @@ dateCreated: 2024-01-05T08:20:59.367Z
 # number
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-The data type to store integer, floating point format or complex number type data.
 
-**Syntax**
+**描述**
+用于存储整数、浮点数或复数类型数据的数据类型。
 
-|Code|Function|
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`a = num;`|Creates an integer or floating point number type variable named *a*, and its value is *num*.|
-|`z = real_part + imag_parti;`|Creates a complex number type variable named *z*, whose real part is *real_part* and imaginary part is *imag_part*.|
-|`z = real_part + imag_partj;`|Creates a complex number type variable named *z*, whose real part is *real_part* and imaginary part is *imag_part*.|
+|`a = num;`|创建一个名为 *a* 的整数或浮点数类型变量，其值为 *num*。|
+|`z = real_part + imag_parti;`|创建一个名为 *z* 的复数类型变量，其实部为 *real_part*，虚部为 *imag_part*。|
+|`z = real_part + imag_partj;`|创建一个名为 *z* 的复数类型变量，其实部为 *real_part*，虚部为 *imag_part*。|
 
-The name of the number type variable can  consist of numbers, letters and underscore characters(_). But the keywords of the script library like `if`, `else`, `elseif`, `while`, `for`, `break`, `continue`, `return`, `function`, `end`, `local`, `global`, `static`, `struct`, `try`, `catch` can not be used.
+数值类型变量的名称可以由数字、字母和下划线（`_`）组成，但不能使用脚本库的关键字，例如 `if`、`else`、`elseif`、`while`、`for`、`break`、`continue`、`return`、`function`、`end`、`local`、`global`、`static`、`struct`、`try`、`catch`。
 
-**Operation**
-There are many operations that can be used on number type data.
-When using these operations, the precedence levels are important. The operator precedence rules are listed below, ordered from highest to lowest precedence level:
-|Priority| Description(Character) |
+**运算**
+数值类型数据支持多种运算。
+使用这些运算时，优先级非常重要。运算符优先级规则按从高到低排列如下：
+
+|优先级|描述（符号）|
 |:---|:---|
-|1(highest)| parentheses `( )` |
-|2|logical negation ( `~` ) |
-|3|complex conjugate ( `'` ) , transpose ( `.'` ) |
-|4|matrix power ( `^` ), power ( `.^` )|
-|5|unary plus ( `+` ), unary minus ( `-` ) |
-|6|multiplication ( `.*` ), right division ( `./` ), left division ( `.\` ), matrix multiplication ( `*` ), matrix right division ( `/` ), matrix left division ( `\` ) |
-|7|addition ( `+` ), subtraction ( `-` ) |
-|8|less than ( `<` ), less than or equal to ( `<=` ), greater than ( `>` ), greater than or equal to ( `>=` ) |
-|9|equal to ( `==` ) ,  not equal to ( `~=` ) |
-|10| logical AND ( `&` ) |
-|11| logical OR ( `\|` ) |
-|12(lowest)| colon operator ( `:` ) |
+|1（最高）|括号 `( )`|
+|2|逻辑非（`~`）|
+|3|复共轭转置（`'`）、转置（`.'`）|
+|4|矩阵幂（`^`）、按元素幂（`.^`）|
+|5|一元正号（`+`）、一元负号（`-`）|
+|6|按元素乘法（`.*`）、按元素右除（`./`）、按元素左除（`.\`）、矩阵乘法（`*`）、矩阵右除（`/`）、矩阵左除（`\`）|
+|7|加法（`+`）、减法（`-`）|
+|8|小于（`<`）、小于等于（`<=`）、大于（`>`）、大于等于（`>=`）|
+|9|等于（`==`）、不等于（`~=`）|
+|10|逻辑与（`&`）|
+|11|逻辑或（`\|`）|
+|12（最低）|冒号运算符（`:`）|
 
-**Example**
-Example 1 :
-Create a complex number.
+**示例**
+示例 1：
+创建一个复数。
 ```msf
 z = 3.2 + 2j ;  # create a complex number
 ```
 
-Result:
+结果：
 ```msf
 z =
       3.2 +           2i
 ```
 
-Example 2 :
-The default precedence can be overridden using parentheses.
+示例 2：
+可以使用括号覆盖默认的运算符优先级。
 
 ```msf
 a = 2;
 b = a + 1 .* 2;
 d = (a + 1) .* 2;
 ```
-Result :
+结果：
 
 ```msf
 b =

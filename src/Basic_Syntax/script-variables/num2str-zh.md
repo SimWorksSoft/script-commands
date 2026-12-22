@@ -15,16 +15,17 @@ dateCreated: 2024-01-05T08:20:59.367Z
 # num2str
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Converts a number object into a string object.
 
-**Syntax**
-|Code |Function| 
+**描述**
+将数值对象转换为字符串对象。
+
+**语法**
+|代码|功能| 
 |:---|:---|
-|`s = num2str(x);` |Converts the number *x* into a string object.|
-|`s = num2str(x, 'fm');` |Converts the number *x* into a string object using the format *'fm'*.|
+|`s = num2str(x);`|将数值 *x* 转换为字符串对象。|
+|`s = num2str(x, 'fm');`|使用格式 *'fm'* 将数值 *x* 转换为字符串对象。|
 
-**Example**
+**示例**
 
 ```msf
 a = 2;
@@ -37,7 +38,7 @@ as = num2str(a);
 printf("the data type of as : %s \n", class(as));  
 
 ```
-Result:
+结果：
 ```msf
 the data type of a : num 
 the data type of as : string 

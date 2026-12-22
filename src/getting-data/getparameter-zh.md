@@ -15,17 +15,17 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getparameter
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Can get a list of all parameters and the value of a specified parameter. Supports both matrixdataset and unstructureddataset.
+**描述**
+获取所有参数列表或指定参数的值。同时支持矩阵数据集（matrixdataset）和非结构化数据集（unstructureddataset）。
 
-**Syntax**
+**语法**
 
-|Code	|Function|
+|代码|功能|
 |:---|:---|
-|`getparameter(dataset)` or `dataset.getparameter()`| Get a list of all parameters. |
-|`getparameter(dataset,'param')` or `dataset.getparameter('param')`|Get the value of the specified parameter. |
+|`getparameter(dataset)` 或 `dataset.getparameter()`|获取所有参数列表。|
+|`getparameter(dataset,'param')` 或 `dataset.getparameter('param')`|获取指定参数的值。|
 
-**Example**
+**示例**
 
 ```msf
 x=3;
@@ -44,5 +44,5 @@ mds.getparameter()
 mds.getparameter('p1')
 ```
 
-**See also**
+**另见**
 [`addparameter`](../Basic_Syntax/script-variables/addparameter-zh.md), [`getattribute`](getattribute-zh.md)

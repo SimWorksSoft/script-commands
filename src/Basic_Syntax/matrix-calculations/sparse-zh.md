@@ -15,35 +15,35 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # sparse
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Converts full (dense) storage to sparse storage.
+**描述**
+将满（稠密）存储转换为稀疏存储。
 
-`sparse` converts its argument from a dense storage format to the sparse storage format. If the argument is already sparse, then it is condensed (any non-zeros are removed). The sparse storage format is commonly referred to as sparse row-wise storage. Only the non-zero elements of the matrix are stored in a row-wise fashion. Row-wise storage is used for several reasons:
-- The matrix vector product A * x is a very common operation, efficiently performed with row-wise storage.
-- Row-wise (and column-wise) storage is a very general storage scheme that works well for general non-symmetric matrices. There is a penalty to pay for storing symmetric matrices in this fashion, but it is small.
+`sparse` 将其参数从稠密存储格式转换为稀疏存储格式。如果参数本身已经是稀疏格式，则会对其进行压缩（移除零元素）。这种稀疏存储格式通常称为按行稀疏存储（sparse row-wise storage），仅按行存储矩阵的非零元素。采用按行存储的原因包括：
+- 矩阵与向量相乘 A * x 是非常常见的操作，使用按行存储可以高效执行。
+- 按行（和按列）存储是一种非常通用的存储方案，适用于一般非对称矩阵。以这种方式存储对称矩阵会带来一定的额外开销，但开销很小。
 
-Certain operations on sparse matrices will return dense matrices. For instance, the cosine operation on a sparse matrix will create a dense matrix with ones where there used to be zeros.
+对稀疏矩阵执行某些运算会返回稠密矩阵。例如，对稀疏矩阵执行余弦运算会创建一个稠密矩阵，原来为零的位置将变为 1。
 
-Sparse matrices are printed differently than full, or dense matrices. Only the non-zero elements are printed, along with their row and column values. 
+稀疏矩阵的打印方式与满矩阵（稠密矩阵）不同，仅打印非零元素及其对应的行号和列号。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`out = sparse( A );`|Converts full (dense) storage to sparse storage.|
+|`out = sparse( A );`|将满（稠密）存储转换为稀疏存储。|
 
-**Example**
+**示例**
 ```msf
 a = [0, 1, 0;
      2, 0, 0;
      0, 0, 3];
 s = sparse(a)
 ```
-Result:
+结果：
 ```msf
 s =
  (1, 2)    	           1
  (2, 1)    	           2
  (3, 3)    	           3
 ```
-**See also**
+**另见**
 [`spconvert`](spconvert-zh.md), [`full`](full-zh.md)

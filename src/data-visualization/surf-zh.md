@@ -15,36 +15,37 @@ dateCreated: 2022-06-14T08:41:08.154Z
 # surf
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Draws a 3D spatial curved surface.
 
-**Syntax**
-|Code|Function|
+**描述**
+绘制三维空间曲面图。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`surf(x, y, z, F);`|Draws a 3D spatial curved surface. The *F* data is manifested by color, and the parameters *x*, *y*, *z* are the coordinates data. The parameters *x*, *y* can be vectors or matrices but *z* must be a matrix with the same dimensions as *F*. The `surf` function first draws the curved surface (which can be seen as the image of the function `z = z(x, y)` in some cases ) using x, y, z, then renders the color of each point on the surface according to the matrix *F*. |
-|`surf(x, y, F);`|Draws a 3D spatial curved surface. The parameters *x*, *y* can be vectors or matrices. This is equivalent to `surf(x, y, F, F)` . |
-|`surf(F);`|Draws a 3D spatial curved surface. The x and y coordinates are the column and row indices of the elements in *F* respectively. The *F* is also used to render the colors of the points on the surface. |
+|`surf(x, y, z, F);`|绘制三维空间曲面。数据 *F* 通过颜色表示，参数 *x*、*y*、*z* 为坐标数据。参数 *x*、*y* 可以是向量或矩阵，但 *z* 必须是与 *F* 维度相同的矩阵。`surf` 函数先使用 x、y、z 绘制曲面（在某些情况下可视为函数 `z = z(x, y)` 的图像），再根据矩阵 *F* 渲染曲面上各点的颜色。|
+|`surf(x, y, F);`|绘制三维空间曲面。参数 *x*、*y* 可以是向量或矩阵。这等价于 `surf(x, y, F, F)`。|
+|`surf(F);`|绘制三维空间曲面。x 和 y 坐标分别为 *F* 中元素的列索引和行索引。*F* 同时也用于渲染曲面上各点的颜色。|
 
-The following picture illustrates the surf function how to handle the input parameters:
+下图说明了 `surf` 函数如何处理输入参数：
 
 ![surf_function_introduction.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/surf_function_introduction.jpg)
 
->when using `surf(x, y, F)`:
+>使用 `surf(x, y, F)` 时：
 >
->(1)If *x, y* are vectors, vector *x* has the length N, and *y* has the length M, and the surface data *F* has the size M * N.
+>(1) 如果 *x、y* 为向量，向量 *x* 的长度为 N，*y* 的长度为 M，曲面数据 *F* 的大小为 M × N。
 >
->(2)If *x, y* are matrices, then matrix *x*, *y*, *F* have the same size M * N.
+>(2) 如果 *x、y* 为矩阵，则矩阵 *x*、*y*、*F* 具有相同的大小 M × N。
 >
->when using `surf(x, y, z, F)`:
+>使用 `surf(x, y, z, F)` 时：
 >
->(1)If *x, y* are vectors, *x* has the length N, *y* has the length M, *z* and *F* have the same size M * N.
+>(1) 如果 *x、y* 为向量，*x* 的长度为 N，*y* 的长度为 M，*z* 和 *F* 具有相同的大小 M × N。
 >
->(2)If *x, y* are matrices, then matrix *x, y, z, F* have the same size M * N. 
+>(2) 如果 *x、y* 为矩阵，则矩阵 *x、y、z、F* 具有相同的大小 M × N。
 
-**Example**
-Example 1:
+**示例**
+示例 1：
 
-The `surf` function uses the first three parameters x0, y0, G to draw the curved surface and the fourth parameter to determine the color of each point on the surface. 
+`surf` 函数使用前三个参数 x0、y0、G 绘制曲面，使用第四个参数确定曲面上各点的颜色。
 
 ```msf
 # prepare data
@@ -71,14 +72,14 @@ ylabel('y');
 title('Gaussian-surf: color matrix is -G');
 ```
 
-Result: 
+结果：
 
 ![surf_example0_ColorMatrixG.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/surf_example1_ColorMatrixG.png)
 
 ![surf_example0_ColorMatrixNegativeG](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/surf_example1_ColorMatrixNegativeG.png)
 
-Example 2:
-Draw the Gaussian distribution E as function of x, y using surf function.
+示例 2：
+使用 `surf` 函数绘制高斯分布 E 关于 x、y 的曲面图。
 ```msf
 # prepare data
 x0 = linspace(-2, 2, 200);
@@ -89,16 +90,16 @@ E = exp(-(d).^2); # 2D Gaussian distribution
 
 # show image
 figure;
-surf(x0, y0, E);
+surf(x0,y0,E);
 xlabel('x');
 ylabel('y');
 title('Gaussian-surf');
 ```
 ![surf_example_three_parameter.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/surf_example_three_parameter.png)
 
-Example 3:
-When input 4 parameters, and 3rd parameter defines the position in z-axis, and the 4th parameter determines the color of surface. 
-Continue running the following code after running code in example 2. 
+示例 3：
+当输入 4 个参数时，第 3 个参数定义 z 轴位置，第 4 个参数决定曲面颜色。
+在运行示例 2 的代码后继续运行以下代码。
 
 ```msf
 z = zeros(size(x)); # set z all to 0
@@ -110,10 +111,10 @@ title('Gaussian-surf');
 ```
 ![surf_example_four_parameter.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/surf_example_four_parameter.png)
 
-Example 4:
+示例 4：
 
-Generally, the surf function uses three inputs enough, but when drawing a radiation map, all 4 parameters needed.
-Draw radiation map using surf function.
+通常 `surf` 函数使用三个输入参数即可，但绘制辐射方向图时需要全部 4 个参数。
+使用 `surf` 函数绘制辐射方向图。
 ```msf
 # prepare E data in Cartesian coordinate system
 x0 = linspace(-2, 2, 200);
@@ -131,7 +132,7 @@ theta = linspace(0, pi, numv);   # theta [0, pi]
 phi = linspace(0, 2*pi, numt);   # phi [0, 2*pi]
 [T,U] = meshgrid(phi, theta);
 
-# convert  spherical coordinate theta, phi, r to Cartesian coordinate x, y, z  
+# convert spherical coordinate theta,phi,r to Cartesian coordinate x,y,z  
 X = sin(U).*cos(T);
 Y = sin(U).*sin(T);
 Z = cos(U);
@@ -152,7 +153,7 @@ surf(X, Y, Z, abs(E));
 title('surf-radiation pattern_2');
 ```
 
-Result :
+结果：
 ![](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/surf_example3_radiation_1.png)
 
 ![](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/surf_example3_radiation_2.png)

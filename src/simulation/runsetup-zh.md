@@ -15,15 +15,19 @@ dateCreated: 2022-06-14T08:40:58.420Z
 # runsetup
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Runs the setup script in the structure group or analysis group.
-This function can force setup script to be executed immediately.  
-For analysis groups, only FDTD and FDFD are supported.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+运行结构组或分析组中的设置脚本。
+该函数可强制立即执行设置脚本。
+对于分析组，仅支持 FDTD 和 FDFD。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`runsetup;`|Runs the setup script in the structure group or analysis group.|
+|`runsetup;`|运行结构组或分析组中的设置脚本。|
 
-**See also**
+**另见**
+
 [`runanalysis`](runanalysis-zh.md)

@@ -15,13 +15,13 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # toc
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Measures time elapsed since tic.
+**描述**
+测量自调用 `tic` 以来经过的时间。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`toc( )`|Reports the time (in seconds) elapsed since the last call to `tic`.|
+|`toc( )`|报告自上次调用 `tic` 以来经过的时间（单位：秒）。|
 
-**See also**
+**另见**
 [`tic`](tic-zh.md)

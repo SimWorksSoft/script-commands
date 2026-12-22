@@ -15,24 +15,25 @@ dateCreated: 2022-06-14T08:41:08.154Z
 # closeall
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Closes all the figure windows.
 
-**Syntax**
-|Code| Function |
+**描述**
+关闭所有图形窗口。
+
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`closeall;`|Closes all  the figure windows.|
+|`closeall;`|关闭所有图形窗口。|
 
-**Example**
+**示例**
 ```msf
 figure;
-plot(rand(1, 3));
+plot(rand(1,3));
  
 figure;
-plot(rand(1, 3));
+plot(rand(1,3));
  
 closeall; # close all the figure windows
 ```
 
- **See also**
- [`close`](close-zh.md)
+**另见**
+[`close`](close-zh.md)

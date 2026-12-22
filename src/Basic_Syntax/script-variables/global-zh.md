@@ -15,17 +15,18 @@ dateCreated: 2024-01-05T08:20:59.367Z
 # global
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Declares variables are global variables.
-The `global` keyword allows you to modify variables outside the scope of a function. It is usually used to create a global variable inside a function and change it outside the function.
 
-**Syntax**
+**描述**
+将变量声明为全局变量。
+`global` 关键字允许您在函数作用域之外修改变量，通常用于在函数内部创建全局变量并在函数外部修改它。
 
-|Code|Function|
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`global(var_1, var_2,... , var_n )`|Declares variables *var_1*, *var_2*, ..., *var_n*  are global variables. |
+|`global(var_1, var_2,... , var_n )`|将变量 *var_1*、*var_2*、...、*var_n* 声明为全局变量。|
 
-**Example**
+**示例**
 ```msf
 function fun()
     global(a,b); # use global variables
@@ -43,7 +44,7 @@ b = 'var2';
 fun()
 
 ```
-Result :
+结果：
 ```msf    
   
 var1 

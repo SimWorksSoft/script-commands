@@ -15,16 +15,17 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # updateindexmonitor
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Updates the data of an index monitor.
 
-**Syntax**
-|Code|Function|
-|:---|:---|
-|`updateindexmonitor('monitor_name')`|Updates the data of an index monitor. `updateindexmonitor` provides the data that is exactly the same as the data returned by the simulation run. `updateindexmonitor` only allows one parameter.|
+**描述**
+更新折射率监视器的数据。
 
-**Example**
-Update the data of two index monitors.
+**语法**
+| 代码 | 功能 |
+| :--- | :--- |
+| `updateindexmonitor('monitor_name')` | 更新折射率监视器的数据。`updateindexmonitor` 提供的数据与仿真运行返回的数据完全相同。`updateindexmonitor` 仅允许传入一个参数。 |
+
+**示例**
+更新两个折射率监视器的数据。
 
 ```msf
 updateindexmonitor('FDTD::Index');  #monitor_name: Index

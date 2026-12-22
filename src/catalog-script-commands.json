@@ -234,6 +234,13 @@
         },
         {
           "type": "article",
+          "businessId": "Script-Commands_getrectangle",
+          "titleZh": "getrectangle",
+          "titleEn": "getrectangle",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
           "businessId": "Script-Commands_getresult",
           "titleZh": "getresult",
           "titleEn": "getresult",
@@ -547,6 +554,13 @@
           "businessId": "Script-Commands_setposition",
           "titleZh": "setposition",
           "titleEn": "setposition",
+          "hiddenInTree": false
+        },
+        {
+          "type": "article",
+          "businessId": "Script-Commands_setrectangle",
+          "titleZh": "setrectangle",
+          "titleEn": "setrectangle",
           "hiddenInTree": false
         },
         {

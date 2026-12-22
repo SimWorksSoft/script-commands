@@ -15,18 +15,19 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addcirclering
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds a circular ring structure to the simulation environment according to the current view plane in the composite viewer window.
-For example, if the current view plane is ZX plane, `addcirclering` function will constitute a circular ring in ZX plane and extrude it along the y direction.
 
-**Syntax**
-|Code|Function|
+**描述**
+根据复合视图窗口中的当前视图平面，向仿真环境中添加一个圆环结构。
+例如，如果当前视图平面是 ZX 平面，`addcirclering` 函数将在 ZX 平面中构建一个圆环，并沿 y 方向拉伸。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`addcirclering;`|Adds a circular ring structure to the simulation environment according to the current view plane in the composite viewer window.|
-|`addcirclering(x_pos, y_pos, z_pos);`|Adds a circular ring structure with designated center position *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment according to the current view plane in the composite viewer window.|
+|`addcirclering;`|根据复合视图窗口中的当前视图平面，向仿真环境中添加一个圆环结构。|
+|`addcirclering(x_pos, y_pos, z_pos);`|根据复合视图窗口中的当前视图平面，向仿真环境中添加一个具有指定中心位置 *x_pos*、*y_pos*、*z_pos*（单位：m）的圆环结构。|
 
-**Example**
-Create a circular ring, then set its (outer) radius and width.
+**示例**
+创建一个圆环，然后设置其（外）半径和宽度。
 
 ```msf
 addcirclering;
@@ -34,5 +35,5 @@ set('radius', 2e-6);  # outer radius (m)
 set('width', 1.5e-6); # width (m)
 ```
 
-**See also**
+**另见**
 [`set`](set-zh.md), [`addellipsering`](addellipsering-zh.md)

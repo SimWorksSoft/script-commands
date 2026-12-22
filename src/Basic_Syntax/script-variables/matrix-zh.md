@@ -15,56 +15,57 @@ dateCreated: 2024-01-05T08:20:59.367Z
 # matrix
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Matrix type data creation, operation, and example.
 
-**Syntax**
-|Code|Function|
+**描述**
+矩阵类型数据的创建、运算和示例。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`m = [a11, a12,... ; a21, a22,...];`|Creates a matrix with designated data. The *,* symbol means the separation of different columns, while the *;* means the separation of different rows. |
-|`m = [m_1, m_2];`|Creates the new matrix by combining the columns of the existing matrix. |
-|`m = [m_1; m_2];`|Creates the new matrix by combining the rows of the existing matrix.|
+|`m = [a11, a12,... ; a21, a22,...];`|使用指定数据创建一个矩阵。符号 *,* 用于分隔不同的列，符号 *;* 用于分隔不同的行。|
+|`m = [m_1, m_2];`|通过按列拼接现有矩阵创建新矩阵。|
+|`m = [m_1; m_2];`|通过按行拼接现有矩阵创建新矩阵。|
 
-**Operation**
-Matrix Arithmetic Operations :
+**运算**
+矩阵算术运算：
 
-|Operation|Description|
+|运算|描述|
 |:---|:---|
-|`A + B` | element-by-element addition | 
-|`A - B` | element-by-element subtraction |
-|`A * B` | matrix multiplication |
-|`A .* B`| element-by-element matrix multiplication | 
-|`A / B` | right-division |
-|`A ./ B`| element-by-element right-division |
-|`A \ B` | left-division(solve `Ax = B`) |
-|`A .\ B`| element-by-element left-division |
+|`A + B`|按元素相加|
+|`A - B`|按元素相减|
+|`A * B`|矩阵乘法|
+|`A .* B`|按元素相乘|
+|`A / B`|右除|
+|`A ./ B`|按元素右除|
+|`A \ B`|左除（求解 `Ax = B`）|
+|`A .\ B`|按元素左除|
 
-Matrix Operations(get or assign elements of matrix) :
+矩阵操作（获取或赋值矩阵元素）：
 
-|Operation|Description|
+|运算|描述|
 |:---|:---|
-|`A(:)`    | Forces a matrix into a column vector. |
-|`A(:, n)` | Gets or assigns elements of a column from matrix. |
-|`A(m, :)` | Gets or assigns elements of a row from matrix. |
-|`A(: , m , :) = []`| Deletes the selected dimension. When using this, the index can have only one non-full index like `A(:, 1, :) = []` , while the code `A(:, 1, 2) = []` is not allowed. |
+|`A(:)`|将矩阵强制转换为列向量。|
+|`A(:, n)`|获取或赋值矩阵中某一列的元素。|
+|`A(m, :)`|获取或赋值矩阵中某一行的元素。|
+|`A(: , m , :) = []`|删除选定的维度。使用时，索引中只能有一个非全选索引，例如 `A(:, 1, :) = []` 是允许的，而 `A(:, 1, 2) = []` 是不允许的。|
 
-**Example**
-Example 1:
-Use the existing matrix to create a new matrix.
+**示例**
+示例 1：
+使用现有矩阵创建新矩阵。
 ```msf
 a = [1, 2]; 
 b = [3; 4]; 
 c = [ [a; a], [b, b] ]
 ```
-Result:
+结果：
 ```msf  
 c =
              1             2             3             3
              1             2             4             4
 ```
 
-Example 2: 
-Create different dimension matrix.
+示例 2：
+创建不同维度的矩阵。
 ```msf
 # 1-dimensional row vector
 vector_row = [1, 2, 3, 4];
@@ -76,8 +77,8 @@ matrix_4_4 = [1, 2, 3, 4; 1, 2, 3, 4; 1, 2, 3, 4; 1, 2, 3, 4];
 E = zeros(50,40,30,5);
 ```
 
-Example 3:
-Get and delete designated elements of matrix:
+示例 3：
+获取并删除矩阵中的指定元素：
 
 ```msf
 A = [1, 2 ; 3, 4 ; 5, 6]
@@ -86,7 +87,7 @@ a = A(2 , :) # get elements in the second row
 A(2, :) = [] # delete the second row
  
 ```
-Result:
+结果：
 ```msf
 A =
              1             2

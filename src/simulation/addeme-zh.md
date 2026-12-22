@@ -15,16 +15,18 @@ dateCreated: 2022-06-14T08:40:58.420Z
 # addeme
 
 [`EME`](https://simworks.net/solver/EME)
-**Description**
 
-Adds a Eigenmode Expansion (EME) solver into the current simulation project.
+**描述**
 
-**Syntax**
+在当前仿真工程中添加一个本征模展开（EME）求解器。
 
-|Code|Function|
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`addeme;`|Adds a EME solver into the current simulation project.|
-|`addeme(x_pos, y_pos, z_pos);`|Adds a EME solver into the current simulation project. The *x_pos*, *y_pos*, *z_pos*(unit: m) are the center position of the EME simulation region.|
+|`addeme;`|在当前仿真工程中添加一个 EME 求解器。|
+|`addeme(x_pos, y_pos, z_pos);`|在当前仿真工程中添加一个 EME 求解器。*x_pos*、*y_pos*、*z_pos*（单位：m）为 EME 仿真区域的中心位置。|
 
-**See also**
+**另见**
+
 [`addfdtd`](addfdtd-zh.md), [`addfde`](addfde-zh.md)

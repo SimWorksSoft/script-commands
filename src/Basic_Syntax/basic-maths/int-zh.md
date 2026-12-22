@@ -15,24 +15,27 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # int
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Converts the input to integer.
 
-**Syntax**
-|Code| Function |
+**描述**
+将输入转换为整数。
+
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = int(X);`|Converts the input to integer. If the argument is a matrix then the int operation is performed on an element-by-element basis.|
+|`out = int(X);`|将输入转换为整数。如果参数是矩阵，则逐元素执行取整操作。|
 
-**Example**
+**示例**
 ```msf
 b = 3.14159;
 b_int = int(b)
 ```
-Result :
+
+结果：
 ```msf
 b_int =
              3
 
 ```
-**See also**
+
+**另见**
 [`ceil`](ceil-zh.md), [`floor`](floor-zh.md)

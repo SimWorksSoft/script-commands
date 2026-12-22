@@ -15,25 +15,25 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # min
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns the minimum value(s) contained in the matrix.
+**描述**
+返回矩阵中包含的最小值。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = min(A);`|Returns the minimum value(s) contained in the matrix. If the input *A* is a vector, returns the smallest value of it. If the input *A* is a matrix, returns a row-vector containing the minimum values from each column of *A*.|
-|`out = min(A, B);`|Returns a matrix the same size as matrix *A*. The matrices *A* and *B* must be the same size. The output matrix *out* contains the smaller of the corresponding elements in A and B.|
+|`out = min(A);`|返回矩阵中包含的最小值。如果输入 *A* 是向量，则返回其中的最小值。如果输入 *A* 是矩阵，则返回一个包含 *A* 每一列最小值的行向量。|
+|`out = min(A, B);`|返回一个与矩阵 *A* 尺寸相同的矩阵。矩阵 *A* 和 *B* 的尺寸必须相同。输出矩阵 *out* 包含 *A* 和 *B* 中对应元素的较小值。|
 
-*Note:*  
-When matrix elements are complex the absolute value is used for comparison purposes.
+*注意：*  
+当矩阵元素为复数时，将使用绝对值进行比较。
 
-**Example**
+**示例**
 ```msf
 b = [1, 3, -1; 3, 0.5, 6]
 out = min(b)
 
 ```
-Result:
+结果：
 ```msf
 b =
              1             3            -1
@@ -42,5 +42,5 @@ out =
              1           0.5            -1
 ```
 
-**See also**
+**另见**
 [`mini`](mini-zh.md), [`max`](max-zh.md), [`maxi`](maxi-zh.md)

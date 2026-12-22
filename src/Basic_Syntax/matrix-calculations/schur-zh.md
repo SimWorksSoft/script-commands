@@ -15,18 +15,18 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # schur
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Schur decomposition.
+**描述**
+Schur 分解。
 
-The `schur` function returns t and z, such that:
+`schur` 函数返回 t 和 z，使得：
 $$A = z * t * z'$$
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`[z,t]=schur(A);`| If A is real, the t is in "Real-Schur" form. The "Real-Schur" form is block upper-triangular with 1-by-1 and 2-by-2 diagonal blocks; each 2-by-2 diagonal block has its diagonal elements equal and its off-diagonal elements of opposite sign. The eigenvalues of the 2-by-2 block: [a, b; c, a] are: a +/- sqrt(b * c). |
+|`[z,t]=schur(A);`| 如果 A 为实矩阵，则 t 为“实 Schur（Real-Schur）”形式。“实 Schur”形式是具有 1x1 和 2x2 对角块的分块上三角矩阵；每个 2x2 对角块的主对角线元素相等，非对角线元素符号相反。2x2 块 [a, b; c, a] 的特征值为：a +/- sqrt(b * c)。 |
 
-**Example**
+**示例**
 
 ```msf
 a=[1, 2, 1, 1; 1, 1, 1, 1; 11, 10, 1, 1; 10, 11, 1, 1]
@@ -35,7 +35,7 @@ a=[1, 2, 1, 1; 1, 1, 1, 1; 11, 10, 1, 1; 10, 11, 1, 1]
 
 z * t * z.'
 ```
-Result:
+结果：
 ```msf
 a =
              1             2             1             1

@@ -15,18 +15,19 @@ dateCreated: 2022-06-14T08:41:08.154Z
 # rlim
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Sets the r-axis limits, supports figure of `polar`. 
 
-**Syntax**
-|Code|Function|
+**描述**
+设置 r 轴范围，支持 `polar` 绘制的图形。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`rlim(r_lim);`| Sets the r-axis limits for the current polar figure with the specified number. The parameter *r_lim* must be a two-element vector of the form [r_min, r_max], where r_max is a numeric value greater than r_min. |
-|`rlim(fig_id, r_lim);`|Sets r-axis limits for the  polar figure designated by *fig_id* with specified number. The parameter *r_lim* must be a two-element vector of the form [r_min, r_max], where r_max is a numeric value greater than r_min.  |
-|`rlim('auto');`|Sets the r-axis limits back to the original values.|
+|`rlim(r_lim);`|使用指定数值为当前极坐标图设置 r 轴范围。参数 *r_lim* 必须为形如 `[r_min, r_max]` 的二元素向量，其中 `r_max` 为大于 `r_min` 的数值。|
+|`rlim(fig_id, r_lim);`|使用指定数值为由 *fig_id* 指定的极坐标图设置 r 轴范围。参数 *r_lim* 必须为形如 `[r_min, r_max]` 的二元素向量，其中 `r_max` 为大于 `r_min` 的数值。|
+|`rlim('auto');`|将 r 轴范围恢复为原始自动值。|
 
-**Example**
-Create a polar plot and change the r-axis limits.
+**示例**
+创建极坐标图并修改 r 轴范围。
 
 ```msf 
 phi = linspace(0, 2*pi, 500);
@@ -36,8 +37,8 @@ figure;
 polar(phi, r);
 rlim([0, 2]);
 ```
-Result:
+结果：
 ![rlim_example.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/rlim_example.png)
 
-**See also**
+**另见**
 [`thetalim`](thetalim-zh.md)

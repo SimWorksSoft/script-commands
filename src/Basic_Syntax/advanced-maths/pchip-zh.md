@@ -15,15 +15,15 @@ dateCreated: 2024-01-05T07:43:53.430Z
 # pchip
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-Calculates 1D cubic interpolation by piecewise cubic Hermite interpolating polynomial (PCHIP).
+**描述**
+使用分段三次 Hermite 插值多项式（PCHIP）计算一维三次插值。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`pchip(D, x, x1);`|Calculates 1D cubic interpolation at new coordinates *x1* based on the original data D and original coordinates *x* using the PCHIP method.|
+|`pchip(D, x, x1);`|使用 PCHIP 方法，根据原始数据 D 和原始坐标 *x*，计算新坐标 *x1* 处的一维三次插值。|
 
-**Example**
+**示例**
 ```msf
 x_old = -3:3; 
 data_old = [-1 -1 -1 0 1 1 1]; 
@@ -38,8 +38,8 @@ plot(x_new, data_new);
 legend("data_old","data_new");
 title("Piecewise Cubic Hermite Interpolating Polynomial");
 ```
-Result:
+结果：
 ![PCHIP](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/pchip_example.png)
 
-**See also**
+**另见**
 [`interp`](interp-zh.md)

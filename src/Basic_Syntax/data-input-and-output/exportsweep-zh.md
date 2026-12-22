@@ -15,22 +15,22 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # exportsweep
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`EME`](https://simworks.net/solver/EME)
-**Description**
-Exports S-matrix results from an S-matrix sweep task as Touchstone format files.
+**描述**
+将 S 矩阵扫描任务中的 S 矩阵结果导出为 Touchstone 格式文件。
 
-This function does not return any data. If a file with the same name already exists, the existing file will be overwritten.
+该函数不返回任何数据。如果同名文件已存在，则会覆盖现有文件。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`exportsweep("sweep_name", "file_name", "touchstone");`| Exports S-matrix results from the specified S-matrix sweep task to a file with specified file name in the current working directory. The "format" argument can only be "touchstone". If omitted, "touchstone" is used. |
+|`exportsweep("sweep_name", "file_name", "touchstone");`| 将指定 S 矩阵扫描任务中的 S 矩阵结果导出到当前工作目录中指定名称的文件。"format" 参数只能为 "touchstone"；若省略，则默认使用 "touchstone"。 |
 
-**Example**
+**示例**
 
 ```msf
 # Export S-matrix data to a Touchstone file called data.s8p.
 exportsweep("s-matrix sweep", "data.s8p", "touchstone");
 ```
 
-**See also**
+**另见**
 [`save`](save-zh.md), [`savedatafile`](savedatafile-zh.md), [`savematlabmatfile`](savematlabmatfile-zh.md)

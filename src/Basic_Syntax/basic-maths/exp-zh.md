@@ -15,13 +15,14 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # exp
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns the value of e (the base of natural logarithms) raised to the power of X. 
 
-**Syntax**
-|Code| Function|
+**描述**
+返回自然对数的底数 e 的 X 次幂。
+
+**语法**
+|代码| 功能|
 |:---|:---|
-|`out = exp(A);`|Returns the value of e (the base of natural logarithms) raised to the power of X. If the argument to `exp` is a matrix then an element-by-element operation is performed.|
+|`out = exp(A);`|返回自然对数的底数 e 的 X 次幂。如果 `exp` 的参数是矩阵，则逐元素执行运算。|
 
-**See also**
+**另见**
 [`frexp`](frexp-zh.md)

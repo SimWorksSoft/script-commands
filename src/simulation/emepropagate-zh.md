@@ -16,15 +16,16 @@ dateCreated: 2022-06-14T08:40:58.420Z
 
 [`EME`](https://simworks.net/solver/EME)
 
-**Description**
+**描述**
 
-Perform the propagation analysis for an Eigenmode Expansion (EME) solver and compute the S‑parameters for the entire structure. This script should be executed from the EME Analysis Window interface.
+对本征模展开（EME）求解器执行传播分析，并计算整个结构的 S 参数。该脚本应在 EME 分析窗口界面中执行。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 | :--- | :--- |
-| `emepropagate;` | Runs the propagation analysis for the EME solver. |
+| `emepropagate;` | 运行 EME 求解器的传播分析。 |
 
-**See also**
+**另见**
+
 [`run`](run-zh.md)

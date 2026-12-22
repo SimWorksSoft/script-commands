@@ -14,7 +14,7 @@ dateCreated: 2024-01-05T07:46:39.145Z
 
 # 基础数学
 
-**This section describes the elementary math functions.**
+**本节介绍基础数学函数。**
 
 - [`abs`](abs-zh.md)
 - [`angle`](angle-zh.md)

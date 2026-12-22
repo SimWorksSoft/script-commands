@@ -16,15 +16,15 @@ dateCreated: 2022-06-14T08:40:47.121Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
 
-**Description**
+**描述**
 
-Imports refractive index data into the currently selected (n,k) material structure from a `.txt` file, specified by its file path.
+从指定文件路径的 `.txt` 文件中导入折射率数据到当前选中的 (n,k) 材料结构中。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 | :--- | :--- |
-| `importnk('file_path', 'file_units', x0, y0, z0, reverse_index);` | Imports refractive index data from the specified file. `file_path`: Required. Path to the data file. `file_units`: Optional. Unit of the imported data. Valid strings: m, cm, mm, um, nm, pm, fm.  `x0`/`y0`/`z0`: Optional. Sets the position of the data origin within the global coordinate system. `reverse_index`: Optional. Set to 1 to enable _Import as Mkji instead of Mijk_ , which reverses the data reading order.  |
+| `importnk('file_path', 'file_units', x0, y0, z0, reverse_index);` | 从指定文件导入折射率数据。`file_path`：必需，数据文件路径。`file_units`：可选，导入数据的单位，有效字符串为 `m`、`cm`、`mm`、`um`、`nm`、`pm`、`fm`。`x0`/`y0`/`z0`：可选，设置数据原点在全局坐标系中的位置。`reverse_index`：可选，设为 `1` 以启用 _Import as Mkji instead of Mijk_，即反转数据读取顺序。 |
 
-**See also**
+**另见**
 [`importnk2`](importnk2-zh.md)

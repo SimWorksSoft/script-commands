@@ -15,13 +15,13 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # write
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Writes a string to the file and adds a newline.
+**描述**
+向文件写入字符串并添加换行符。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`write(filename, input_word)`|Writes *input_word* into file named *filename*.|
+|`write(filename, input_word)`|将 *input_word* 写入名为 *filename* 的文件中。|
 
-**See also**
+**另见**
 [`writem`](writem-zh.md)

@@ -15,14 +15,15 @@ dateCreated: 2024-01-05T08:20:59.367Z
 # getglobalvariable
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Gets the value of designated global variable.
 
-**Syntax**
+**描述**
+获取指定全局变量的值。
 
-|Code|Function|
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`getglobalvariable('var_name');`|Gets the value of designated global variable.|
+|`getglobalvariable('var_name');`|获取指定全局变量的值。|
 
-**See also**
+**另见**
 [`global`](global-zh.md), [`local`](local-zh.md)

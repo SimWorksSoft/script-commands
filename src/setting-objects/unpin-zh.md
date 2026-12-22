@@ -15,14 +15,15 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # unpin
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Unpins the selected object.
 
-**Syntax**
-|Code	|Function|
-|:---|:---|
-|`unpin;`|Unpins the selected object.|
-|`unpin('object_name');`|Unpins the object named "object_name".|
+**描述**
+取消固定（解锁）选中的对象。
 
-**See also**
+**语法**
+| 代码 | 功能 |
+| :--- | :--- |
+| `unpin;` | 取消固定选中的对象。 |
+| `unpin('object_name');` | 取消固定名为 `"object_name"` 的对象。 |
+
+**另见**
 [`pin`](pin-zh.md)

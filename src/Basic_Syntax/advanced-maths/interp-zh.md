@@ -15,18 +15,18 @@ dateCreated: 2024-01-05T07:43:53.430Z
 # interp
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Calculates linear interpolation.
+**描述**
+计算线性插值。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`interp(D, x, x1);`|Calculates 1D linear interpolation in new coordinates *x1* according to old data *D* and old coordinates *x*.|
-|`interp(D, x, y, x1, y1);`|Calculates 2D linear interpolation in new coordinates *x1, y1* according to old data *D* and old coordinates *x, y*. |
-|`interp(D, x, y, z, x1, y1, z1);`|Calculates 3D linear interpolation in new coordinates *x1, y1, z1* according to old data *D* and old coordinates *x, y, z*.|
-|`interp(D, x, y, z, t, x1, y1, z1, t1);`|Calculates 4D linear interpolation in new coordinates *x1, y1, z1, t1* according to old data *D* and old coordinates *x, y, z, t*.|
+|`interp(D, x, x1);`|根据原始数据 *D* 和原始坐标 *x*，计算新坐标 *x1* 处的一维线性插值。|
+|`interp(D, x, y, x1, y1);`|根据原始数据 *D* 和原始坐标 *x, y*，计算新坐标 *x1, y1* 处的二维线性插值。|
+|`interp(D, x, y, z, x1, y1, z1);`|根据原始数据 *D* 和原始坐标 *x, y, z*，计算新坐标 *x1, y1, z1* 处的三维线性插值。|
+|`interp(D, x, y, z, t, x1, y1, z1, t1);`|根据原始数据 *D* 和原始坐标 *x, y, z, t*，计算新坐标 *x1, y1, z1, t1* 处的四维线性插值。|
 
-**Example**
+**示例**
 ```msf
 
 # 2D linear interpolation
@@ -58,12 +58,12 @@ ylabel('y_new');
 title('data_new');
  
 ```
-Result:
-data(initial data):
+结果：
+原始数据（data）：
 ![interp_example_initial_data.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/interp_example_initial_data.png)
 
-new data:
+新数据（data_new）：
 ![interp_example_new_data.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/interp_example_new_data.png)
 
-**See also**
+**另见**
 [`pchip`](pchip-zh.md)

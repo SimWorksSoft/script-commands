@@ -15,21 +15,21 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getsourcepower
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Gets source power from the designated source.
+**描述**
+获取指定光源的光源功率。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`getsourcepower(lambda);`| Gets the source power used to normalize transmission calculations at the wavelength (unit: m) points designated by the vector *lambda* from all sources. |
-|`getsourcepower(lambda, 'source_name') `|Gets the source power from the source named 'source_name' used to normalize transmission calculations at the wavelength (unit: m ) points designated by the vector *lambda* .|
+|`getsourcepower(lambda);`|获取所有光源在向量 *lambda* 所指定波长（单位：m）点处用于归一化透射率计算的光源功率。|
+|`getsourcepower(lambda, 'source_name')`|获取名为 'source_name' 的光源在向量 *lambda* 所指定波长（单位：m）点处用于归一化透射率计算的光源功率。|
 
-**Example** 
-Get source power from the selected dipole source.
+**示例**
+获取选中偶极子光源的光源功率。
 
 ```msf
 p = getsourcepower([1.55e-6; 1.2e-6], 'FDTD::Dipole Source');
 
 ```
-**See also**
+**另见**
 [`getsourceintensity`](getsourceintensity-zh.md), [`getsourcenorm`](getsourcenorm-zh.md)

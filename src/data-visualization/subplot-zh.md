@@ -15,17 +15,18 @@ dateCreated: 2022-06-14T08:41:08.154Z
 # subplot
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Divides a single figure into multiple subareas and specifies the area where the graph will be drawn.
 
-**Syntax**
-|Code|Function|
+**描述**
+将单个图形窗口划分为多个子区域，并指定绘制图形的目标区域。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`subplot(m, n, index);`|Divides the current figure into an m * n grid of subplot areas, and then specifies the area to be used for drawing by the input parameter *index* . The index of subplot area starts at 1 in the first column of the first row and increases to the right. The index of the subplot area in the first column of the first row is 1, the index of the subplot area in the second column of the first row is 2, and so on. |
+|`subplot(m, n, index);`|将当前图形窗口划分为 m × n 的子图网格，然后通过输入参数 *index* 指定用于绘图的区域。子图区域的索引从第一行第一列开始（索引为 1），并向右递增。第一行第一列子图区域的索引为 1，第一行第二列子图区域的索引为 2，依此类推。|
 
-**Example**
+**示例**
 
-This example aims to display four different functions in the same figure. For each function, the subplot function is used to designate the area where the function is to be plotted, after which the function is drawn.
+本示例旨在同一个图形窗口中显示四个不同的函数。对于每个函数，先使用 `subplot` 函数指定绘制区域，然后再绘制该函数。
 
 ```msf
 x = linspace(-pi, pi, 1000);
@@ -56,9 +57,9 @@ ylabel('y');
 title('y = exp(x)');
 
 ```
-Result:
+结果：
 
 ![subplot_example_202503171.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/subplot_example_202503171.png)
 
-**See also**
+**另见**
 [`figure`](figure-zh.md), [`plot`](plot-zh.md), [`image`](image-zh.md)

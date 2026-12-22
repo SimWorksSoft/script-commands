@@ -15,14 +15,14 @@ dateCreated: 2024-01-05T07:43:53.430Z
 # fft2
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Two-dimensional Fourier Transform.
+**描述**
+二维傅里叶变换。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`f = fft2(x);`|Returns the two-dimensional Fourier transform matrix with the same dimension as the matrix *x*.|
-|`f = fft2(x, mrows, ncols)`|Returns the two-dimensional Fourier transform matrix with designated dimension ( *mrows, ncols* ).|
+|`f = fft2(x);`|返回与矩阵 *x* 维度相同的二维傅里叶变换矩阵。|
+|`f = fft2(x, mrows, ncols)`|返回具有指定维度（*mrows, ncols*）的二维傅里叶变换矩阵。|
 
-**See also**
+**另见**
 [`fft`](fft-zh.md)

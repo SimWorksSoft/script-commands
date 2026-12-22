@@ -15,18 +15,18 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # loadproject
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Loads a project file according to the file path.
+**描述**
+根据文件路径加载工程文件。
 
-**Syntax**
-|Code | Function |
+**语法**
+|代码 | 功能 |
 |:---|:---|
-|`loadproject('file_path');`|Loads a project file according to the *'file_path'*.|
+|`loadproject('file_path');`|根据 *'file_path'* 加载工程文件。|
 
-**Example**
+**示例**
 ```msf
 loadproject('F:\projects\new_project.mpps');
 ```
 
-**See also**
+**另见**
 [`saveproject`](saveproject-zh.md)

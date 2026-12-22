@@ -15,16 +15,20 @@ dateCreated: 2022-06-14T08:40:58.420Z
 # run
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Runs the current simulation.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+运行当前仿真。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`run;`|Runs the current simulation.|
+|`run;`|运行当前仿真。|
 
-**Example**
-Suppose in FDTD simulation environment, run the current project and get its simulation status.
+**示例**
+
+假设在 FDTD 仿真环境中，运行当前工程并获取其仿真状态。
 
 ```msf
 run;
@@ -37,5 +41,6 @@ getdata('FDTD','simulation status')  #returns 0/1/2/3/4/5, and the meanings are 
 # 5: abnormal exit
 ```
 
-**See also**
+**另见**
+
 [`runjobs`](runjobs-zh.md), [`runanalysis`](runanalysis-zh.md)

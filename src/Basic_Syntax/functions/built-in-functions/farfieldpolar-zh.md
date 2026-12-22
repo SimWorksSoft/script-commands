@@ -16,20 +16,20 @@ dateCreated: 2022-12-27T07:25:22.150Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
 
-**Description**
+**描述**
 
-Returns far fields in a spherical coordinate system that is decomposed into plane wave spectrum (or Fourier series) in 2D or 3D simulation. For 3D simulation, it returns $E_r, E_{\theta}, E_{\phi}$. For 2D simulation, it returns $E_r, E_{\theta}, E_z$.
+返回二维或三维仿真中分解为平面波谱（或傅里叶级数）的球坐标系远场。对于三维仿真，返回 $E_r, E_{\theta}, E_{\phi}$；对于二维仿真，返回 $E_r, E_{\theta}, E_z$。
 
-**Syntax**
+**语法**
 
-|Code|Function|
+|代码|功能|
 |:---|:---|
-|`[Er, Eth, Ephi] = farfieldpolar(myname, lambda_i, index, k_num1, k_num2);`|Projecting the given FDFP monitor to the far field, where `index` specifies the refractive index at the location of the FDFP monitor. Returns the far field projection including three electric field components $E_r, E_{\theta}, E_{\phi}$ in spherical coordinate system, which can be used in 3D simulation. This returns an $N \times M$ matrix if 1 wavelength point is projected, or a $N \times M \times P$ matrix if more than 1 wavelength point is projected, where $N$ and $M$ correspond to the resolution of the projection (k_num1, and k_num2), and $P$ corresponds to the number of frequency points projected.|
-|`[Er, Eth, Ez] = farfieldpolar(myname, lambda_i, index, k_num1);`|Projecting the given FDFP monitor to the far field, where `index` specifies the refractive index at the location of the FDFP monitor. Returns the far field projection including three electric field components $E_r, E_{\theta}, E_z$ in spherical coordinate system, which can be used in 2D simulation. The result is an $N \times M$ matrix where the first dimension is the resolution of the far field projection, and the second dimension is the number of wavelength points projected.|
+|`[Er, Eth, Ephi] = farfieldpolar(myname, lambda_i, index, k_num1, k_num2);`|将指定的 FDFP 监视器投影到远场，其中 `index` 指定 FDFP 监视器位置处的折射率。返回球坐标系下的远场投影，包含三个电场分量 $E_r, E_{\theta}, E_{\phi}$，适用于三维仿真。若投影 1 个波长点，返回 $N \times M$ 矩阵；若投影多于 1 个波长点，返回 $N \times M \times P$ 矩阵，其中 $N$ 和 $M$ 对应投影分辨率（`k_num1` 和 `k_num2`），$P$ 对应投影的频率点数。|
+|`[Er, Eth, Ez] = farfieldpolar(myname, lambda_i, index, k_num1);`|将指定的 FDFP 监视器投影到远场，其中 `index` 指定 FDFP 监视器位置处的折射率。返回球坐标系下的远场投影，包含三个电场分量 $E_r, E_{\theta}, E_z$，适用于二维仿真。结果为 $N \times M$ 矩阵，第一维为远场投影分辨率，第二维为投影的波长点数。|
 
-**Example**
+**示例**
 
-This example demonstrates how to calculate the far field of a specified monitor.
+本示例演示如何计算指定监视器的远场。
 
 ```msf
 # 3D simulation
@@ -48,17 +48,18 @@ image(ux, uy, abs(Eth));
 figure;
 image(ux, uy, abs(Ephi));
 ```
-abs(Er):
+abs(Er)：
 
 ![Er](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/farfield_farfieldpolar_Er.png)
 
-abs(Eth):
+abs(Eth)：
 
 ![Eth](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/farfield_farfieldpolar_Eth.png)
 
-abs(Ephi):
+abs(Ephi)：
 
 ![Ephi](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/farfield_farfieldpolar_Ephi.png)
 
-**See also**
+**另见**
+
 [`farfieldas`](farfieldas-zh.md)

@@ -15,18 +15,18 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # getsweep
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Gets a property from a parameter sweep, optimization, or S-matrix sweep.
+**描述**
+从参数扫描、优化或 S 矩阵扫描中获取属性。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`getsweep('name')`|Lists the readable properties of 'name'.|
-|`out = getsweep('name', 'property_name');`|Returns one top-level property.|
-|`out = getsweep('name', 'parameter_or_result_name');`|Returns a struct of that row, including Name, Parameters, and Type.|
-|`out = getsweep('name', 'parameter_or_result_name', 'field');`|Returns one field of that row.|
+|`getsweep('name')`|列出 'name' 的可读属性。|
+|`out = getsweep('name', 'property_name');`|返回一个顶层属性。|
+|`out = getsweep('name', 'parameter_or_result_name');`|返回该行的结构体，包括 Name、Parameters 和 Type。|
+|`out = getsweep('name', 'parameter_or_result_name', 'field');`|返回该行的某一个字段。|
 
-**Example**
+**示例**
 ```msf
 getsweep('width_sweep');
 n = getsweep('width_sweep', 'number of points');
@@ -34,5 +34,5 @@ s = getsweep('width_sweep', 'width');            # struct of the parameter named
 a = getsweep('width_sweep', 'width', 'Start');
 ```
 
-**See also**
+**另见**
 [`setsweep`](setsweep-zh.md), [`getsweepoptdata`](../getting-data/getsweepoptdata-zh.md)

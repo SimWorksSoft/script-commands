@@ -15,14 +15,14 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # triu
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns the upper triangular part of A.
+**描述**
+返回矩阵 A 的上三角部分。
 
-**Syntax**
-|Code|Fucntion|
+**语法**
+|代码|功能|
 |:---|:---|
-|` out = triu( A );`|Returns the upper triangular part of A.|
-|`out = triu(x; k);`| Returns the elements on and above the k-th diagonal of A.  K = 0: main diagonal; K > 0: above the main diag; K < 0: below the main diag.|
+|` out = triu( A );`|返回矩阵 A 的上三角部分。|
+|`out = triu(x; k);`|返回矩阵 A 第 k 条对角线及其上方的元素。K = 0：主对角线；K > 0：主对角线上方；K < 0：主对角线下方。|
 
-**See also**
+**另见**
 [`tril`](tril-zh.md)

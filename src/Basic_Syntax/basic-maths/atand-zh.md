@@ -15,15 +15,16 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # atand
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Computes the arc-tangent, the output argument's unit is degree.
 
-The trigonometric functions use the C language math library functions, so details about the ranges and error conditions can be found by examining the appropriate manual pages on your system.
+**描述**
+计算反正切值，输出结果的单位为度。
 
-**Syntax**
-|Code| Function|
+所有三角函数均调用 C 语言数学库函数，因此关于取值范围和错误条件的详细信息，请查阅系统对应的手册页。
+
+**语法**
+|代码| 功能|
 |:---|:---|
-|`out = atand( A );`|Computes the arc-tangent, the output argument's unit is degree.|
+|`out = atand( A );`|计算反正切值，输出结果的单位为度。|
 
-**See also**
+**另见**
 [`atan2d`](atan2d-zh.md)

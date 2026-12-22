@@ -15,26 +15,27 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # abs
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Computes the absolute value of real number or the modulus of complex number.
 
-**Syntax**
-|Code|Function|
+**描述**
+计算实数的绝对值或复数的模。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`m = abs(num);`|Computes the absolute value of real number or the modulus of complex number.|
+|`m = abs(num);`|计算实数的绝对值或复数的模。|
 
-**Example**
+**示例**
 ```msf
 z = 3 + 4i;
 
 m = abs(z)
 ```
 
-Result:
+结果：
 ```msf
 m =
              5
 ```
 
-**See also**
+**另见**
 [`real`](real-zh.md)

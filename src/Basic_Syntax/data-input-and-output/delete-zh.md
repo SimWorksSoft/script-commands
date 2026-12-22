@@ -15,22 +15,22 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # delete
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Deletes the selected objects.
+**描述**
+删除选中的对象。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`delete;`| Deletes the selected objects.|
-|`delete('object_name');`| Deletes the object named *'object_name'*.|
+|`delete;`| 删除选中的对象。|
+|`delete('object_name');`| 删除名为 *'object_name'* 的对象。|
 
-**Example**
+**示例**
 
-Delete the index monitor named "new_index_monitor" of FDTD Solver.
+删除 FDTD 求解器中名为 "new_index_monitor" 的折射率监视器。
 
 ```msf
 delete('FDTD::new_index_monitor');
 ```
 
-**See also**
+**另见**
 [`clear`](clear-zh.md)

@@ -15,16 +15,18 @@ dateCreated: 2022-06-14T08:40:58.420Z
 # addrcwa
 
 [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
 
-Adds an RCWA solver into the current simulation project.
+**描述**
 
-**Syntax**
+在当前仿真工程中添加一个 RCWA 求解器。
 
-|Code|Function|
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`addrcwa;`|Adds an RCWA solver into the current simulation project.|
-|`addrcwa(x_pos, y_pos, z_pos);`|Adds an RCWA solver into the current simulation project. The *x_pos*, *y_pos*, *z_pos*(unit: m) are the center position of the RCWA simulation region.|
+|`addrcwa;`|在当前仿真工程中添加一个 RCWA 求解器。|
+|`addrcwa(x_pos, y_pos, z_pos);`|在当前仿真工程中添加一个 RCWA 求解器。*x_pos*、*y_pos*、*z_pos*（单位：m）为 RCWA 仿真区域的中心位置。|
 
-**See also**
+**另见**
+
 [`addfdtd`](addfdtd-zh.md), [`addfde`](addfde-zh.md)

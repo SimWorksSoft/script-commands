@@ -15,13 +15,13 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # clc
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Clears script console.
+**描述**
+清空脚本控制台。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`clc;`|Clears all input and output from the script console. |
+|`clc;`|清空脚本控制台中的所有输入和输出。 |
 
-**See also**
+**另见**
 [`clear`](clear-zh.md)

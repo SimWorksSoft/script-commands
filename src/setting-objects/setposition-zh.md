@@ -15,20 +15,21 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # setposition
 
 [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Sets the horizontal and vertical positions of the specified element.
 
-**Syntax**
-|Code|Function|
-|:---|:---|
-|`setposition("element", x_pos, y_pos);`|Sets the position of the element named *element* to *x_pos* and *y_pos*(unit: m).|
+**描述**
+设置指定元件的水平和垂直位置。
 
-**Example**
-Set the position of an element named "coupler_1" to *x* = 2 μm and *y* = 4 μm.
+**语法**
+| 代码 | 功能 |
+| :--- | :--- |
+| `setposition("element", x_pos, y_pos);` | 将名为 *element* 的元件位置设置为 *x_pos* 和 *y_pos*（单位：m）。 |
+
+**示例**
+将名为 `"coupler_1"` 的元件位置设置为 *x* = 2 μm、*y* = 4 μm。
 
 ```msf
 setposition("coupler_1", 2e-6, 4e-6);  # unit: m
 ```
 
-**See also**
+**另见**
 [`set`](set-zh.md), [`setexpression`](setexpression-zh.md)

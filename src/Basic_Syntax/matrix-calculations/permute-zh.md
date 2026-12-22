@@ -15,19 +15,19 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # permute
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Rearranges dimensions of N-D array.
+**描述**
+重新排列 N 维数组的维度。
 
-This function can rearrange dimensions of a matrix according to the specified order, which can be seen as the generalization of transposition. All the elements of the input *Order* must be unique, real, positive, integer values. 
-If the input *Order* is [k, m, n, ... ], the size of the output matrix *B* will be k * m * n * ... .
-And the ith dimension of the output matrix *B* is the Order(i)th dimension of the input matrix *A* .
+此函数可按指定顺序重新排列矩阵的维度，可视为转置操作的推广。输入 *Order* 中的所有元素必须是互不相同的实正整数。
+如果输入 *Order* 为 [k, m, n, ... ]，则输出矩阵 *B* 的尺寸将为 k * m * n * ... 。
+并且输出矩阵 *B* 的第 i 维对应输入矩阵 *A* 的第 Order(i) 维。
 
-**Syntax**
-|Code|Fucntion|
+**语法**
+|代码|功能|
 |:---|:---|
-|` B = permute(A, order);`|Rearranges dimensions of N-D array.|
+|` B = permute(A, order);`|重新排列 N 维数组的维度。|
 
-**Example**
+**示例**
 ```msf
 # create matrix A
 A = [1, 2, 3;...
@@ -40,7 +40,7 @@ Order = [2, 1];
 B =  permute(A, Order)    
 ```
 
-Result:
+结果：
 ```msf
 A =
              1             2             3

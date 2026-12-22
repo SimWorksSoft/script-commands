@@ -15,16 +15,17 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addemeindex
 
 [`EME`](https://simworks.net/solver/EME)
-**Description**
 
-Adds an index monitor to the simulation environment.
+**描述**
 
-**Syntax**
+向仿真环境中添加一个折射率监视器。
 
-|Code|Function|
+**语法**
+
+|代码|功能|
 |:---|:---|
-| `addemeindex;` | Adds an index monitor to the simulation environment. |
-| `addemeindex(x_pos, y_pos, z_pos);`| Adds an index monitor with designated center position *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment. |
+| `addemeindex;` | 向仿真环境中添加一个折射率监视器。 |
+| `addemeindex(x_pos, y_pos, z_pos);` | 向仿真环境中添加一个具有指定中心位置 *x_pos*、*y_pos*、*z_pos*（单位：m）的折射率监视器。 |
 
-**See also**
+**另见**
 [`addindexmonitor`](addindexmonitor-zh.md)

@@ -15,13 +15,13 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # changeworkpath
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Changes the current work path to the designated path.
+**描述**
+将当前工作路径更改为指定路径。
 
-**Synatx**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`changeworkpath('new_work_path');`|Changes the current work path to the designated path.|
+|`changeworkpath('new_work_path');`|将当前工作路径更改为指定路径。|
 
-**See also**
+**另见**
 [`getworkpath`](../../getting-data/getworkpath-zh.md)

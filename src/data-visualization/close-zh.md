@@ -15,22 +15,23 @@ dateCreated: 2022-06-14T08:41:08.154Z
 # close
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Closes the specified figure window.
 
-**Syntax**
-|Code| Function |
+**描述**
+关闭指定的图形窗口。
+
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`close;`|Closes the current figure window.|
-|`close(id);`|Closes the figure window designated by *id* .|
+|`close;`|关闭当前图形窗口。|
+|`close(id);`|关闭由 *id* 指定的图形窗口。|
 
-**Example**
+**示例**
 
 ```msf
 figure;
-plot(rand(1, 3));
+plot(rand(1,3));
 close; # close current figure window
 ```
 
-**See also**
+**另见**
 [`closeall`](closeall-zh.md)

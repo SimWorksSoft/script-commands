@@ -15,21 +15,27 @@ dateCreated: 2022-06-14T08:40:58.420Z
 # solvemode
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE)
-**Description**
-Solves modes using the selected mode source, port, FDE solver or FDFP monitor whose mode expansion option has been enabled.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+使用所选的模式光源、端口、FDE 求解器或已启用模式展开选项的 FDFP 监视器求解模式。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`solvemode;`|Solves modes using the selected mode source, port, FDE solver or FDFP monitor whose mode expansion option has been enabled. |
-|`solvemode('object_name');`|Solves modes using the mode source, port, or FDFP monitor named *'object_name'*. |
-|`solvemode('parent_name::object_name');`|Solves modes using the mode source, port, FDFP monitor named *'object_name'* in group, analysis group, port group or solver named *parent_name*. |
+|`solvemode;`|使用所选的模式光源、端口、FDE 求解器或已启用模式展开选项的 FDFP 监视器求解模式。|
+|`solvemode('object_name');`|使用名为 *'object_name'* 的模式光源、端口或 FDFP 监视器求解模式。|
+|`solvemode('parent_name::object_name');`|使用位于名为 *parent_name* 的组、分析组、端口组或求解器中名为 *'object_name'* 的模式光源、端口或 FDFP 监视器求解模式。|
 
-**Example**
-Solve modes using mode source named *'Mode Source'* in FDTD.
+**示例**
+
+使用 FDTD 中名为 *'Mode Source'* 的模式光源求解模式。
 ```msf
 solvemode('FDTD::Mode Source');
 
 ```
-**See also**
+
+**另见**
+
 [`run`](run-zh.md)

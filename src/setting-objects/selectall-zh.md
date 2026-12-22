@@ -15,13 +15,14 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # selectall
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Selects all the objects in the simulation environment.
 
-**Syntax**
-|Code	|Function|
-|:---|:---|
-|`selectall;`|Selects all the objects in the simulation environment.|
+**描述**
+选中仿真环境中的所有对象。
 
-**See also**
+**语法**
+| 代码 | 功能 |
+| :--- | :--- |
+| `selectall;` | 选中仿真环境中的所有对象。 |
+
+**另见**
 [`select`](select-zh.md), [`selectpartial`](selectpartial-zh.md)

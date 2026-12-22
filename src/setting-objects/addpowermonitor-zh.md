@@ -15,14 +15,14 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addpowermonitor
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Adds a frequency-domain field and power monitor to the simulation environment.
+**描述**
+向仿真环境中添加一个频域场和功率监视器。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`addpowermonitor;`|Adds a frequency-domain field and power monitor to the simulation environment.|
-|`addpowermonitor(x_pos, y_pos, z_pos);`|Adds a frequency-domain field and power monitor with designated center position *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment.|
+|`addpowermonitor;`|向仿真环境中添加一个频域场和功率监视器。|
+|`addpowermonitor(x_pos, y_pos, z_pos);`|向仿真环境中添加一个指定中心位置为 *x_pos*、*y_pos*、*z_pos*（单位：m）的频域场和功率监视器。|
 
-**See also**
+**另见**
 [`addfieldmonitor`](addfieldmonitor-zh.md), [`addtimemonitor`](addtimemonitor-zh.md), [`addindexmonitor`](addindexmonitor-zh.md)

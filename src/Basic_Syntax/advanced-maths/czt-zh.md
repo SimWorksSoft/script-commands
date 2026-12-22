@@ -15,16 +15,16 @@ dateCreated: 2024-01-05T07:43:53.430Z
 # czt
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-Computes the 1D or 2D chirped z-transform ( or inverse chirped z-transform ) for the defined signal.
+**描述**
+计算指定信号的一维或二维线性调频 Z 变换（或逆线性调频 Z 变换）。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`z = czt(signal, pos, pos_trans, type );` |If *type* is 1, computes the 1D chirped z-transform of the defined signal *signal* . The input signal *signal* is a function of the independent variable *pos* ( usually time ) and *pos_trans* is the transform domain positions ( usually angular frequency in frequency domain ). If  *type* is not 1, iczt ( inverse chirped z-transform ) will be operated.|
-|`z = czt(signal, xpos, ypos, xpos_trans, ypos_trans, type);` |If *type* is 1, computes the 2D chirped z-transform of the defined signal *signal* . The input signal *signal* is a function of the independent variables *xpos* and *ypos*. And *xpos_trans*, *ypos_trans* are the transform domain positions. If  *type* is not 1, iczt ( inverse chirped z-transform ) will be operated.|
+|`z = czt(signal, pos, pos_trans, type );` |若 *type* 为 1，则计算指定信号 *signal* 的一维线性调频 Z 变换。输入信号 *signal* 是自变量 *pos*（通常为时间）的函数，*pos_trans* 是变换域位置（通常为频域中的角频率）。若 *type* 不为 1，则执行逆线性调频 Z 变换（iczt）。|
+|`z = czt(signal, xpos, ypos, xpos_trans, ypos_trans, type);` |若 *type* 为 1，则计算指定信号 *signal* 的二维线性调频 Z 变换。输入信号 *signal* 是自变量 *xpos* 和 *ypos* 的函数，*xpos_trans*、*ypos_trans* 是变换域位置。若 *type* 不为 1，则执行逆线性调频 Z 变换（iczt）。|
 
-**Example**
+**示例**
 
 ```msf
 clear;
@@ -53,8 +53,8 @@ xlabel('f (Hz)');
 ylabel('abs(x_f)');
 title('amplitude spectrum');
 ```
-Result(amplitude spectrum):
+结果（幅度谱）：
 ![](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/czt_example_new.png)
 
-**See also**
+**另见**
 [`fft`](fft-zh.md)

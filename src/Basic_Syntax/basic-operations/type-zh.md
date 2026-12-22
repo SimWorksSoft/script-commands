@@ -15,16 +15,16 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # type
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns the type of an object.
+**描述**
+返回对象的类型。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`out = type ( A )`|Returns a string that describes the type of element contained in object A. The valid types for an object vary according to the class of the object. For example, the valid types of a matrix can be *real, complex* , and *string* which are determined by the elements it contains. If the input object is a struct having a field named *type* , then the `type` function will report the contents of that member.|
-|`A.type`|The type of elements contained in object can also be determined by using the type member reference. |
+|`out = type ( A )`|返回一个字符串，用于描述对象 A 中所含元素的类型。对象的有效类型取决于该对象的类别。例如，矩阵的有效类型可以是 *real*、*complex* 和 *string*，具体由其包含的元素决定。如果输入对象是包含名为 *type* 字段的结构体，则 `type` 函数将返回该成员的内容。|
+|`A.type`|也可以通过使用 `type` 成员引用来确定对象中所含元素的类型。|
 
-**Example**
+**示例**
 ```msf
 mat_real = [1, 2, 3];
 mat_complex = [1+2i, 3+4i];
@@ -38,7 +38,7 @@ st.type
 
 ```
 
-Result:
+结果：
 ```msf
 val =
 real  
@@ -48,5 +48,5 @@ val =
 This is the type information.   
 ```
 
-**See also**
+**另见**
 [`class`](class-zh.md), [`show`](show-zh.md)

@@ -15,22 +15,22 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getsourcenorm
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Gets normalized spectrum from the selected source.
+**描述**
+获取选中光源的归一化光谱。
 
-**Syntax**
-|Code	|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`getsourcenorm(lambda); `|Gets normalization spectrum at the wavelength (unit: m) points designated by the vector *lambda*. |
-|`getsourcenorm(lambda, 'source_name');`|Gets normalization spectrum at the wavelength (unit: m) points designated by the vector *lambda* , using the source named 'source_name'. |
+|`getsourcenorm(lambda);`|获取向量 *lambda* 所指定波长（单位：m）点处的归一化光谱。|
+|`getsourcenorm(lambda, 'source_name');`|使用名为 'source_name' 的光源，获取向量 *lambda* 所指定波长（单位：m）点处的归一化光谱。|
 
-**Example**
-Gets normalized spectrum using the plane source named 'Plane Source' in FDTD.
+**示例**
+使用 FDTD 中名为 'Plane Source' 的平面光源获取归一化光谱。
 
 ```msf
 lambda = linspace(1.55, 1.65, 50);
 source_norm = getsourcenorm(lambda.*1e-6, 'FDTD::Plane Source');
 
 ```
-**See also**
+**另见**
 [`getsourcepower`](getsourcepower-zh.md), [`getsourceintensity`](getsourceintensity-zh.md)

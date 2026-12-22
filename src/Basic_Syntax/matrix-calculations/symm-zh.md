@@ -15,15 +15,15 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # symm
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-`symm(A)` is the symmetric (Hermitian) part of A, (A+A')/2. It is the nearest symmetric  (Hermitian) matrix to A in both the 2- and the Frobenius norms.
+**描述**
+`symm(A)` 返回矩阵 A 的对称（Hermitian）部分，即 (A+A')/2。在 2-范数和 Frobenius 范数意义下，它是与 A 最接近的对称（Hermitian）矩阵。
 
-**Syntax**
-|Code|Fucntion|
+**语法**
+|代码|功能|
 |:---|:---|
-|`ret = symm ( A )`|Returns the symmetric part of a matrix.|
+|`ret = symm ( A )`|返回矩阵的对称部分。|
 
-**Example**
+**示例**
 ```msf
 A = [1 + 2i, 2 + 5i;...
      3 + 7i, 4 + 1i ]
@@ -34,7 +34,7 @@ A_symm = symm(A)
 D = A_symm - conj(A_symm.') # or D = A_symm - A_symm'
 ```
 
-Result:
+结果：
 ```msf
 A =
               1 +           2i              2 +           5i

@@ -15,14 +15,14 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # tril
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns the lower triangular part of A.
+**描述**
+返回矩阵 A 的下三角部分。
 
-**Syntax**
-|Code|Fucntion|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = tril( A );`|Returns the lower triangular part of *A*.|
-|`out = tril( A, K );`|Returns the elements on and below the K-th diagonal of *A*. K = 0: main diagonal; K > 0: above the main diag; K < 0: below the main diag.|
+|`out = tril( A );`|返回矩阵 *A* 的下三角部分。|
+|`out = tril( A, K );`|返回矩阵 *A* 第 K 条对角线及其下方的元素。K = 0：主对角线；K > 0：主对角线上方；K < 0：主对角线下方。|
 
-**See also**
+**另见**
 [`triu`](triu-zh.md)

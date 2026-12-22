@@ -15,21 +15,22 @@ dateCreated: 2022-06-14T08:41:08.154Z
 # legend
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Adds a legend to a line plot.
 
-**Syntax**
-|Code| Description|
+**描述**
+为折线图添加图例。
+
+**语法**
+|代码| 描述|
 |:---|:---|
-|`legend('legend1', 'legend2', ...,  'legendn' ); ` | Sets the legend labels for each line, each parameter is string.|
-|`legend(legend_array);`|Sets the legend using a cell array or a character matrix.|
+|`legend('legend1', 'legend2', ...,  'legendn' ); ` |为每条曲线设置图例标签，每个参数均为字符串。|
+|`legend(legend_array);`|使用元胞数组或字符矩阵设置图例。|
 
-**Example**
-Plot three different functions and add legend for them.
+**示例**
+绘制三个不同的函数并为其添加图例。
 
 ```msf
 # prepare data
-x = linspace(0, 2*pi);
+x = linspace(0,2*pi);
 y1 = cos(x);
 y2 = sin(2*x);
 y3 = log(1+x);
@@ -45,10 +46,10 @@ xlabel('x');
 ylabel('y');
 legend('cos(x)', '1+sin(2x)', 'log(1+x)');
 ```
-Result:
+结果：
 ![](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/legend_example_three_function.png)
 
-Use cell to set legend.
+使用元胞数组设置图例。
 ```msf
 # prepare data
 x = linspace(0, 2*pi);
@@ -57,7 +58,7 @@ y2 = sin(2*x);
 y3 = log(1+x); #log is the natural logarithm function.
 
 # cell to set legend
-legend_cell={'cos(x)', '1+sin(2x)', 'log(1+x)'};
+legend_cell={'cos(x)','1+sin(2x)','log(1+x)'};
 
 # plot 
 figure;
@@ -71,8 +72,8 @@ ylabel('y');
 legend(legend_cell);
 
 ```
-Result:
+结果：
 ![legend_example.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/legend_example_using_cell.png)
 
-**See also**
+**另见**
 [`xlabel`](xlabel-zh.md), [`ylabel`](ylabel-zh.md)

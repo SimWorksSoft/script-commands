@@ -15,21 +15,21 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # linspace
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Generates a linearly spaced vector.
+**描述**
+生成线性等间距向量。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`ret = linspace ( s1 , s2 );`|Generates a vector containing 100 equally spaced points between *s1* and *s2* .|
-|`ret = linspace ( s1, s2, n);`|Generates a vector containing  *n* equally spaced points between *s1* and *s2* .|
+|`ret = linspace ( s1 , s2 );`|生成一个在 *s1* 和 *s2* 之间包含 100 个等间距点的向量。|
+|`ret = linspace ( s1, s2, n);`|生成一个在 *s1* 和 *s2* 之间包含 *n* 个等间距点的向量。|
 
-**Example**
-Generates a vector containing  600 equally spaced points between $\pi$ and $2\pi$ .
+**示例**
+生成一个在 $\pi$ 和 $2\pi$ 之间包含 600 个等间距点的向量。
 
 ```msf
 L = linspace(pi, 2*pi, 600);
 ```
 
-**See also**
+**另见**
 [`logspace`](logspace-zh.md)

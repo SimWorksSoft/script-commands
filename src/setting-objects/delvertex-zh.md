@@ -15,17 +15,17 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # delvertex
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Deletes the specified vertex of the selected polygon structure.
+**描述**
+删除所选多边形结构的指定顶点。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`delvertex(ver_order_num);`|Deletes the *(ver_order_num + 1)* th vertex of the selected polygon structure.|
-|`delvertex(ver_order_num, k);`|Deletes the *(ver_order_num + 1)* th vertex of the *k* th selected polygon structure. The objects are ordered by their location in the object tree. The uppermost selected object is given the index 1, and the index numbers increase as you go down the tree. |
+|`delvertex(ver_order_num);`|删除所选多边形结构的第 *(ver_order_num + 1)* 个顶点。|
+|`delvertex(ver_order_num, k);`|删除第 *k* 个所选多边形结构的第 *(ver_order_num + 1)* 个顶点。对象按其在对象树中的位置排序：最上方的所选对象索引为 1，沿对象树向下索引依次递增。|
 
-**Example**
-Convert a rectangle structure to a triangle structure by deleting its vertex.
+**示例**
+通过删除顶点将矩形结构转换为三角形结构。
 
 ```msf
 switchtoZXview;
@@ -41,5 +41,5 @@ select('NewTriangle');
 delvertex(VertexNum - 1); # delete the vertex whose order number is 4
 ```
 
-**See also**
+**另见**
 [`addvertex`](addvertex-zh.md)

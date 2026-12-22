@@ -15,16 +15,19 @@ dateCreated: 2022-12-27T07:25:22.150Z
 # gratingvector
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-Returns the relative strength of all physical grating orders where vector field information is returned in Cartesian coordinates. This is useful when studying the polarization effects. The data is normalized such that the sum of $|Ex|^2+|Ey|^2+|Ez|^2$ over all grating orders equals 1. 
 
-**Syntax**
-|Code|Function|
+返回所有物理光栅衍射级的相对强度，并以直角坐标系返回矢量场信息。这在研究偏振效应时非常有用。数据已归一化，使得所有光栅衍射级上 $|Ex|^2+|Ey|^2+|Ez|^2$ 的总和等于 1。
+
+**语法**
+
+|代码|功能|
 |:----------------------------------:|:----------------------------------:|
-|`[Ex,Ey,Ez]=gratingvector(myname,K,f_ind,index);`|Returns the strength of all physical grating orders from FDFP monitor named "myname". Output is in Cartesian coordinates.|
+|`[Ex,Ey,Ez]=gratingvector(myname,K,f_ind,index);`|返回名为 "myname" 的 FDFP 监视器中所有物理光栅衍射级的强度，输出采用直角坐标系。|
 
-The meanings of the parameters in the above tabulation are same as grating function.
+上表中各参数的含义与 `grating` 函数相同。
 
-**Example**
+**示例**
+
 ```msf
 mname = "FDTD::trans";
 K = [0,0,0];
@@ -35,7 +38,7 @@ abs(Ex).^2+abs(Ey).^2+abs(Ez).^2 # gratingvector gives the same result as the gr
                                  # when we calculate |Ex|^2+|Ey|^2+ |Ez|^2.
 ```
 
-Result:
+结果：
 
 ```msf
 Ex =
@@ -71,5 +74,7 @@ val =
    0.401272904
   0.0369457731
 ```
-**See also**
+
+**另见**
+
 [`grating`](grating-zh.md), [`gratingpolar`](gratingpolar-zh.md), [`gratingorder`](gratingorder-zh.md), [`gratingu`](gratingu-zh.md), [`gratingperiod`](gratingperiod-zh.md), [`gratingordercount`](gratingordercount-zh.md)

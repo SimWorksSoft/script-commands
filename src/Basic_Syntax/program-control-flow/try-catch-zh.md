@@ -15,26 +15,26 @@ dateCreated: 2022-12-13T07:15:13.580Z
 # try, catch
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
+**描述**
 
-The `try` and `catch` statements form a control flow construct for error handling.
+`try` 和 `catch` 语句构成用于错误处理的控制流结构。
 
-The `try` statement defines a block of code that is tested for errors during execution. If an error is detected while executing commands within the `try` block, the `try` statement is immediately exited.
+`try` 语句定义了一个在执行期间用于检测错误的代码块。如果在执行 `try` 块中的命令时检测到错误，则会立即退出 `try` 语句。
 
-The `catch` statement defines a block of code to be executed when an error occurs. It is optional. If a `catch` block is present, the program automatically executes the commands in it when an error occurs.
+`catch` 语句定义了在发生错误时要执行的代码块。该语句是可选的。如果存在 `catch` 块，当发生错误时，程序会自动执行其中的命令。
 
-Both syntax forms support nesting of `try` and `catch`. 
+两种语法形式均支持 `try` 和 `catch` 的嵌套。
 
-**Syntax**
+**语法**
 
-|Code| Function |
+|代码| 功能 |
 |:---|:---|
-|`try`|Executes commands in the `try` block and checks errors.|
-|`catch`|Catches the error messages from `try` block and processes error messages according to the `catch` block.|
+|`try`|执行 `try` 块中的命令并检查错误。|
+|`catch`|捕获来自 `try` 块的错误信息，并根据 `catch` 块中的代码进行处理。|
 
-1. Execute the code block following `try`. If an error occurs, the `try` statement continues in one of two ways, and finally ends with `end`:
-- No `catch` statement: exit the `try` statement and continue executing the script after `end`.
-- A `catch` statement exists: when an error occurs, store the error message in the variable after `catch` (e.g., `error_message`), then execute the subsequent code block of `catch` (if any); if none, directly continue executing the script after `end`.
+1. 执行 `try` 后的代码块。如果发生错误，`try` 语句按以下两种方式之一继续执行，并最终以 `end` 结束：
+- 无 `catch` 语句：退出 `try` 语句，继续执行 `end` 之后的脚本。
+- 存在 `catch` 语句：当发生错误时，将错误信息存储到 `catch` 后的变量（例如 `error_message`）中，然后执行 `catch` 的后续代码块（如有）；若无后续代码块，则直接继续执行 `end` 之后的脚本。
 
 ```msf
 try
@@ -50,9 +50,9 @@ catch error_message
 end
 ```
 
-2. Execute the code block inside `{}` following `try`. If an error occurs, one of two cases applies:
-- No `catch` statement: exit the `try` block and continue executing the script after the closing `}`.
-- A `catch` statement exists: when an error occurs, store the error message in the variable inside the parentheses after `catch` (e.g., `error_message`), then continue executing the subsequent script.
+2. 执行 `try` 后 `{}` 内的代码块。如果发生错误，按以下两种情况之一处理：
+- 无 `catch` 语句：退出 `try` 块，继续执行右花括号 `}` 之后的脚本。
+- 存在 `catch` 语句：当发生错误时，将错误信息存储到 `catch` 后括号内的变量（例如 `error_message`）中，然后继续执行后续脚本。
 
 ```msf
 try{
@@ -67,9 +67,9 @@ catch(error_message)
 commands_2;
 ```
 
-**Example**  
+**示例**  
 
-Example 1:
+示例 1：
 
 ```msf
 try
@@ -88,14 +88,14 @@ err
 D = 4;
 ```
 
-Result:
+结果：
 
 ```msf
 err = 
 'a' is undefined function or variable
 ```
 
-Example 2:
+示例 2：
 
 ```msf
 try
@@ -120,12 +120,12 @@ try{
     }
 ```
 
-Result:
+结果：
 
 ```msf
 inner = 
 'z' is undefined function or variable
 ```
 
-**See also**
+**另见**
 [`if`](if-zh.md), [`while`](while-zh.md)

@@ -26,11 +26,46 @@ Dataset is a data structure consisting of attributes and parameters. For details
 |`matrixdataset('dts_name');`|Create a dataset named *'dts_name'*. |
 
 **Example**
-Create a dataset named 'epsr'.
+
+1. Create a matrix dataset named `'epsr'` and add parameters and an attribute.
 
 ```msf
-dataset=matrixdataset('epsr');
+x = 1:3;
+y = 1:4;
+z = 1:5;
+epsr = rand(3, 4, 5);
+
+dataset = matrixdataset('epsr');
+dataset.addparameter('x', x);
+dataset.addparameter('y', y);
+dataset.addparameter('z', z);
+dataset.addattribute('epsr', epsr);
+```
+
+2. Get raw data with `getdata` and create a matrix dataset.
+
+```msf
+m = "FDTD::monitor"; # monitor name
+lambda = getdata(m, "T", "lambda");
+T_data = getdata(m, "T", "T");
+
+T = matrixdataset('T');
+T.addparameter("lambda", lambda, "f", c./lambda);
+T.addattribute("T", T_data);
+```
+
+3. Access data in the created dataset.
+
+```msf
+params = T.getparameter();             # list all parameter names
+attrs = T.getattribute();              # list all attribute names
+
+lambda_val = T.getparameter("lambda"); # get parameter using getparameter
+T_val = T.getattribute("T");           # get attribute using getattribute
+
+f_val = T.f;                           # get parameter using dot operator
+T_val2 = T.T;                          # get attribute using dot operator
 ```
 
 **See also**
-[`dataset`](script-variables-overview.md#dataset), [`rectilineardataset`](rectilineardataset.md), [`unstructureddataset`](unstructureddataset.md), [`addparameter`](addparameter.md), [`addattribute`](addattribute.md)
+[`dataset`](script-variables-overview.md#dataset), [`rectilineardataset`](rectilineardataset.md), [`unstructureddataset`](unstructureddataset.md), [`addparameter`](addparameter.md), [`addattribute`](addattribute.md), [`getdata`](../../getting-data/getdata.md), [`getparameter`](../../getting-data/getparameter.md), [`getattribute`](../../getting-data/getattribute.md)

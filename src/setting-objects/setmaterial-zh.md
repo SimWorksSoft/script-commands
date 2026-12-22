@@ -15,19 +15,20 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # setmaterial
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-Sets property of the designated material to desired value. 
 
-**Syntax**
-|Code|Function|
-|:---|:---|
-|`setmaterial`|Lists all the materials in the current material library.|
-|`setmaterial('material_name')`|Lists all the property names of specific material that can be modified.|
-|`setmaterial('material_name', 'p_name', p_value);`|Sets the property *'p_name'* of the material *'material_name'* to value *p_value*. The argument *p_value* can be a matrix or a string, which must match with the property.|
+**描述**
+将指定材料的属性设置为期望的值。
 
-**Examples**
+**语法**
+| 代码 | 功能 |
+| :--- | :--- |
+| `setmaterial` | 列出当前材料库中的所有材料。 |
+| `setmaterial('material_name')` | 列出指定材料所有可修改的属性名称。 |
+| `setmaterial('material_name', 'p_name', p_value);` | 将材料 *'material_name'* 的属性 *'p_name'* 设置为 *p_value*。参数 *p_value* 可以是矩阵或字符串，必须与该属性类型匹配。 |
 
-- List all properties of specific material
+**示例**
+
+- 列出指定材料的所有属性
 
   ```msf
   # add new material
@@ -36,12 +37,12 @@ Sets property of the designated material to desired value.
   # list all adjustable properties of material 'new_graphene'
   setmaterial('new_graphene') 
   ```
-  Result:
+  结果：
   ```msf
   val =
   name                     
-  color 
-  type                   
+  color
+  type                     
   tolerance type           
   tolerance                
   max coefficients         
@@ -56,9 +57,9 @@ Sets property of the designated material to desired value.
   temperature (K)          
   conductivity scaling  
   ```
-- Use number or string to set property
+- 使用数值或字符串设置属性
 
-  Add a graphene material named 'new_graphene' into project material library. Then set the property 'scattering rate (eV) ' to 0.00012 and rename the material.
+  在项目材料库中添加一个名为 `'new_graphene'` 的石墨烯材料，然后将 `'scattering rate (eV)'` 属性设为 `0.00012` 并重命名该材料。
   ```msf
   output=addmaterial('graphene', 'new_graphene');               # add material
 
@@ -66,12 +67,12 @@ Sets property of the designated material to desired value.
   setmaterial('new_graphene', 'name', 'graphene_material');      # rename the material 
   ```
 
-- Use matrix to set property of sampled material
+- 使用矩阵设置采样材料属性
 
-  This example shows how to use matrix to set material property of sampled material.
-  To set property 'sampled data' of sampled material, we should create a **sampled data matrix** to store the permittivity data as function of lambda(m). The **sampled data matrix** must have 2 or 4 columns:
-  - For isotropic sampled material, the shape of 'sampled data' matrix is n * 2: the first column is lambda(m), the second column is complex permittivity epsr.
-  - For anisotropic sampled material, the shape of 'sampled data' matrix is n * 4: the first column is lambda(m), the next three columns are epsr_xx, epsr_yy, epsr_zz.
+  本示例演示如何使用矩阵设置采样材料（sampled material）的材料属性。
+  要设置采样材料的 `'sampled data'` 属性，需创建一个**采样数据矩阵（sampled data matrix）**来存储随波长 lambda（m）变化的介电常数数据。**采样数据矩阵**必须包含 2 列或 4 列：
+  - 对于各向同性采样材料，`'sampled data'` 矩阵的形状为 `n * 2`：第 1 列为波长 lambda（m），第 2 列为复介电常数 `epsr`。
+  - 对于各向异性采样材料，`'sampled data'` 矩阵的形状为 `n * 4`：第 1 列为波长 lambda（m），后 3 列分别为 `epsr_xx`、`epsr_yy`、`epsr_zz`。
 
   ```msf
   lam= linspace(1.5e-6, 0.5e-6, 50);                   # lambda(m) data            
@@ -85,5 +86,5 @@ Sets property of the designated material to desired value.
 
   ```
 
-**See also** 
+**另见** 
 [`addmaterial`](addmaterial-zh.md), [`getmaterial`](getmaterial-zh.md)

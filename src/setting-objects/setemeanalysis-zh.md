@@ -16,22 +16,22 @@ dateCreated: 2022-06-14T08:40:10.224Z
 
 [`EME`](https://simworks.net/solver/EME)
 
-**Description**
+**描述**
 
-Sets parameters for the EME Analysis Window, such as sweep type, wavelength range, cell group span, and energy conservation settings.
+设置 EME 分析窗口（EME Analysis Window）的参数，例如扫描类型、波长范围、单元组跨度和能量守恒设置。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 | :--- | :--- |
-| `setemeanalysis('parameter', value);` | Sets the specified parameter to the given value in the EME Analysis Window. |
+| `setemeanalysis('parameter', value);` | 将 EME 分析窗口中的指定参数设为给定值。 |
 
-**Example**
+**示例**
 
 ```msf
 setemeanalysis('start wavelength', 1.1e-6);
 setemeanalysis('tolerance 1',0.002);
 ```
 
-**See also**
+**另见**
 [`set`](set-zh.md)

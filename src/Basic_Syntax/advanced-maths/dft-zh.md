@@ -15,13 +15,13 @@ dateCreated: 2024-01-05T07:43:53.430Z
 # dft
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Calculates the discrete fourier transform.
+**描述**
+计算离散傅里叶变换。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`f = dft(D, frequency_point, delta_time, frequency_length) ;` |Calculates the discrete fourier transform of *D* in designated frequency point and length with delta time *delta_time*.|
+|`f = dft(D, frequency_point, delta_time, frequency_length) ;` |按时间步长 *delta_time*，在指定的频率点和长度下计算 *D* 的离散傅里叶变换。|
 
-**See also**
+**另见**
 [`fft`](fft-zh.md)

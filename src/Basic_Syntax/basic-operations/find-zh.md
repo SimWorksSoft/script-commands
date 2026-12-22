@@ -15,23 +15,23 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # find
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Finds non-zeros.
-`find` returns a matrix that contains the indices of the non-zero elements of the input matrix A.
+**描述**
+查找非零元素。
+`find` 返回一个矩阵，其中包含输入矩阵 A 中所有非零元素的索引。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = find(A);`|Returns a matrix that contains the indices of the non-zero elements of the input matrix *A*.|
+|`out = find(A);`|返回一个矩阵，其中包含输入矩阵 *A* 中所有非零元素的索引。|
 
-**Example**
+**示例**
 
-A common usage for `find`, is the selection of matrix elements that meet certain criteria.
+`find` 的一种常见用法是筛选满足特定条件的矩阵元素。
 ```msf
  a = rand(4,4)
  x = a[ find( a < .1 )]
 ```
-Result:
+结果：
 ```msf
 a =
    0.460981667  0.0106171295   0.290495008   0.268887907

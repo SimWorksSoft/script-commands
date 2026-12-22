@@ -15,13 +15,13 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # sph2cart
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Converts the spherical coordinate system to the Cartesian coordinate system.
+**描述**
+将球坐标系转换为笛卡尔坐标系。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`[x, y, z] = sph2cart(r, elevation, azimuth);`|Converts the spherical coordinate *(r, elevation, azimuth)* to the Cartesian coordinate *(x, y, z)*. The inputs *r, elevation, azimuth* can be numbers or vectors. When *r, elevation, azimuth* are vectors, this function will convert *(r(i), elevation(i), azimuth(i))* to Cartesian coordinate.|
+|`[x, y, z] = sph2cart(r, elevation, azimuth);`|将球坐标 *(r, elevation, azimuth)* 转换为笛卡尔坐标 *(x, y, z)*。输入 *r, elevation, azimuth* 可以是数字或向量。当 *r, elevation, azimuth* 为向量时，该函数将把 *(r(i), elevation(i), azimuth(i))* 转换为笛卡尔坐标。|
 
-**See also**
+**另见**
 [`cart2sph`](cart2sph-zh.md)

@@ -15,13 +15,13 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # sqrt
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns the square-root of its input parameter.
+**描述**
+返回输入参数的平方根。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`out = sqrt( A );`|Returns the square-root of its input parameter. If the input parameter is a matrix, then an element-by-element square-root operation is performed. The `sqrt(-1)` will produce 1i.|
+|`out = sqrt( A );`|返回输入参数的平方根。如果输入参数是矩阵，则按元素执行开平方根运算。`sqrt(-1)` 将生成 1i。|
 
-**See also**
+**另见**
 [`pow`](pow-zh.md)

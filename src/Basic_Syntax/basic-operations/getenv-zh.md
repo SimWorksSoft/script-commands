@@ -15,16 +15,16 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # getenv
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Searches the current environment for a variable with name NAME. 
+**描述**
+在当前环境中搜索名为 NAME 的变量。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = getenv ( NAME )`|Gets an environment variable. The value of the environment variable is returned as a string.|
+|`out = getenv ( NAME )`|获取环境变量。环境变量的值以字符串形式返回。|
 
-*Note:*
-Exactly how `getenv` behaves depends upon the underlying operating system implementation. On UNIX system `getenv` will return a `NULL` string if the environment variable does not exist.
+*注意：*
+`getenv` 的具体行为取决于底层操作系统的实现。在 UNIX 系统上，如果该环境变量不存在，`getenv` 将返回 `NULL` 字符串。
 
-**See also**
+**另见**
 [`putenv`](putenv-zh.md)

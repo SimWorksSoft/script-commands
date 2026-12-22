@@ -15,14 +15,18 @@ dateCreated: 2022-06-14T08:40:58.420Z
 # addfdtd
 
 [`FDTD`](https://simworks.net/solver/FDTD)
-**Description**
-Adds a FDTD solver into the current simulation project.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+在当前仿真工程中添加一个 FDTD 求解器。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`addfdtd;`|Adds a FDTD solver into the current simulation project.|
-|`addfdtd(x_pos, y_pos, z_pos);`|Adds a FDTD solver into the current simulation project. The *x_pos*, *y_pos*, *z_pos*(unit: m) are the center position of the FDTD simulation region.|
+|`addfdtd;`|在当前仿真工程中添加一个 FDTD 求解器。|
+|`addfdtd(x_pos, y_pos, z_pos);`|在当前仿真工程中添加一个 FDTD 求解器。*x_pos*、*y_pos*、*z_pos*（单位：m）为 FDTD 仿真区域的中心位置。|
 
-**See also**
+**另见**
+
 [`addfde`](addfde-zh.md), [`addfdfd`](addfdfd-zh.md)

@@ -15,23 +15,24 @@ dateCreated: 2022-06-14T08:41:08.154Z
 # mesh
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Draws a 3D wireframe mesh plot.
 
-The syntax and usage of this function are similar to the `surf` function. The difference between them is the `mesh` function only draws wireframe mesh, not rendering the surface.
+**描述**
+绘制三维线框网格图。
 
-**Syntax**
-|Code|Function|
+该函数的语法和用法与 `surf` 函数类似。二者的区别在于 `mesh` 函数仅绘制线框网格，不渲染曲面。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`mesh(x, y, z, F);`|Draws a 3D wireframe mesh plot. The *F* data is manifested by color, and the parameters *x*, *y*, *z* are the coordinate data. The parameters *x*, *y* can be vectors or matrices but *z* must be a matrix with the same dimensions as *F*. The `mesh` function first draws the wireframe mesh using x, y, z, then renders the color of each point on the mesh according to the matrix *F*. |
-|`mesh(x, y, F);`|Draws a 3D wireframe mesh plot. The parameters *x*, *y* can be vectors or matrices. This is equivalent to `mesh(x, y, F, F)`. |
-|`mesh(F);`|Draws a 3D wireframe mesh plot. The x and y coordinates are the column and row indices of the elements in *F* respectively. The *F* is also used to render the colors of the points in the mesh. |
+|`mesh(x, y, z, F);`|绘制三维线框网格图。数据 *F* 通过颜色表示，参数 *x*、*y*、*z* 为坐标数据。参数 *x*、*y* 可以是向量或矩阵，但 *z* 必须是与 *F* 维度相同的矩阵。`mesh` 函数先使用 x、y、z 绘制线框网格，再根据矩阵 *F* 渲染网格上各点的颜色。|
+|`mesh(x, y, F);`|绘制三维线框网格图。参数 *x*、*y* 可以是向量或矩阵。这等价于 `mesh(x, y, F, F)`。|
+|`mesh(F);`|绘制三维线框网格图。x 和 y 坐标分别为 *F* 中元素的列索引和行索引。*F* 同时也用于渲染网格上各点的颜色。|
 
-**Example**
+**示例**
 
-Example 1:
+示例 1：
 
-The `mesh` function uses the first three parameters x0, y0, G to draw the wireframe mesh and the fourth parameter to determine the color of each point on the mesh. 
+`mesh` 函数使用前三个参数 x0、y0、G 绘制线框网格，使用第四个参数确定网格上各点的颜色。
 
 ```msf
 # prepare data
@@ -58,13 +59,13 @@ ylabel('y');
 title('Gaussian-mesh: color matrix is -G');
 ```
 
-Result:
+结果：
 
 ![mesh_example1_ColorMatrixG.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/mesh_example1_ColorMatrixG.png)
 
 ![mesh_example1_ColorMatrixNegativeG.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/mesh_example1_ColorMatrixNegativeG.png)
 
-Example 2:
+示例 2：
 
 ```msf
 
@@ -81,8 +82,8 @@ xlabel('x');
 ylabel('y');
 title('Gaussian-mesh');
 ```
-Result:
+结果：
 ![mesh_example.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/mesh_example.png)
 
-**See also**
+**另见**
 [`surf`](surf-zh.md)

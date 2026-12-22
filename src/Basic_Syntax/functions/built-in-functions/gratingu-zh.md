@@ -15,20 +15,22 @@ dateCreated: 2022-12-27T07:25:22.150Z
 # gratingu
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-Returns the angle vector of each grating order, in degrees, for 2D simulations. Or returns the grating order direction unit vectors(u1 and u2) for 3D simulation. 
 
-**Syntax**
+**描述**
 
-|Code|Function|
+对于二维仿真，返回各光栅衍射级的角度向量（单位：度）；对于三维仿真，返回光栅衍射级方向单位矢量（u1 和 u2）。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`angle=gratingu(myname,K,f_ind,index);`|Returns the angle vector corresponding to the grating order numbers for the first dimension. The "angle" is returned in a $N\times P$ matrix where N is the number of grating orders, and P is the number of frequency points.|
-|`[~,u1]=gratingu(myname,K,f_ind,index);`|Returns the direction unit vectors corresponding to the grating order for the first dimension. The "u1" is returned in a $N\times P$ matrix where N is the number of grating orders, and P is the number of frequency points.|
-|`[~,~,u2]=gratingu(myname,K,f_ind,index);`|Returns the direction unit vectors corresponding to the grating order for the 2nd dimension. The "u2" is returned in a $M\times P$ matrix where M is the number of grating orders, and P is the number of frequency points.|
+|`angle=gratingu(myname,K,f_ind,index);`|返回对应于第一维光栅衍射级次的角度向量。"angle" 以 $N\times P$ 矩阵返回，其中 $N$ 为光栅衍射级数，$P$ 为频率点数。|
+|`[~,u1]=gratingu(myname,K,f_ind,index);`|返回对应于第一维光栅衍射级的方向单位矢量。"u1" 以 $N\times P$ 矩阵返回，其中 $N$ 为光栅衍射级数，$P$ 为频率点数。|
+|`[~,~,u2]=gratingu(myname,K,f_ind,index);`|返回对应于第二维光栅衍射级的方向单位矢量。"u2" 以 $M\times P$ 矩阵返回，其中 $M$ 为光栅衍射级数，$P$ 为频率点数。|
 
-The meanings of the parameters in the above tabulation are same as grating function.
+上表中各参数的含义与 `grating` 函数相同。
 
-**Example**
+**示例**
 
 ```msf
 myname="FDTD::trans";   # FDFP monitor name
@@ -40,7 +42,7 @@ angle=gratingu(myname,K,f_ind,index)
 [~,~,u2]=gratingu(myname,K,f_ind,index)
 ```
 
-Result
+结果：
 ```msf
 angle =
    -58.9972809
@@ -64,5 +66,6 @@ u2 =
    0.857142857
 ```
 
-**See also**
+**另见**
+
 [`grating`](grating-zh.md), [`gratingvector`](gratingvector-zh.md), [`gratingpolar`](gratingpolar-zh.md), [`gratingorder`](gratingorder-zh.md), [`gratingperiod`](gratingperiod-zh.md), [`gratingordercount`](gratingordercount-zh.md)

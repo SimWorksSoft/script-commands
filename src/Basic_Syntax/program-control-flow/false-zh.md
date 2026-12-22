@@ -16,29 +16,29 @@ dateCreated: 2022-12-13T07:15:13.580Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
 
-**Description**
+**描述**
 
-`false` is a Boolean constant representing the logical value "false". In the software, `false` is numerically represented as `0`.
+`false` 是一个布尔常量，表示逻辑值“假”。在软件中，`false` 在数值上表示为 `0`。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 |:---|:---|
-| `false` | Returns the Boolean value `false`, which is equivalent to `0` in numeric contexts. |
+| `false` | 返回布尔值 `false`，在数值上下文中等价于 `0`。 |
 
-**Example**
+**示例**
 
 ```msf
 flag = false;
 flag
 ```
 
-Result:
+结果：
 
 ```msf
 flag = 
 0
 ```
 
-**See also**
+**另见**
 [`true`](true-zh.md)

@@ -16,16 +16,17 @@ dateCreated: 2022-06-14T08:40:58.420Z
 
 [`FDCharge`](https://simworks.net/solver/FDCharge)
 
-**Description**
+**描述**
 
-Adds a Finite Difference Charge Transport (FDCharge) solver into the current simulation project. 
+在当前仿真工程中添加一个有限差分载流子输运（FDCharge）求解器。
 
-**Syntax**
+**语法**
 
-|Code|Function|
+|代码|功能|
 |:---|:---|
-|`addfdcharge;`| Adds a FDCharge solver into the current simulation project.|
-|`addfdcharge(x_pos, y_pos, z_pos);`| Adds a FDCharge solver into the current simulation project. The *x_pos*, *y_pos*, *z_pos* (unit: m) are the center position of the FDCharge simulation region. |
+|`addfdcharge;`|在当前仿真工程中添加一个 FDCharge 求解器。|
+|`addfdcharge(x_pos, y_pos, z_pos);`|在当前仿真工程中添加一个 FDCharge 求解器。*x_pos*、*y_pos*、*z_pos*（单位：m）为 FDCharge 仿真区域的中心位置。|
 
-**See also**
+**另见**
+
 [`addfdtd`](addfdtd-zh.md), [`addfde`](addfde-zh.md)

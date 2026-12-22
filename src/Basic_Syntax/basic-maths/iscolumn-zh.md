@@ -15,13 +15,14 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # iscolumn
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Determines whether a vector is a column vector.
 
-**Syntax**
-|Code|Function|
+**描述**
+判断向量是否为列向量。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = iscolumn(a);`|Determines whether a vector is a column vector. If the input *a* is a column vector, returns 1.|
+|`out = iscolumn(a);`|判断向量是否为列向量。如果输入 *a* 是列向量，则返回 1。|
 
-**See also**
+**另见**
 [`isrow`](isrow-zh.md)

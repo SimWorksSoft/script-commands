@@ -15,21 +15,21 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getsourceintensity
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Gets source intensity from the selected source.
+**描述**
+获取选中光源的光源强度。
 
-**Syntax**
-|Code	|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`getsourceintensity(lambda);`|Gets source intensity at the wavelength (unit: m) points designated by the vector *lambda* from all sources.| 
-|`getsourceintensity(lambda, 'source_name'); `|Gets source intensity from the source named 'source_name' at the wavelength (unit: m) points designated by the vector *lambda* .|
+|`getsourceintensity(lambda);`|获取所有光源在向量 *lambda* 所指定波长（单位：m）点处的光源强度。|
+|`getsourceintensity(lambda, 'source_name');`|获取名为 'source_name' 的光源在向量 *lambda* 所指定波长（单位：m）点处的光源强度。|
 
-**Example**
-Get source intensity from the selected plane source.
+**示例**
+获取选中平面光源的光源强度。
 
 ```msf
-I = getsourceintensity([1.55e-6; 1.2e-6],'FDTD::Plane Source');
+I = getsourceintensity([1.55e-6; 1.2e-6], 'FDTD::Plane Source');
 ```
 
-**See also**
+**另见**
 [`getsourcepower`](getsourcepower-zh.md), [`getsourcenorm`](getsourcenorm-zh.md)

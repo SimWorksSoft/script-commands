@@ -15,14 +15,14 @@ dateCreated: 2024-01-05T07:43:53.430Z
 # ifft
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Inverse Fast Fourier Transform Algorithm.
+**描述**
+快速傅里叶逆变换算法。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`v = ifft(D);`|Returns the inverse Fourier transform matrix with the same dimension as the matrix D.|
-|`v = ifft(D, N);`|Calculates  the *N* point inverse discrete Fourier transform (DFT) of D by using inverse fast Fourier transform algorithm.|
+|`v = ifft(D);`|返回与矩阵 D 维度相同的傅里叶逆变换矩阵。|
+|`v = ifft(D, N);`|使用快速傅里叶逆变换算法计算 D 的 *N* 点离散傅里叶逆变换（IDFT）。|
 
-**See also**
+**另见**
 [`fft2`](fft2-zh.md)

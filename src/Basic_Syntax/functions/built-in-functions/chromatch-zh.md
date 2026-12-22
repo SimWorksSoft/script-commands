@@ -16,10 +16,11 @@ dateCreated: 2022-12-27T07:25:22.150Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
 
-**Description**
-Returns the $X$, $Y$ and $Z$ tristimulus values calculated for a given spectral power distribution (power per unit wavelength per unit area) using the designated color matching functions of the chromaticity system( *CIE 1931* or *CIE 1964* ). The color matching function assumes that the wavelength of the spectral power distribution is in nanometers, $W / (m^{2}·nm)$. 
+**描述**
 
-The expressions for the $X$, $Y$, and $Z$ values are calculated as follows:
+使用指定色度系统（*CIE 1931* 或 *CIE 1964*）的颜色匹配函数，计算并返回给定光谱功率分布（单位面积单位波长的功率）对应的 $X$、$Y$ 和 $Z$ 三刺激值。颜色匹配函数假设光谱功率分布的波长单位为纳米，即 $W / (m^{2}·nm)$。
+
+$X$、$Y$ 和 $Z$ 的计算表达式如下：
 
 $$ X=\int I(\lambda) \bar{x}(\lambda) d\lambda $$
 
@@ -27,16 +28,16 @@ $$ Y=\int I(\lambda) \bar{y}(\lambda) d\lambda $$
 
 $$ Z=\int I(\lambda) \bar{z}(\lambda) d\lambda $$
 
-where $I(\lambda)$ is the spectral power distribution and $\bar{x}, \bar{y}, \bar{z}$ are the color matching functions.
+其中 $I(\lambda)$ 为光谱功率分布，$\bar{x}, \bar{y}, \bar{z}$ 为颜色匹配函数。
 
-**Syntax**
+**语法**
 
-|Code|Function|
+|代码|功能|
 |:---|:---|
-|`[X,Y,Z] = chromatch(spectrum, lambda);`|Returns the *X*, *Y*, and *Z* tristimulus values calculated for spectral power distribution (power per unit wavelength per unit area) given by *spectrum* using the color matching functions of chromaticity system *CIE 1931* in wavelength band (unit: nm) *lambda*.|
-|`[X,Y,Z] = chromatch(spectrum, lambda, 'chromaticity_system');`|Returns the *X*, *Y*  and *Z* tristimulus values calculated for spectral power distribution (power per unit wavelength per unit area) given by *spectrum* using the designated color matching functions  of chromaticity system *'chromaticity_system'* in wavelength band (unit: nm) *lambda*. |
+|`[X,Y,Z] = chromatch(spectrum, lambda);`|使用 *CIE 1931* 色度系统的颜色匹配函数，在波长波段 *lambda*（单位：nm）内，返回给定光谱功率分布 *spectrum*（单位面积单位波长的功率）计算得到的 *X*、*Y* 和 *Z* 三刺激值。|
+|`[X,Y,Z] = chromatch(spectrum, lambda, 'chromaticity_system');`|使用指定色度系统 *'chromaticity_system'* 的颜色匹配函数，在波长波段 *lambda*（单位：nm）内，返回给定光谱功率分布 *spectrum*（单位面积单位波长的功率）计算得到的 *X*、*Y* 和 *Z* 三刺激值。|
 
-**Example**
+**示例**
 
 ```msf
 # create a dummy spectrum
@@ -50,5 +51,6 @@ spectrum = exp(-(lambda-550).^2 ./ (30).^2);  # spectral power distribution
 
 ```
 
-**See also**
+**另见**
+
 [`chromatchfun`](chromatchfun-zh.md)

@@ -15,16 +15,17 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addelement
 
 [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Adds an element of the specified type from the element library to the current group scope. This function does not return any data.
 
-**Syntax**
-|Code|Function|
+**描述**
+从元件库中向当前组作用域添加一个指定类型的元件。该函数不返回任何数据。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`addelement("element_type");`|Adds an element of type *element_type* from the element library to the current group scope.|
+|`addelement("element_type");`|从元件库中向当前组作用域添加一个类型为 *element_type* 的元件。|
 
-**Example**
-The following script commands will add a waveguide coupler to the simulation environment and edit its properties.
+**示例**
+以下脚本命令将向仿真环境中添加一个波导耦合器并编辑其属性。
 
 ```msf
 addelement("Waveguide Coupler");
@@ -35,5 +36,5 @@ set("y position", 0);
 set("coupling coefficient 1", 0.3);
 ```
 
-**See also**
+**另见**
 [`createcompound`](createcompound-zh.md)

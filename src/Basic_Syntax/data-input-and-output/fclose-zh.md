@@ -15,13 +15,13 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # fclose
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Closes the designated file.
+**描述**
+关闭指定的文件。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`fclose('file_path');`|Closes the designated file.|
+|`fclose('file_path');`|关闭指定的文件。|
 
-**See also**
+**另见**
 [`fread`](fread-zh.md)

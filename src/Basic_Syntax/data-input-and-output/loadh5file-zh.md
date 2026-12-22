@@ -16,20 +16,20 @@ dateCreated: 2022-12-13T07:23:18.418Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
 
-**Description**
+**描述**
 
-Imports the specific HDF5 ( .h5) file.
+导入指定的 HDF5（.h5）文件。
 
-**Syntax**
+**语法**
 
-|Code|Function|
+|代码|功能|
 |:---|:---|
-|`loadh5file( file_path ) `| Imports the data in the HDF5 file specified by file path *file_path* . The input *file_path* must be a string or a string variable. |
-|`loadh5file( file_path, var )`| Stores the data in HDF5 file specified by *file_path* to the struct *var* . If *var* is a struct variable, it will be attached to *var*, otherwise *var* will be assigned as a struct variable. |
+|`loadh5file( file_path ) `| 导入由文件路径 *file_path* 指定的 HDF5 文件中的数据。输入 *file_path* 必须是字符串或字符串变量。 |
+|`loadh5file( file_path, var )`| 将由 *file_path* 指定的 HDF5 文件中的数据存储到结构体 *var* 中。如果 *var* 是结构体变量，数据将附加到 *var*；否则 *var* 将被赋值为一个结构体变量。 |
 
-**Example**
+**示例**
 
-Import data in HDF5 file.
+导入 HDF5 文件中的数据。
 
 ```msf
 file_path = 'D:\H5\example.h5';
@@ -38,5 +38,5 @@ loadh5file( file_path );
 
 ```
 
-**See also**
+**另见**
 [`saveh5file`](saveh5file-zh.md)

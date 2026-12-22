@@ -16,30 +16,30 @@ dateCreated: 2024-01-05T08:20:59.367Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
 
-**Description**
-Determines which attributes a variable has.
+**描述**
+确定变量具有哪些属性。
 
-The `members` function takes a variable as an argument (L), and returns a string-vector containing the object's member names.
+`members` 函数接收一个变量作为参数（`L`），并返回一个包含该对象成员名称的字符串向量。
 
-For example: 
-`x = members ($$)`  will create a row-vector and assign it to x. The row-vector will contain the names of all the elements in the global-symbol-table.
+例如：
+`x = members ($$)` 将创建一个行向量并赋值给 `x`，该行向量包含全局符号表中所有元素的名称。
 
-The `members` function is probably most useful when used in conjunction with for-loops. The result of `members` can be used as the loop index, allowing users to operate on the elements of an object. 
+`members` 函数在与 `for` 循环配合使用时最为实用。`members` 的返回结果可以用作循环索引，从而允许用户对对象中的各个元素进行操作。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`members(var)`|Determines which attributes the variable *var* has.|
-|`out = members ( L )`|Returns an object's member names.|
+|`members(var)`|确定变量 *var* 具有哪些属性。|
+|`out = members ( L )`|返回对象的成员名称。|
 
-**Example**
+**示例**
 ```msf
 a = ones(3,4);
 members(a)
 
 ```
 
-Result :
+结果：
 ```msf
 val =
 nr  nc  n  class  type  storage  
@@ -52,7 +52,7 @@ a = rand(2, 3)
 members( a )
 ```
 
-Result:
+结果：
 
 ```msf
 a =
@@ -62,5 +62,5 @@ val =
 nr  nc  n  class  type  storage  
 ```
 
-**See also**
+**另见**
 [`dot(.)`](dot-operator-zh.md), [`type`](../basic-operations/type-zh.md)

@@ -15,32 +15,32 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getports
 
 [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns the ports of the specified element.
+**描述**
+返回指定元件的端口。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`getports("element_name")`|Returns all the ports of the element named *element_name*.|
-|`getports("element_name", "data")`|Returns the ports of the specified data type. |
-|`getports("element_name", "", "type")`|Returns the ports of the specified port type. |
-|`getports("element_name", "data", "type")`|Returns the ports of the specified data type and port type. |
+|`getports("element_name")`|返回名为 *element_name* 的元件的所有端口。|
+|`getports("element_name", "data")`|返回指定数据类型的端口。|
+|`getports("element_name", "", "type")`|返回指定端口类型的端口。|
+|`getports("element_name", "data", "type")`|返回指定数据类型和端口类型的端口。|
 
-The meanings of the parameters in the above tabulation are illustrated as following:
+上表中各参数的含义说明如下：
 
-| name | type | description |
+| 名称 | 类型 | 说明 |
 |:---|:---|:---|
-| element_name | string | Name of the element. |
-| data | string | Filters the port data type; an empty string means no restriction. Options are *Optical signal* (can be abbreviated as *optical*), *Electrical signal* (*electrical*), *Digital signal* (*digital*), and *Electrical node*. |
-| type | string | Filters the port type. Options are *Input*, *Output*, *Analyzer Input*, and *Bidirectional*. |
+| element_name | string | 元件名称。 |
+| data | string | 筛选端口的数据类型；空字符串表示不限制。可选项为 *Optical signal*（可简写为 *optical*）、*Electrical signal*（*electrical*）、*Digital signal*（*digital*）和 *Electrical node*。 |
+| type | string | 筛选端口类型。可选项为 *Input*、*Output*、*Analyzer Input* 和 *Bidirectional*。 |
 
-**Example**
+**示例**
 
 ```msf
 getports("coupler_1")   # List all ports of an element.
 ```
 
-Result:
+结果：
 ```msf
 val =
 port 1
@@ -49,5 +49,5 @@ port 3
 port 4
 ```
 
-**See also**
+**另见**
 [`addport`](../setting-objects/addport-interconnect-zh.md)

@@ -15,13 +15,13 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # sizeof
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-The `sizeof` function returns the number of bytes of data in the argument A.
+**描述**
+`sizeof` 函数返回参数 A 中数据的字节数。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = sizeof ( A )`|Returns the size of an object in bytes.|
+|`out = sizeof ( A )`|返回对象的大小（以字节为单位）。|
 
-**See also**
+**另见**
 [`size`](size-zh.md), [`who`](../basic-operations/who-zh.md), [`whos`](../basic-operations/whos-zh.md)

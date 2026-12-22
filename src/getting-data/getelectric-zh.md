@@ -15,20 +15,20 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getelectric
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`EME`](https://simworks.net/solver/EME)
-**Description**
-Gets square of the electric field amplitude from the designated monitor.
+**描述**
+获取指定监视器的电场振幅平方。
 
-**Syntax**
-|Code	|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`getelectric('monitor_name');`|Gets square of the electric field amplitude from the monitor named *'monitor_name'* .|
+|`getelectric('monitor_name');`|获取名为 *'monitor_name'* 的监视器的电场振幅平方。|
 
-**Example**
-Gets square of the electric field amplitude from the FDFP monitor named 'Global Field' in FDTD.
+**示例**
+获取 FDTD 中名为 'Global Field' 的 FDFP 监视器的电场振幅平方。
 
 ```msf
 E_mag = getelectric('FDTD::Global Field');
 ```
 
-**See also**
+**另见**
 [`getmagnetic`](getmagnetic-zh.md)

@@ -14,9 +14,9 @@ dateCreated: 2024-01-05T08:20:59.367Z
 
 # 变量和常量
 
-**This section introduces the basic data types and operation rules. We provide various powerful data types and corresponding operations for users to process different kinds of data. Furthermore, some commonly-used mathematical and physical constants and special characters are predefined for convenient usage.**
+**本节介绍基本数据类型和运算规则。我们提供了多种功能强大的数据类型及相应操作，便于用户处理各类数据。此外，还预定义了一些常用的数学和物理常量以及特殊字符，方便直接使用。**
 
-## variable
+## 变量
 
 - [`number`](number-zh.md)
 - [`matrix`](matrix-zh.md)
@@ -28,18 +28,18 @@ dateCreated: 2024-01-05T08:20:59.367Z
 - [`str2num`](str2num-zh.md)
 - [`line continuation ( ... )`](line-continuation-zh.md)
 
-## dataset
+## 数据集
 
-The dataset is composed of data(i.e. attributes of the dataset) and coordinate axes(i.e. parameters of the dataset) defined by `matrixdataset` or `unstructureddataset` function, which is mainly used to manage build-in data in the software. 
+数据集由通过 `matrixdataset` 或 `unstructureddataset` 函数定义的数据（即数据集的属性）和坐标轴（即数据集的参数）组成，主要用于管理软件中的内置数据。
 
-A basic dataset's format including:
+基本数据集的格式如下：
 
-|data name	| type | dimensionality |
+|数据名称|类型|维度|
 |:---|:---|:---|
-|attribute | double or complex-data| parameters' meshgrid |
-|parameter | double| 1 |
+|属性（attribute）|双精度实数或复数数据|参数的网格（meshgrid）|
+|参数（parameter）|双精度实数（double）|1|
 
-The following part introduces some basic operations about dataset such as creation, data addition, data query and units setting.  
+以下部分介绍数据集的一些基本操作，包括创建、数据添加、数据查询和单位设置等。
 
 - [`matrixdataset`](matrixdataset-zh.md)
 - [`rectilineardataset`](rectilineardataset-zh.md)
@@ -50,14 +50,14 @@ The following part introduces some basic operations about dataset such as creati
 - [`.`](dot-operator-zh.md)
 - [`setparameterunit`](setparameterunit-zh.md)
 
-## global and local variable
+## 全局变量与局部变量
 
 - [`global`](global-zh.md)
 - [`local`](local-zh.md)
 - [`getglobalvariable`](getglobalvariable-zh.md)
 - [`static variable`](static-variable-zh.md)
 
-## Special constants
+## 特殊常量
 
 - [`constants`](constants-zh.md)
 - [`characters`](characters-zh.md)

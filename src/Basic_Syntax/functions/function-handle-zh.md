@@ -15,16 +15,16 @@ dateCreated: 2022-12-27T07:25:22.150Z
 # function handle
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-A function handle is a variable that links function. It finds the corresponding function according to the function name. You can understand it as a shortcut for function variable.
+**描述**
+函数句柄是一个关联函数的变量。它根据函数名查找对应的函数，可以将其理解为函数变量的快捷方式。
 
-**Syntax**
+**语法**
 
-|Code|Function|
+|代码|功能|
 |:---|:---|
-|`f = @myfunction;`|Creates a handle for the function named *myfunction* by adding an `@` symbol before the function name.|
+|`f = @myfunction;`|通过在函数名前添加 `@` 符号，为名为 *myfunction* 的函数创建句柄。|
 
-> @ can be followed by function or undefined variable, but cannot be used on a defined variable, see the following example to understand this.
+> `@` 后面可以跟函数名或未定义的变量，但不能用于已定义的变量，参见以下示例以了解详情。
 
 ```msf
 >a = 2
@@ -32,28 +32,28 @@ A function handle is a variable that links function. It finds the corresponding 
 
 >@a
 
-    'a' was previously used as a variable, conflicting with its use here as the name of a function
+    'a' was previously used as a variable,conflicting with its use here as the name of a function
 
     on line: 1
 
 ```
-**Example**
+**示例**
 
-You call a function using a handle the same way you call the function directly. For example, suppose that you have a function named computeSquare, defined as:
+使用句柄调用函数的方式与直接调用函数相同。例如，假设有一个名为 `computeSquare` 的函数，定义如下：
 ```msf
 function y = computeSquare(x)
     y = x.^2;
 end
 ```
 
-Create a handle and call the function to compute the square of four.
+创建一个句柄并调用该函数来计算 4 的平方。
 ```msf
 f = @computeSquare;
 a = 4;
 b = f(a)   
 ```
 
-Result:
+结果：
 ```msf
 computeSquare =
 	<user-function>
@@ -61,25 +61,25 @@ b =
             16
 ```
 
-If the function does not require any inputs, then you can call the function with empty parentheses, such as
+如果函数不需要任何输入参数，可以使用空括号调用该函数，例如：
 ```msf
 h = @rand;
 
 h()
 ```
-Result:
+结果：
 
 ```msf
 val =
    0.647483885	
 ```
 
-Without the parentheses, it represents the function handle itself.
+如果不加括号，则表示函数句柄本身。
 ```msf
 h = @clearall
 h
 ```
-Result:
+结果：
 ```msf
 function_handle with value:
 @clearall

@@ -15,24 +15,24 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # ndgrid
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description** 
-Generates rectangular grid in N-D space.
+**描述** 
+在 N 维空间中生成矩形网格。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`[X1,X2,...,Xn]=ndgrid(x1,x2,...,xn)`|Generates N-D rectangular grid using vectors *x1, x2, ..., xn*.|
-| `[X1,X2,...,Xn] = ndgrid(xg)`|Specifies a single grid vector *xg* to use for all dimensions. The number of output arguments you specify determines the dimensionality n of the output.|
+|`[X1,X2,...,Xn]=ndgrid(x1,x2,...,xn)`|使用向量 *x1, x2, ..., xn* 生成 N 维矩形网格。|
+| `[X1,X2,...,Xn] = ndgrid(xg)`|指定单个网格向量 *xg* 用于所有维度。指定的输出参数数量决定了输出的维度 n。|
 
-**Example**
-Example 1: Create 2-D Grid
-code: 
+**示例**
+示例 1：创建二维网格
+代码：
 
 ```msf
 [X, Y] = ndgrid(1:2:19,2:2:12);
 ```
 
-Result:
+结果：
 
 ```msf
 >X
@@ -61,12 +61,12 @@ Y =
              2             4             6             8            10            12
 ```
 
-Example 2: xg — Grid vector for all dimensions
-code:
+示例 2：xg — 用于所有维度的网格向量
+代码：
 ```msf
 [a, b] = ndgrid([1,2,3]);  # same as [a, b] = ndgrid([1,2,3],[1,2,3]);
 ```
-Result : 
+结果：
 
 ```msf
 >a
@@ -82,5 +82,5 @@ b =
 
 ```
 
-**See also**
+**另见**
 [`meshgrid`](meshgrid-zh.md)

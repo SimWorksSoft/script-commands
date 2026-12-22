@@ -15,20 +15,20 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # isnan
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Tests for `NaN` values.
+**描述**
+检测值是否为 `NaN`。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`ut = isnan ( A )`|`isnan` returns TRUE (1) if A is a `NaN` (Not A Number). If A is a vector or a matrix the test is performed element by element, and a matrix the same size as A is returned. `NaNs` can be created by the 0/0 operation on most computers.|
+|`ut = isnan ( A )`|如果 A 为 `NaN`（非数字，Not A Number），`isnan` 返回 TRUE（1）。如果 A 是向量或矩阵，则逐元素执行检测，并返回与 A 大小相同的矩阵。在大多数计算机上，0/0 运算会产生 `NaN`。|
 
-**Example**
+**示例**
 ```msf
 a = [1, 2, 3; 4, 5, nan(); 7, 8, 9]
 a_isnan = isnan(a)
 ```
-Result:
+结果：
 ```msf 
 a =
              1             2             3
@@ -40,5 +40,5 @@ a_isnan =
              0             0             0
 ```
 
-**See also**
+**另见**
 [`inf`](../basic-maths/inf-zh.md), [`isinf`](isinf-zh.md), [`finite`](finite-zh.md), [`nan`](../basic-maths/nan-zh.md)

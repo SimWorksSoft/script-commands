@@ -15,10 +15,10 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # sum
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Sums the elements of a matrix.
+**描述**
+对矩阵元素求和。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = sum( A );`|Computes the sum of a matrix. If *A* is a vector, returns the sum of its elements. If *A* is a matrix, returns a row matrix containing the sums of each column of *A*.|
+|`out = sum( A );`|计算矩阵的和。如果 *A* 是向量，则返回其所有元素之和。如果 *A* 是矩阵，则返回一个包含 *A* 每一列元素之和的行矩阵。|

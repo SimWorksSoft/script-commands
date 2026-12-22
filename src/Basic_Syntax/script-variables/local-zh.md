@@ -15,16 +15,17 @@ dateCreated: 2024-01-05T08:20:59.367Z
 # local
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Declares variables are local variables of the function.
-This keyword can only be used in a function to declare a variable as a local variable of a function. Although by default, variables within functions are local.
 
-**Syntax**
-|Code|Function|
+**描述**
+将变量声明为函数的局部变量。
+该关键字只能在函数内部使用，用于将变量声明为函数的局部变量。不过默认情况下，函数内部的变量本身就是局部变量。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`local(var_1, var_2,... , var_n )`|Declares variables *var_1*, *var_2*, ..., *var_n*  are local variables of the function. |
+|`local(var_1, var_2,... , var_n )`|将变量 *var_1*、*var_2*、...、*var_n* 声明为函数的局部变量。|
 
-**Example**
+**示例**
 ```msf
     function fun()
         local(a,b);
@@ -39,7 +40,7 @@ This keyword can only be used in a function to declare a variable as a local var
     fun();  #display local variable
 ```
 
-Result :
+结果：
 ```msf
     
     global_var1

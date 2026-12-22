@@ -15,18 +15,18 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addpyramid
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds a pyramid structure to the simulation environment according to the current view plane in the composite viewer window.
-For example, if the current view plane is ZX plane, `addpyramid` function will constitute a pyramid whose bottom is perpendicular to Y axis.
+**描述**
+根据复合视图窗口中的当前视图平面，向仿真环境中添加一个棱台（pyramid）结构。
+例如，如果当前视图平面为 ZX 平面，`addpyramid` 函数将构建一个底面垂直于 Y 轴的棱台。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`addpyramid;`|Adds a pyramid structure to the simulation environment according to the current view plane in the composite viewer window.|
-|`addpyramid(x_pos, y_pos, z_pos);`|Adds a pyramid structure with designated center position *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment according to the current view plane in the composite viewer window.|
+|`addpyramid;`|根据复合视图窗口中的当前视图平面，向仿真环境中添加一个棱台结构。|
+|`addpyramid(x_pos, y_pos, z_pos);`|根据复合视图窗口中的当前视图平面，向仿真环境中添加一个指定中心位置为 *x_pos*、*y_pos*、*z_pos*（单位：m）的棱台结构。|
 
-**Example**
-Switch to ZX view. Create a pyramid, then set its top dimension, bottom dimension and height(y span).
+**示例**
+切换到 ZX 视图。创建一个棱台，然后设置其顶面尺寸、底面尺寸和高度（y span）。
 
 ```msf
 addpyramid;
@@ -43,5 +43,5 @@ set('y span', 2.7e-6);
 
 ```
 
-**See also**
+**另见**
 [`set`](set-zh.md), [`addcone`](addcone-zh.md)

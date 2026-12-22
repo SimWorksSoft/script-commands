@@ -15,13 +15,13 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # isempty
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Tests a matrix or struct for elements:
+**描述**
+检测矩阵或结构体中是否包含元素：
 
-   Returns 1 if A is empty.
-   Returns 0 if the matrix has any elements.
+   如果 A 为空，则返回 1。
+   如果矩阵包含任意元素，则返回 0。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`isempty(A)`|Tests a matrix or list for elements.|
+|`isempty(A)`|检测矩阵或列表中是否包含元素。|

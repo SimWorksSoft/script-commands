@@ -15,19 +15,20 @@ dateCreated: 2022-12-27T07:25:22.150Z
 # overlap
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
 
-The `overlap` function computes the overlap integral between two modes, providing the same functionality as the Overlap button in the FDE solver. In addition to its use in FDE, it can also be used to compare fields extracted from FDFP monitors in the FDTD solver. The function returns a scalar real number representing the absolute value of the normalized overlap integral as defined by the formula above.
+**描述**
 
-**Syntax**
+`overlap` 函数用于计算两个模式之间的重叠积分，提供与 FDE 求解器中 Overlap 按钮相同的功能。除了在 FDE 中使用外，它还可用于比较从 FDTD 求解器的 FDFP 监视器中提取的场。该函数返回一个标量实数，表示由上述公式定义的归一化重叠积分的绝对值。
 
-|Code|Function|
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`ov = overlap(mode_1, mode_2);`| Returns the overlap integral between two matrixdataset objects _mode_1_ and _mode_2_. Both must include E (E_x, E_y, E_z) and H (H_x, H_y, H_z) components as well as spatial coordinates. The output _ov_ is a scalar real number.|
+|`ov = overlap(mode_1, mode_2);`|返回两个 `matrixdataset` 对象 _mode_1_ 和 _mode_2_ 之间的重叠积分。两者都必须包含 E（E_x、E_y、E_z）和 H（H_x、H_y、H_z）分量以及空间坐标。输出 _ov_ 为标量实数。|
 
-**Example**
+**示例**
 
-The following example demonstrates how to compute the overlap between the first two modes after running the [SMF-28 Fiber Mode Calculation](https://www.simworks.net/en/case-detail/smf-28-fiber-mode-calculation) case. The mode fields are extracted from the dataset and converted into matrixdataset objects before calling the `overlap` function.
+以下示例演示在运行 [SMF-28 Fiber Mode Calculation](https://www.simworks.net/en/case-detail/smf-28-fiber-mode-calculation) 案例后，如何计算前两个模式之间的重叠度。在调用 `overlap` 函数之前，先从数据集中提取模式场并转换为 `matrixdataset` 对象。
 
 ```msf
 clear;
@@ -76,7 +77,7 @@ m2.addattribute('H', Hx_2, Hy_2, Hz_2);
 ov = overlap(m1, m2);
 ```
 
-Result:
+结果：
 ```msf
 ov=
     3.4782819e-07

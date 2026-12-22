@@ -15,27 +15,29 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # atan
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Computes the arc-tangent.
 
-The trigonometric functions use the C language math library functions, so details about the ranges and error conditions can be found by examining the appropriate manual pages on your system.
+**描述**
+计算反正切值。
 
-**Syntax**
-|Code| Function|
+所有三角函数均调用 C 语言数学库函数，因此关于取值范围和错误条件的详细信息，请查阅系统对应的手册页。
+
+**语法**
+|代码| 功能|
 |:---|:---|
-|`out = atan( A );`|Computes the arc-tangent.|
+|`out = atan( A );`|计算反正切值。|
 
-**Example**
+**示例**
 ```msf
 out = atan(0.5)
 
 ```
-Result:
+
+结果：
 ```msf
 out =
    0.463647609
 
 ```
 
-**See also**
+**另见**
 [`asin`](asin-zh.md)

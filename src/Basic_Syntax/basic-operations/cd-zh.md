@@ -15,13 +15,13 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # cd
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Changes the current program folder.
+**描述**
+更改当前程序文件夹。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`cd('new_folder');`|Changes the current program folder to the designated folder named *'new_folder'*.|
+|`cd('new_folder');`|将当前程序文件夹更改为指定的文件夹 *'new_folder'*。|
 
-**See also**
+**另见**
 [`changeworkpath`](changeworkpath-zh.md)

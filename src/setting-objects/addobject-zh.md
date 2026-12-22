@@ -16,16 +16,16 @@ dateCreated: 2022-06-14T08:40:47.121Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
 
-**Description**
+**描述**
 
-Adds any object from the software's built‑in library to the current scene. When called without an argument, returns the complete list of all available objects and analysis groups in the object tree.
+将软件内置对象库中的任意对象添加到当前场景中。不带参数调用时，返回对象树中所有可用对象和分析组的完整列表。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 | :--- | :--- |
-| `a = addobject;` | Returns a cell array `a` containing the names of all objects and analysis groups available in the object library (the object tree). |
-| `addobject('script_id');` | Adds the object identified by *script_id* from the library to the current scene. This form does not return any data. |
+| `a = addobject;` | 返回一个元胞数组 `a`，包含对象库（对象树）中所有可用对象和分析组的名称。 |
+| `addobject('script_id');` | 将对象库中由 *script_id* 标识的对象添加到当前场景中。该形式不返回任何数据。 |
 
-**See also**
+**另见**
 [`addrect`](addrect-zh.md)

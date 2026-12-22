@@ -15,22 +15,23 @@ dateCreated: 2022-06-14T08:41:08.154Z
 # surfsph
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Draw a radiation map.
-This function plots a radiation map. When using the `surfsph(phi, theta, r, F)` to draw, the value F is the value(also color) above the mesh in the theta-phi-r spatial curved surface defined by theta and phi. In particular, `r` is the 3rd-axis position, not the value.
 
-**Syntax**
-|Code|Function|
+**描述**
+绘制辐射方向图。
+该函数用于绘制辐射方向图。使用 `surfsph(phi, theta, r, F)` 绘图时，数值 F 为由 theta 和 phi 定义的 theta-phi-r 空间曲面网格上的数值（同时也是颜色）。特别地，`r` 是第 3 轴的位置，而不是数值。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`surfsph(phi, theta, r, F)`|Draw a radiation map. The parameters *phi*, *theta*, *r* are the coordinate arrays respectively. And parameter *F* is field matrix(the value or color above the surface). The parameters *phi*, *theta* can be vectors or matrices, but *r* must be a matrix with the same dimensions as *F*. The `surfsph` function first draws the curved surface (which can be seen as the image of the function `r = r(phi, theta)` in some cases ) using *phi*, *theta*, *r*, then renders the color of each point on the surface according to the matrix *F*. |
-|`surfsph(phi, theta, F);`| Draw a radiation map. The parameters *phi*, *theta*, *F* are the coordinate arrays respectively. This is equivalent to `surfsph(phi, theta, F, F)`. |
-|`surfsph(F)`|Draw a radiation map. The x and y coordinates are the column and row indices of the elements in *F* respectively. The *F* is also used to render the colors of the points on the surface.|
+|`surfsph(phi, theta, r, F)`|绘制辐射方向图。参数 *phi*、*theta*、*r* 分别为坐标数组，参数 *F* 为场矩阵（曲面上的数值或颜色）。参数 *phi*、*theta* 可以是向量或矩阵，但 *r* 必须是与 *F* 维度相同的矩阵。`surfsph` 函数先使用 *phi*、*theta*、*r* 绘制曲面（在某些情况下可视为函数 `r = r(phi, theta)` 的图像），再根据矩阵 *F* 渲染曲面上各点的颜色。|
+|`surfsph(phi, theta, F);`|绘制辐射方向图。参数 *phi*、*theta*、*F* 分别为坐标数组。这等价于 `surfsph(phi, theta, F, F)`。|
+|`surfsph(F)`|绘制辐射方向图。x 和 y 坐标分别为 *F* 中元素的列索引和行索引。*F* 同时也用于渲染曲面上各点的颜色。|
 
-**Example**
+**示例**
 
-Example 1:
+示例 1：
 
-The `surfsph` function uses the first three parameters Phi, Theta, R to draw the curved surface and the fourth parameter to determine the color of each point on the surface. 
+`surfsph` 函数使用前三个参数 Phi、Theta、R 绘制曲面，使用第四个参数确定曲面上各点的颜色。
 
 ```msf
 # prepare data
@@ -52,18 +53,18 @@ surfsph(Phi, Theta, R, -F);
 title("color matrix: -F");
 
 ```
-Result:
+结果：
 
 ![surfsph_example_1_ColorMatrixF.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/surfsph_example_1_ColorMatrixF.png)
 
 ![surfsph_example_1_ColorMatrixNegativeF.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/surfsph_example_1_ColorMatrixNegativeF.png)
 
-Example 2: 
+示例 2：
 
 ```msf
 # theta,phi data
-theta = linspace(0, pi, 75);   # theta [0, pi]
-phi = linspace(0, 2.*pi, 45);  # phi [0, 2*pi]
+theta = linspace(0, pi, 75);   # theta [0,pi]
+phi = linspace(0, 2.*pi, 45);  # phi [0,2*pi]
 [T,U] = meshgrid(phi, theta);
 
 n = 10;
@@ -81,11 +82,11 @@ title("surfsph-a classical antenna");
 
 
 figure;
-surfsph(T, U, abs(E)./abs(E), abs(E));
+surfsph(T, U, abs(E)./abs(E),abs(E));
 title("surfsph-a classical antenna:abs(E)");
 
 ```
-Result:
+结果：
 surfsph-a classical antenna:
 
 ![surfsph_example_autocalculation.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/surfsph_example_autocalculation.png)
@@ -94,20 +95,20 @@ surfsph-a classical antenna:abs(E):
 
 ![surfsph_example_abse.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/surfsph_example_absE.png)
 
-**See also**
+**另见**
 [`surf`](surf-zh.md), [`mesh`](mesh-zh.md)
 
-**Special note:**
-Both surf function and surfsph function can draw a radiation plot. The surf function's position inputs *x, y, z* are defined in Cartesian coordinate system, but surfsph function's position inputs are *theta, phi, R* in spherical coordinate system. 
+**特别说明：**
+`surf` 函数和 `surfsph` 函数都可以绘制辐射方向图。`surf` 函数的位置输入 *x、y、z* 定义在笛卡尔坐标系中，而 `surfsph` 函数的位置输入 *theta、phi、R* 定义在球坐标系中。
 
-The following example is used to illustrate the difference between surf function and surfsph function.
+以下示例用于说明 `surf` 函数与 `surfsph` 函数的区别。
 
 ```msf
 numv = 75;
 numt = 45;
 
-theta = linspace(0, 1.*pi, numv);  # theta [0, pi]
-phi = linspace(0, 2.*pi, numt);    # phi [0, 2*pi]
+theta = linspace(0, 1.*pi, numv);  # theta [0,pi]
+phi = linspace(0, 2.*pi, numt);    # phi [0,2*pi]
 [T,U] = meshgrid(phi, theta);
 
 
@@ -132,7 +133,7 @@ title('surf-a_classical_antenna');
 
 
 ```
-Result:
+结果：
 surfsph-a_classical_antenna:
 ![a_classical_antenna_using_surfsph.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/a_classical_antenna_using_surfsph.png)
 

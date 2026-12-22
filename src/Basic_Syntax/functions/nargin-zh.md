@@ -15,16 +15,16 @@ dateCreated: 2022-12-27T07:25:22.150Z
 # nargin
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-Returns the number of input parameters that are given in the call currently of the specified function.
-This function can only be used in a function body.
+**描述**
+返回当前调用指定函数时传入的输入参数个数。
+该函数只能在函数体内使用。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`nargin`|Returns the number of input parameters that are given in the call currently of the specified function.|
+|`nargin`|返回当前调用指定函数时传入的输入参数个数。|
 
-**Example**
+**示例**
 ``` msf
 function fun(a,b,c)
     'nargin is:'
@@ -36,7 +36,7 @@ fun(1)
 fun(1, 2)
         
 ```
-Result:
+结果：
 ```msf
 val =
 nargin is:  
@@ -48,5 +48,5 @@ val =
              2
 ```
 
-**See also**
+**另见**
 [`nargout`](nargout-zh.md)

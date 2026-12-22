@@ -16,18 +16,18 @@ dateCreated: 2022-12-13T07:23:18.418Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
 
-**Description**  
-Loads a script file according to the file path. 
+**描述**  
+根据文件路径加载脚本文件。
 
-In the script command window, directly typing a script name (without the `load` command) will load and run the script from the current folder. This is equivalent to `load("filename");` followed by execution.
+在脚本命令窗口中，直接输入脚本名称（不带 `load` 命令）将从当前文件夹加载并运行该脚本。这等同于执行 `load("filename");` 后再运行。
 
-**Syntax**  
+**语法**  
 
-| Code | Function |
+| 代码 | 功能 |
 |:---|:---|
-| `load('file_path');` | Loads a script file from the specified *`file_path`*. |
+| `load('file_path');` | 从指定的 *`file_path`* 加载脚本文件。 |
 
-**Example**
+**示例**
 
 ```msf
 load('D:\scripts\setup.msf');           # Load a script file
@@ -35,5 +35,5 @@ load('D:\scripts\setup.msf');           # Load a script file
 setup                   # Load and run a script named "setup"
 ```
 
-**See also**
+**另见**
 [`loadproject`](loadproject-zh.md)

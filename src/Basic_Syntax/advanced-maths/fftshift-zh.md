@@ -15,16 +15,16 @@ dateCreated: 2024-01-05T07:43:53.430Z
 # fftshift
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Shifts zero frequency component to center of spectrum.
+**描述**
+将零频分量移到频谱中心。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|` v = fftshift(D);`|Shifts zero frequency component to center of spectrum for *D*.|
-|`v = fftshift(D, dim);`|Shifts zero frequency component to center of spectrum for *D* along the designated dimension *dim*.|
+|` v = fftshift(D);`|将 *D* 的零频分量移到频谱中心。|
+|`v = fftshift(D, dim);`|沿指定维度 *dim* 将 *D* 的零频分量移到频谱中心。|
 
-**Example**
+**示例**
 
 ```msf
 f0 = 20;     # frequency in Hz
@@ -52,8 +52,8 @@ ylabel('abs(x_f)');
 title('amplitude spectrum');
 ```
 
-Result(amplitude spectrum):
+结果（幅度谱）：
 ![fftshift_example_modified.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/fftshift_example_modified.png)
 
-**See also**
+**另见**
 [`fft`](fft-zh.md)

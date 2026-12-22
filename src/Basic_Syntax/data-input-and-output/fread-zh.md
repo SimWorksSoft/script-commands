@@ -15,17 +15,17 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # fread
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Reads specified number of data in the designated type from the designated file and returns the result in a numeric matrix.
+**描述**
+从指定文件中按指定类型读取指定数量的数据，并以数值矩阵的形式返回结果。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = fread( FILENAME, NITEMS, TYPE, SWAPB )`|Reads specified number (NITEMS) of data in the designated type TYPE from file named FILENAME (a string) and returns the result in a numeric matrix.|
+|`out = fread( FILENAME, NITEMS, TYPE, SWAPB )`|从名为 FILENAME（字符串）的文件中按指定类型 TYPE 读取指定数量（NITEMS）的数据，并以数值矩阵的形式返回结果。|
 
-The meanings of the input parameters are as follows:
+输入参数的含义如下：
 - NITEMS
-Number of objects of type TYPE to read from file named FILENAME. If NITEMS is inf(), then `fread` will read from the file named FILENAME until end-of-file is reached.
+从名为 FILENAME 的文件中读取的 TYPE 类型对象的数量。如果 NITEMS 为 inf()，则 `fread` 将一直从名为 FILENAME 的文件中读取，直到文件末尾。
 
 - TYPE
 'char'
@@ -36,8 +36,8 @@ Number of objects of type TYPE to read from file named FILENAME. If NITEMS is in
 'float'
 'double'
 - SWAPB
-0 Do not swap bytes in a word (default).
-1 Do swap the bytes in each word.
+0 不交换字中的字节（默认）。
+1 交换每个字中的字节。
 
-**See also**
+**另见**
 [`fseek`](../basic-operations/fseek-zh.md), [`fwrite`](fwrite-zh.md), [`fclose`](fclose-zh.md), [`fopen`](fopen-zh.md), [`write`](write-zh.md)

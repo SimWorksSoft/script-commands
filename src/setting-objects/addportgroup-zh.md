@@ -15,13 +15,13 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addportgroup
 
 [`FDTD`](https://simworks.net/solver/FDTD)
-**Description**
-Adds a port group to the simulation environment.
+**描述**
+向仿真环境中添加一个端口组。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`addportgroup;`|Adds a port group to the simulation environment.|
+|`addportgroup;`|向仿真环境中添加一个端口组。|
 
-**See also**
+**另见**
 [`addport`](addport-fdtd-zh.md)

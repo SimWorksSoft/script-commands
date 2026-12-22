@@ -15,14 +15,15 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addindexmonitor
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Adds an index monitor to the simulation environment.
 
-**Syntax**
-|Code|Function|
+**描述**
+向仿真环境中添加一个折射率监视器。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`addindexmonitor;`|Adds an index monitor to the simulation environment.|
-|`addindexmonitor(x_pos, y_pos, z_pos);`|Adds an index monitor with designated center position *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment.|
+|`addindexmonitor;`|向仿真环境中添加一个折射率监视器。|
+|`addindexmonitor(x_pos, y_pos, z_pos);`|向仿真环境中添加一个具有指定中心位置 *x_pos*、*y_pos*、*z_pos*（单位：m）的折射率监视器。|
 
-**See also**
+**另见**
 [`addpowermonitor`](addpowermonitor-zh.md), [`addfieldmonitor`](addfieldmonitor-zh.md), [`addtimemonitor`](addtimemonitor-zh.md)

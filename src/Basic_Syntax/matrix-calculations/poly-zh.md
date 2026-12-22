@@ -15,29 +15,29 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # poly
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Converts roots to polynomial.
+**描述**
+将根转换为多项式。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`p = poly(V);`| When *V* is a vector, returns the coefficients of a polynomial, where each root of the polynomial is an element of *V*.|
-|`p = poly(A);`|When *A* is a n-order square matrix, returns N + 1 coefficients of characteristic polynomial of the matrix, $det(λI -A)$.|
+|`p = poly(V);`|当 *V* 为向量时，返回以 *V* 中各元素为根的多项式系数。|
+|`p = poly(A);`|当 *A* 为 n 阶方阵时，返回该矩阵特征多项式 $det(λI -A)$ 的 N + 1 个系数。|
 
-**Example**
-Example 1:
+**示例**
+示例 1：
 
 ```msf
 # example 1
 A = [1 2 3; 4 5 6; 7 8 0];
 p = poly(A)
 ```
-Result:
+结果：
 ```msf
 p =
              1            -6           -72           -27
 ```
-Example 2:
+示例 2：
 
 ```msf
 # example 2
@@ -59,7 +59,7 @@ end
   
 y  
 ```
-Result:
+结果：
 ```msf
 y =
   -1.136868377e-12 +              0i

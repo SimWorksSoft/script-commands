@@ -15,27 +15,27 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # system
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Executes operating system commands. 
+**描述**
+执行操作系统命令。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`out = system( COMMAND )`|The `system` function behaves like the the UNIX system call. The string argument to `system`, COMMAND, is passed directly to the operating system command-line shell for execution. The program waits until the system call is finished.|
+|`out = system( COMMAND )`|`system` 函数的行为类似于 UNIX 系统调用。传递给 `system` 的字符串参数 COMMAND 会直接交由操作系统命令行 Shell 执行。程序会等待该系统调用执行完毕。|
 
-**Example**
-On Linux operating system, the following code will allow the user to edit (create) the file test.r. 
+**示例**
+在 Linux 操作系统上，以下代码允许用户编辑（创建）文件 `test.r`。
 
 ```msf
 system( 'vi test.r' )
 ```
 
-The following code will then load the result of the vi process.
+随后，以下代码将加载 `vi` 编辑完成后的结果。
 ```msf
 load('test.r');
 ```
 
-On Windows operating system, the following code can be used to start the notepad program.
+在 Windows 操作系统上，以下代码可用于启动记事本程序。
 
 ```msf
 system('notepad')

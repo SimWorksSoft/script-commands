@@ -16,20 +16,20 @@ dateCreated: 2022-06-14T08:40:47.121Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
 
-**Description**
+**描述**
 
-Assigns a user‑defined time‑domain signal to an existing source. This command does not create a new source; it modifies the waveform of a source that has already been added to the simulation.
+为现有光源指定用户自定义的时域信号。该命令不会创建新光源，而是修改已添加到仿真中的光源波形。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 | :--- | :--- |
-| `setsourcesignal('name', t, amplitude, phase);` | Sets the time domain signal of source named "name". `t`, `amplitude`, and `phase` are 1D vectors with the same length. The center frequency and bandwidth are automatically estimated from the time signal. |
-| `setsourcesignal('name', t, amplitude, phase, fcentre, bandwidth);` | Allows you to specify the precise center frequency `fcentre` and `bandwidth` (in Hz) that will be used for all simulations. These values are used for materials fits, calculating the mesh, and source limits. |
+| `setsourcesignal('name', t, amplitude, phase);` | 设置名为 `"name"` 的光源的时域信号。`t`、`amplitude` 和 `phase` 为长度相同的一维向量。中心频率和带宽将根据时域信号自动估算。 |
+| `setsourcesignal('name', t, amplitude, phase, fcentre, bandwidth);` | 允许精确指定用于所有仿真的中心频率 `fcentre` 和带宽 `bandwidth`（单位：Hz）。这些值用于材料拟合、网格计算以及光源限制。 |
 
-**Example**
+**示例**
 
-Create a modulated Gaussian pulse and apply it to an existing source:
+创建一个调制高斯脉冲并将其应用于现有光源：
 
 ```msf
 # Add FDTD solver and plane wave source
@@ -56,5 +56,5 @@ phase = 2*pi*f0*t;
 setsourcesignal('FDTD::plane', t, amplitude, phase);
 ```
 
-**See also**
+**另见**
 [`addimportsource`](addimportsource-zh.md)

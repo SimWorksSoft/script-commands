@@ -15,35 +15,35 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getresultdata
 
 [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Gets result data from the specified element. Unlike `getresult`, the result is converted to a matrix before it is returned.
+**描述**
+从指定元件获取结果数据。与 `getresult` 不同，结果在返回前会被转换为矩阵。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`getresultdata`| Lists the names of all elements that contain results in the current group scope and its nested elements. The names are returned as strings. |
-|`getresultdata("element_name")`| Lists all the results of the element named *element_name*. The hierarchy of each result is separated by "/". The names are returned as strings. |
-|`getresultdata("element_name", "result_name")`| Gets the result named *result_name* of the element named *element_name*. The result is returned as a matrix. |
+|`getresultdata`|列出当前组作用域及其嵌套元件中所有包含结果的元件名称。名称以字符串形式返回。|
+|`getresultdata("element_name")`|列出名为 *element_name* 的元件的所有结果。各结果的层级以 "/" 分隔。名称以字符串形式返回。|
+|`getresultdata("element_name", "result_name")`|获取名为 *element_name* 的元件中名为 *result_name* 的结果。结果以矩阵形式返回。|
 
-**Example 1**
-List all elements that contain results.
+**示例 1**
+列出所有包含结果的元件。
 
 ```msf
 getresultdata
 ```
-Result:
+结果：
 ```msf
 val =
 Optical Network Analyzer
 ```
 
-**Example 2**
-Gets the result named *input 1/mode 1/transmission* of the element named *Optical Network Analyzer*.
+**示例 2**
+获取名为 *Optical Network Analyzer* 的元件中名为 *input 1/mode 1/transmission* 的结果。
 
 ```msf
 T = getresultdata("Optical Network Analyzer", "input 1/mode 1/transmission")
 ```
-Result (not all results are listed here):
+结果（此处未列出全部结果）：
 ```msf
 T =
   -0.0598284433 - 0.258910315i
@@ -53,5 +53,5 @@ T =
 ...
 ```
 
-**See also**
+**另见**
 [`getresult`](getresult-zh.md), [`getdata`](getdata-zh.md)

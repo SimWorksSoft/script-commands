@@ -16,47 +16,47 @@ dateCreated: 2022-12-27T07:25:22.150Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
 
-**Description**
+**描述**
 
-Analytically calculates angular radiance, luminance, and CIE 1931 tristimulus values for electric dipoles in an isotropic or z-birefringent planar multilayer stack. For unpatterned 1D stacks this approach is much more efficient than full-vector FDTD simulations.
+解析计算各向同性或 z 轴双折射平面多层膜堆中电偶极子的角辐射亮度、亮度和 CIE 1931 三刺激值。对于无图形化的一维膜堆，该方法比全矢量 FDTD 仿真高效得多。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 |:---|:---|
-| `result = stackdipole(n, d, f, z, dipole_spec);` | Calculates dipole emission with default optional arguments. |
-| `result = stackdipole(n, d, f, z, dipole_spec, orientation, res, direction, ef, st, rd);` | Calculates dipole emission with all positional optional arguments. |
-| `result = stackdipole(n, d, f, z, dipole_spec, options);` | Calculates dipole emission with optional arguments passed in a structure. |
+| `result = stackdipole(n, d, f, z, dipole_spec);` | 使用默认可选参数计算偶极子发射。 |
+| `result = stackdipole(n, d, f, z, dipole_spec, orientation, res, direction, ef, st, rd);` | 使用所有位置可选参数计算偶极子发射。 |
+| `result = stackdipole(n, d, f, z, dipole_spec, options);` | 使用通过结构体传入的可选参数计算偶极子发射。 |
 
-The meanings of the parameters in the above tabulation are illustrated as following:
+上表中各参数的含义说明如下：
 
-| name | type | default | description |
+| 名称 | 类型 | 默认值 | 描述 |
 |:---|:---|:---|:---|
-| `n` | vector, matrix, or array | | Refractive indices of each layer. Isotropic non-dispersive: Nlayers $\times$ 1 (or a scalar when Nlayers $= 1$). Isotropic dispersive: Nlayers $\times$ Nfreqs. z-birefringent non-dispersive: Nlayers $\times$ 3 with components $[n_x, n_y, n_z]$. z-birefringent dispersive: Nlayers $\times$ Nfreqs $\times$ 3. Only z birefringence is supported, so $n_x = n_y$ is required. Compatibility note: when Nfreqs $= 3$, an Nlayers $\times$ 3 input is shape-ambiguous with isotropic-dispersive data; the same content-assisted rule as `stackfield` is used — if every layer satisfies $n_x \approx n_y$ within the anisotropy tolerance, interpret as static z-birefringent $\times$3; otherwise interpret as legacy isotropic dispersive data across three frequency points. |
-| `d` | vector or scalar | | Layer thicknesses in meters (Nlayers column vector). A scalar `d` is broadcast to all layers defined by a valid `n` layout. |
-| `f` | vector | | Positive, strictly monotonic frequency vector in Hz. |
-| `z` | scalar or vector | | Dipole position(s) measured from the stack bottom. Unit is in meters. |
-| `dipole_spec` | vector or matrix | | Dipole spectrum treated as a power intensity distribution. One dipole: length Nfreqs. Multiple dipoles: Ndipoles $\times$ Nfreqs. |
-| `orientation` | string or cell | `"rand"` | `"rand"`/`"random"`, `"vert"`/`"vertical"`, or `"horz"`/`"horizontal"`. A cell with one orientation string per dipole is also supported. |
-| `res` | scalar | 1000 | Number of far-field angular samples. Fractional values are floored. Minimum accepted value: 1. The default grid is $\theta = 90 \times (0:\mathrm{res}-1)/\mathrm{res}$ degrees (90° excluded). |
-| `direction` | scalar | 1 | Far-field half-space: `1` for upper output, `-1` for lower output. |
-| `ef` | scalar or vector | 1 | Exciton formation ratio. Scalar or length Ndipoles. |
-| `st` | scalar or vector | 0.25 | Singlet ratio. Scalar or length Ndipoles. |
-| `rd` | scalar or vector | 1 | Relative radiative decay. Scalar or length Ndipoles. |
-| `options` | structure | | Optional fields: `orientation`, `res`, `theta`, `direction`, `ef`, `st`, `rd`, `incoherent_propagation`. If `theta` is supplied, it specifies the output angular samples in degrees and must contain at least two angles, each in $[0, 90)$. `incoherent_propagation` is an Nlayers numeric 0/1 vector. Lossless isotropic and z-birefringent incoherent layers are supported; a dipole cannot be located inside an incoherent layer; lossy incoherent layers remain unsupported. |
+| `n` | vector, matrix, or array | | 各层折射率。各向同性非色散：Nlayers $\times$ 1（当 Nlayers $= 1$ 时可为标量）。各向同性色散：Nlayers $\times$ Nfreqs。z 轴双折射非色散：Nlayers $\times$ 3，分量为 $[n_x, n_y, n_z]$。z 轴双折射色散：Nlayers $\times$ Nfreqs $\times$ 3。仅支持 z 轴双折射，因此要求 $n_x = n_y$。兼容性说明：当 Nfreqs $= 3$ 时，Nlayers $\times$ 3 输入与各向同性色散数据存在形状歧义；采用与 `stackfield` 相同的内容辅助规则——若每一层都在各向异性容差内满足 $n_x \approx n_y$，则按静态 z 轴双折射 $\times$3 解释；否则按三个频率点的旧版各向同性色散数据解释。 |
+| `d` | vector or scalar | | 各层厚度，单位为米（Nlayers 列向量）。标量 `d` 会广播到由有效 `n` 布局定义的所有层。 |
+| `f` | vector | | 正的严格单调频率向量，单位为 Hz。 |
+| `z` | scalar or vector | | 从膜堆底部量起的偶极子位置，单位为米。 |
+| `dipole_spec` | vector or matrix | | 作为功率强度分布处理的偶极子光谱。单个偶极子：长度为 Nfreqs；多个偶极子：Ndipoles $\times$ Nfreqs。 |
+| `orientation` | string or cell | `"rand"` | `"rand"`/`"random"`、`"vert"`/`"vertical"` 或 `"horz"`/`"horizontal"`。也支持为每个偶极子提供一个方向字符串的元胞数组（cell）。 |
+| `res` | scalar | 1000 | 远场角度采样点数。小数值向下取整，最小允许值为 1。默认网格为 $\theta = 90 \times (0:\mathrm{res}-1)/\mathrm{res}$ 度（不包含 90°）。 |
+| `direction` | scalar | 1 | 远场半空间：`1` 表示向上输出，`-1` 表示向下输出。 |
+| `ef` | scalar or vector | 1 | 激子形成比例。标量或长度为 Ndipoles 的向量。 |
+| `st` | scalar or vector | 0.25 | 单重态比例。标量或长度为 Ndipoles 的向量。 |
+| `rd` | scalar or vector | 1 | 相对辐射衰减。标量或长度为 Ndipoles 的向量。 |
+| `options` | structure | | 可选字段：`orientation`、`res`、`theta`、`direction`、`ef`、`st`、`rd`、`incoherent_propagation`。若提供 `theta`，则指定输出角度采样点（单位：度），且至少包含两个角度，每个角度均需位于 $[0, 90)$ 内。`incoherent_propagation` 为长度为 Nlayers 的 0/1 数值向量。支持无损各向同性和 z 轴双折射非相干层；偶极子不能位于非相干层内部；不支持有损非相干层。 |
 
-The output `result` is a matrixdataset named `"Dipole emission"` containing the following results:
+输出 `result` 是一个名为 `"Dipole emission"` 的 `matrixdataset`，包含以下结果：
 
-| Output | Description |
+| 输出 | 描述 |
 |:---|:---|
-| `result.theta` | Emission angle parameter in degrees. |
-| `result.radiance` | Angular radiance (W/steradian/m²). |
-| `result.luminance` | Angular luminance (cd/m²). |
-| `result.xtristimulus` | CIE 1931 X tristimulus. |
-| `result.ytristimulus` | CIE 1931 Y tristimulus. |
-| `result.ztristimulus` | CIE 1931 Z tristimulus. |
+| `result.theta` | 发射角参数，单位为度。 |
+| `result.radiance` | 角辐射亮度（W/steradian/m²）。 |
+| `result.luminance` | 角亮度（cd/m²）。 |
+| `result.xtristimulus` | CIE 1931 X 三刺激值。 |
+| `result.ytristimulus` | CIE 1931 Y 三刺激值。 |
+| `result.ztristimulus` | CIE 1931 Z 三刺激值。 |
 
-**Example**
+**示例**
 
 ```msf
 clear;
@@ -88,5 +88,6 @@ options.theta = linspace(0, 30, 100);
 result = stackdipole(n, d, f, z, spectrum, options);
 ```
 
-**See also**
+**另见**
+
 [`stackpurcell`](stackpurcell-zh.md)

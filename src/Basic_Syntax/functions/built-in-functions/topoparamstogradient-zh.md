@@ -15,13 +15,17 @@ dateCreated: 2022-12-27T07:25:22.150Z
 # topoparamstogradient
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-`topoparamstogradient` is used in the inverse design workflow to calculate the gradient field of the objective function with respect to the topology optimization parameters. It is synergistic with `topoparamstoindex`.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+`topoparamstogradient` 用于逆向设计工作流中，计算目标函数相对于拓扑优化参数的梯度场。它与 `topoparamstoindex` 协同工作。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`dF_drho = topoparamstogradient(params, rho, dF_dEps);`| The parameters `params` and `rho` are consistent with the requirements of `topoparamstoindex`. `dF_dEps` is the gradient field of the objective function with respect to the permittivity distribution. `dF_drho` is the output gradient field of the objective function with respect to the original topology parameters.|
+|`dF_drho = topoparamstogradient(params, rho, dF_dEps);`|参数 `params` 和 `rho` 的要求与 `topoparamstoindex` 一致。`dF_dEps` 为目标函数相对于介电常数分布的梯度场，`dF_drho` 为输出的目标函数相对于原始拓扑参数的梯度场。|
 
-**See also**
+**另见**
+
 [`topoparamstoindex`](topoparamstoindex-zh.md)

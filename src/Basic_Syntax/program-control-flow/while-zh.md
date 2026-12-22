@@ -15,25 +15,25 @@ dateCreated: 2022-12-13T07:15:13.580Z
 # while
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-While the expression is true, executes the statement.
+**描述**
+当表达式为真时，重复执行语句。
 
-**Syntax**
-While the expression is true, executes the statement.
+**语法**
+当 `expression` 为真时，执行 `statement`。
 ```msf
 while expression
     statement;
 end
 ```
 
-or
+或
 ```msf
 while (expression){
     statement;
 }
 ```
 
-**Example**  
+**示例**  
 ```msf
 i = 0;
 while i <= 5
@@ -42,7 +42,7 @@ while i <= 5
 end
 ```
 
-or
+或
 
 ```msf
 i = 0;
@@ -52,7 +52,7 @@ while (i <= 5){
 }
 ```
 
-Result:
+结果：
 ```msf
 i = 0
 i = 1
@@ -62,5 +62,5 @@ i = 4
 i = 5
 ```
 
-**See also**
+**另见**
 [`if`](if-zh.md), [`for`](for-zh.md)

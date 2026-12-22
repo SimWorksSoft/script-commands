@@ -15,17 +15,17 @@ dateCreated: 2024-01-05T07:43:53.430Z
 # fft
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Fast Fourier Transform Algorithm.
+**描述**
+快速傅里叶变换算法。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|` v = fft(D);`|Calculates  the discrete Fourier transform (DFT) of D using a fast Fourier transform (FFT) algorithm.|
-|` v = fft(D, N, dim);`|Calculates  the *N* point discrete Fourier transform (DFT)  of D using a fast Fourier transform (FFT) algorithm.|
-|` v = fft(D, N, dim);`|Calculates  the *N* point discrete Fourier transform (DFT)  of D along the dimension designated by *dim* using a fast Fourier transform (FFT) algorithm.|
+|` v = fft(D);`|使用快速傅里叶变换（FFT）算法计算 D 的离散傅里叶变换（DFT）。|
+|` v = fft(D, N, dim);`|使用快速傅里叶变换（FFT）算法计算 D 的 *N* 点离散傅里叶变换（DFT）。|
+|` v = fft(D, N, dim);`|使用快速傅里叶变换（FFT）算法沿指定维度 *dim* 计算 D 的 *N* 点离散傅里叶变换（DFT）。|
 
-**Example**
+**示例**
 ```msf
 f1 = 10;     # frequency in Hz
 f2 = 15;
@@ -52,8 +52,8 @@ ylabel('abs(x_f)');
 title('amplitude spectrum');
 ```
 
-Result(amplitude spectrum):
+结果（幅度谱）：
 ![fft_example_modified.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/fft_example_modified.png)
 
-**See also**
+**另见**
 [`fftshift`](fftshift-zh.md)

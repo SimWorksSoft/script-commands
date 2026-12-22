@@ -16,17 +16,17 @@ dateCreated: 2022-12-13T07:15:13.580Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
 
-**Description**
+**描述**
 
-`and` is a logical operator that returns `true` if both operands are `true`; otherwise it returns `false`. In the software, `true` is represented as `1` and `false` as `0`.
+`and` 是逻辑运算符，当两个操作数均为 `true` 时返回 `true`，否则返回 `false`。在软件中，`true` 表示为 `1`，`false` 表示为 `0`。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 |:---|:---|
-| `expr1 and expr2` | Logical AND. Returns `1` if both `expr1` and `expr2` are `true`; otherwise returns `0`. Equivalent to `expr1 & expr2`. |
+| `expr1 and expr2` | 逻辑与。当 `expr1` 和 `expr2` 均为 `true` 时返回 `1`，否则返回 `0`。等价于 `expr1 & expr2`。 |
 
-**Example**
+**示例**
 
 ```msf
 a = 1;
@@ -37,7 +37,7 @@ c
 d
 ```
 
-Result:
+结果：
 
 ```msf
 c = 
@@ -46,5 +46,5 @@ d =
 0
 ```
 
-**See also**
+**另见**
 [`or`](or-zh.md)

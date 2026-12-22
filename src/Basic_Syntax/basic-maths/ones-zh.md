@@ -15,19 +15,19 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # ones
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Creates a matrix filled with ones. If the inputs are two scalars, then creates a matrix of 1s with dimensions N x M.
-If the input is a 2 element matrix, then creates a matrix with row and column dimensions equal to A[1] and A[2] respectively. This is useful when used in conjunction with `size()`:
+**描述**
+创建一个全为 1 的矩阵。如果输入为两个标量，则创建一个尺寸为 N x M 的全 1 矩阵。
+如果输入是一个包含 2 个元素的矩阵，则创建一个行数和列数分别等于 A[1] 和 A[2] 的矩阵。与 `size()` 配合使用时非常有用：
 
 `ones( size( X ) )`
 
-will return a matrix of ones the same size as X.
+将返回一个与 X 尺寸相同的全 1 矩阵。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = ones ( M , N )`|Creates a matrix of ones with number of rows and columns specified by two scalars (M - rows, and N - columns).|
-|`out = ones ( A )`|Creates a matrix of ones with number of rows and columns specified by a 1 * 2 matrix (A(1) - rows, and A(2) - columns).|
+|`out = ones ( M , N )`|创建一个由两个标量指定行数和列数的全 1 矩阵（M 为行数，N 为列数）。|
+|`out = ones ( A )`|创建一个由 1 * 2 矩阵指定行数和列数的全 1 矩阵（A(1) 为行数，A(2) 为列数）。|
 
-**See also**
+**另见**
 [`zeros`](zeros-zh.md)

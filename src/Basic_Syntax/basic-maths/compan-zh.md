@@ -15,15 +15,16 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # compan
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Companion matrix.
 
-If the input *P* is a (n+1)-vector, `compan( P )` is the n-by-n companion matrix whose first row is -P(2:n+1)/P(1).
+**描述**
+伴随矩阵。
 
-**Syntax**
-|Code|Function|
+如果输入 *P* 是一个 (n+1) 维向量，则 `compan( P )` 返回一个 n×n 的伴随矩阵，其第一行为 -P(2:n+1)/P(1)。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = compan( P );`|Returns the companion matrix of *P* . |
+|`out = compan( P );`|返回 *P* 的伴随矩阵。|
 
-**See also**
+**另见**
 [`inv`](../matrix-calculations/inv-zh.md)

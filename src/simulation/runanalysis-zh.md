@@ -15,20 +15,26 @@ dateCreated: 2022-06-14T08:40:58.420Z
 # runanalysis
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Runs the analysis script in the analysis group.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+运行分析组中的分析脚本。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`runanalysis;`|Runs the  analysis scripts in all analysis groups.|
-|`runanalysis('analysis_group');`|Runs the analysis script in the analysis group named *'analysis_group'* . |
+|`runanalysis;`|运行所有分析组中的分析脚本。|
+|`runanalysis('analysis_group');`|运行名为 *'analysis_group'* 的分析组中的分析脚本。|
 
-**Example**
-Runs the analysis script in the analysis group  named 'Analysis_Group_Test_1' in FDTD.
+**示例**
+
+运行 FDTD 中名为 `'Analysis_Group_Test_1'` 的分析组中的分析脚本。
 ```msf
 runanalysis('FDTD::Analysis_Group_Test_1');
 
 ```
-**See also**
+
+**另见**
+
 [`run`](run-zh.md)

@@ -14,9 +14,9 @@ dateCreated: 2022-06-14T08:40:10.224Z
 
 # 数据获取
 
-**This section introduces the functions that can be used to get properties and result data from objects.**
+**本节介绍可用于从对象获取属性和结果数据的函数。**
 
-## Accessing data
+## 获取数据
 
 - [`get`](get-zh.md)
 - [`getnamed`](getnamed-zh.md)
@@ -43,18 +43,19 @@ dateCreated: 2022-06-14T08:40:10.224Z
 - [`getattribute`](getattribute-zh.md)
 - [`getcommands`](getcommands-zh.md)
 
-## Accessing data in sweep 
+## 获取扫描数据
 
 - [`havesweepoptdata`](havesweepoptdata-zh.md)
 - [`getsweepoptdata`](getsweepoptdata-zh.md)
 
-## Accessing data in EME
+## 获取 EME 数据
 
 - [`getemeanalysis`](getemeanalysis-zh.md)
 - [`getemesweep`](getemesweep-zh.md)
 
-## Accessing data in Interconnect
+## 获取 Interconnect 数据
 
 - [`getports`](getports-zh.md)
+- [`getrectangle`](getrectangle-zh.md)
 - [`getresult`](getresult-zh.md)
 - [`getresultdata`](getresultdata-zh.md)

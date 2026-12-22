@@ -16,29 +16,29 @@ dateCreated: 2022-12-13T07:15:13.580Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
 
-**Description**
+**描述**
 
-`true` is a Boolean constant representing the logical value "true". In the software, `true` is numerically represented as `1`.
+`true` 是一个布尔常量，表示逻辑值“真”。在软件中，`true` 在数值上表示为 `1`。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 |:---|:---|
-| `true` | Returns the Boolean value `true`, which is equivalent to `1` in numeric contexts. |
+| `true` | 返回布尔值 `true`，在数值上下文中等价于 `1`。 |
 
-**Example**
+**示例**
 
 ```msf
 flag = true;
 flag
 ```
 
-Result:
+结果：
 
 ```msf
 flag = 
 1
 ```
 
-**See also**
+**另见**
 [`false`](false-zh.md)

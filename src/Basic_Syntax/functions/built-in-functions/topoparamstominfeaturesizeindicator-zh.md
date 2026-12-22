@@ -16,25 +16,27 @@ dateCreated: 2022-12-27T07:25:22.150Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
 
-**Description**
-In topology optimization, `topoparamstominfeaturesizeindicator` is a low-level core function that computes the minimum feature size constraint metric for the current design. Together with `topoparamstominfeaturegradient`, it forms the automated implementation mechanism for minimum feature size constraints, ensuring a balance between manufacturability (i.e., satisfying minimum line width and spacing requirements) and performance.
+**描述**
 
-**Syntax**
+在拓扑优化中，`topoparamstominfeaturesizeindicator` 是一个底层核心函数，用于计算当前设计的最小特征尺寸约束指标。它与 `topoparamstominfeaturegradient` 共同构成最小特征尺寸约束的自动化实现机制，确保在可制造性（即满足最小线宽和间距要求）与性能之间取得平衡。
 
-| Code | Function |
+**语法**
+
+| 代码 | 功能 |
 | :--- | :--- |
-| `indicator = topoparamstominfeaturesizeindicator(params, rho);` | `params` is a structure controlling the feature size constraint and filtering parameters. `rho` is the original design variable matrix. `indicator` is a scalar representing the degree of violation of the constraint for the current design. |
+| `indicator = topoparamstominfeaturesizeindicator(params, rho);` | `params` 为控制特征尺寸约束和滤波参数的结构体；`rho` 为原始设计变量矩阵；`indicator` 为标量，表示当前设计违反约束的程度。 |
 
-`params` Structure Parameter Description
+`params` 结构体参数说明
 
-| Name | Unit | Default | Description |
+| 名称 | 单位 | 默认值 | 描述 |
 | :--- | :--- | :--- | :--- |
-| `filter_radius` | m | 2e-7 | Filter radius, defining the precision of the size constraint. |
-| `beta` | | 12 | Steepness of the projection filter; larger values lead to sharper transitions between materials. |
-| `eta` | | 0.5 | Binarization threshold; values are in the range [0,1]. Values <0.5 bias the design toward the lower permittivity material, >0.5 toward the higher permittivity material. |
-| `dx` / `dy` / `dz` | m | | Grid spacing in the design region. For 2D topology optimization, `dz` must be set to 0. |
+| `filter_radius` | m | 2e-7 | 滤波半径，定义尺寸约束的精度。 |
+| `beta` | | 12 | 投影滤波器的陡峭度；值越大，材料之间的过渡越锐利。 |
+| `eta` | | 0.5 | 二值化阈值，取值范围为 [0,1]。小于 0.5 时设计偏向低介电常数材料，大于 0.5 时偏向高介电常数材料。 |
+| `dx` / `dy` / `dz` | m | | 设计区域的网格间距。对于二维拓扑优化，`dz` 必须设为 0。 |
 
-**Example**  
+**示例**
+
 ```msf
 clearall;
 
@@ -59,5 +61,6 @@ topo_rho(80:85,80:85)=0.5;
 violation = topoparamstominfeaturesizeindicator(params,topo_rho)
 ```
 
-**See also**
+**另见**
+
 [`topoparamstominfeaturegradient`](topoparamstominfeaturegradient-zh.md)

@@ -15,13 +15,13 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # clearall
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Clears all workspace variables.
+**描述**
+清除所有工作区变量。
 
-**Syntax**
-|Code|	Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`clearall;`|Clears all workspace variables and returns the number of variables cleared successfully.|
+|`clearall;`|清除所有工作区变量，并返回成功清除的变量数量。|
 
-**See also**
+**另见**
 [`clear`](clear-zh.md)

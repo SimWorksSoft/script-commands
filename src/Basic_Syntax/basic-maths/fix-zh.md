@@ -15,21 +15,23 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # fix
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Rounds each element of matrix X to the nearest integer towards zero.
 
-**Syntax**
-|Code| Function |
+**描述**
+将矩阵 X 的每个元素向零方向取整为最接近的整数。
+
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = fix(X);`|Rounds each element of matrix X to the nearest integer towards zero.|
+|`out = fix(X);`|将矩阵 X 的每个元素向零方向取整为最接近的整数。|
 
-**Example**
+**示例**
 ```msf
 X = [-1.5, 2.3; 1.5 ,0]
 
 out = fix(X)
 ```
-Result:
+
+结果：
 ```msf
 X =
           -1.5           2.3
@@ -40,5 +42,5 @@ out =
 
 ```
 
-**See also**
+**另见**
 [`ceil`](ceil-zh.md), [`floor`](floor-zh.md), [`round`](round-zh.md), [`sign`](sign-zh.md), [`abs`](abs-zh.md)

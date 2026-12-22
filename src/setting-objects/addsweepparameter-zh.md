@@ -15,16 +15,16 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addsweepparameter
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds a parameter to a parameter sweep, optimization or S-matrix sweep item.
+**描述**
+向参数扫描、优化或 S 矩阵扫描项添加一个参数。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`addsweepparameter('name', 'path_or_port');`|String form: an object property path, or an S-matrix port name whose Mode ID is 1.|
-|`addsweepparameter('name', para);`|Struct form: the fields are listed in the parameter struct section.|
+|`addsweepparameter('name', 'path_or_port');`|字符串形式：对象属性路径，或 Mode ID 为 1 的 S 矩阵端口名称。|
+|`addsweepparameter('name', para);`|结构体形式：各字段参见参数结构体说明。|
 
-**Example 1**
+**示例 1**
 ```msf
 # add a parameter sweep
 addsweep(0);
@@ -45,7 +45,7 @@ para.Units = 'microns';
 addsweepparameter('width_sweep', para);
 ```
 
-**Example 2**
+**示例 2**
 ```msf
 addsweep(1);  # add an optimization
 
@@ -60,7 +60,7 @@ para.Units = 'microns';
 addsweepparameter('optimization', para);  # add the parameter to the sweep
 ```
 
-**Example 3**
+**示例 3**
 ```msf
 addsweep(2);  # add an S-matrix sweep
 pm = struct;
@@ -74,5 +74,5 @@ pm2.['Mode ID'] = 1;
 addsweepparameter('s-matrix sweep', pm2);
 ```
 
-**See also**
+**另见**
 [`removesweepparameter`](removesweepparameter-zh.md), [`setsweep`](setsweep-zh.md), [`loadfullportmodes`](loadfullportmodes-zh.md)

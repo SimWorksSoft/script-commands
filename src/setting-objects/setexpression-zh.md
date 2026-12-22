@@ -15,20 +15,21 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # setexpression
 
 [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Sets the specified property of the specified element to an expression.
 
-**Syntax**
-|Code|Function|
-|:---|:---|
-|`setexpression("element", "property_name", "expression");`|Sets the property *property_name* of the element named *element* to the expression *expression*.|
+**描述**
+将指定元件的指定属性设置为表达式。
 
-**Example**
-Set the insertion loss of the element named *coupler_1* to the expression `sqrt(2)/2`.
+**语法**
+| 代码 | 功能 |
+| :--- | :--- |
+| `setexpression("element", "property_name", "expression");` | 将名为 *element* 的元件的 *property_name* 属性设置为表达式 *expression*。 |
+
+**示例**
+将名为 *coupler_1* 的元件的插入损耗设置为表达式 `sqrt(2)/2`。
 
 ```msf
 setexpression("coupler_1", "insertion loss", "sqrt(2)/2");
 ```
 
-**See also**
+**另见**
 [`set`](set-zh.md), [`setposition`](setposition-zh.md)

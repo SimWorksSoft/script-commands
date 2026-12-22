@@ -15,21 +15,21 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # prod
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Computes the product of the elements of A (if *A* is a vector). If A is a matrix, returns a row vector containing the products of each column.
+**描述**
+计算 *A* 中元素的乘积（如果 *A* 是向量）。如果 *A* 是矩阵，则返回一个包含每一列元素乘积的行向量。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = prod ( A );`|Computes the product of the elements of A (if *A* is a vector). If *A* is a matrix, returns a row vector containing the products of each column.|
+|`out = prod ( A );`|计算 *A* 中元素的乘积（如果 *A* 是向量）。如果 *A* 是矩阵，则返回一个包含每一列元素乘积的行向量。|
 
-**Example**
+**示例**
 ```msf
 A = [1, 2; 3, 6]
 
 b = prod(A)
 ```
-Result:
+结果：
 ```msf
 A =
              1             2
@@ -38,5 +38,5 @@ b =
              3            12
 
 ```
-**See also**
+**另见**
 [`mod`](mod-zh.md), [`cumprod`](cumprod-zh.md)

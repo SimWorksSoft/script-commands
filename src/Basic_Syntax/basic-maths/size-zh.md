@@ -15,23 +15,23 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # size
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-The `size` function returns the size of the input argument.
+**描述**
+`size` 函数返回输入参数的尺寸。
 
-**Syntax**
-Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`size( A )`|Returns the size of the object *A*.|
+|`size( A )`|返回对象 *A* 的尺寸。|
 
-For different object, `size` function returns different result:
-- numeric
-`size` returns a matrix whose 1st element is the number of rows, and whose 2nd element is the number of columns.
+对于不同的对象，`size` 函数返回不同的结果：
+- 数值型（numeric）
+`size` 返回一个矩阵，其第 1 个元素为行数，第 2 个元素为列数。
 
-- struct 
-For struct input, `size` returns number of elements of struct.
+- 结构体（struct）
+对于结构体输入，`size` 返回结构体的元素个数。
 
-- cell
-For cell input, `size` returns a matrix whose 1st element is the number of rows, and whose 2nd element is the number of columns.
+- 元胞数组（cell）
+对于元胞数组输入，`size` 返回一个矩阵，其第 1 个元素为行数，第 2 个元素为列数。
 
-**See also**
+**另见**
 [`length`](length-zh.md), [`show`](../basic-operations/show-zh.md)

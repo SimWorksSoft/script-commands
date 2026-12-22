@@ -15,26 +15,29 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # cumprod
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Computes the running or cumulative product of the input.
 
-**Syntax**
-|Code| Function |
+**描述**
+计算输入的累乘积。
+
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = cumprod ( A );`|Computes the running or cumulative product of the input *A*. If the input is a rectangular matrix, then the cumulative product operation is performed over each column of the matrix respectively.|
+|`out = cumprod ( A );`|计算输入 *A* 的累乘积。如果输入为矩形矩阵，则分别对矩阵的每一列执行累乘运算。|
 
-**Example**
+**示例**
 
 ```msf
 a = 1:4 
 b = cumprod (a) 
 ```
-Result:
+
+结果：
 ```msf
 a =
              1             2             3             4
 b =
              1             2             6            24
 ```
-**See also**
+
+**另见**
 [`cumsum`](cumsum-zh.md)

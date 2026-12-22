@@ -15,23 +15,23 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # printf
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-This `printf` function is a limited implementation of the C-language `printf()`, and does not support all C-language data types.
+**描述**
+此 `printf` 函数是 C 语言 `printf()` 的受限实现，不支持所有 C 语言数据类型。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = printf ( formatstring , VARi ... )`|Formatted printing.|
+|`out = printf ( formatstring , VARi ... )`|格式化打印输出。|
 
-The meanings of the input parameters are as follows:
+输入参数的含义如下：
 - formatstring
-This parameter must be a valid `printf` format string.
+该参数必须是有效的 `printf` 格式字符串。
 - VARi
-VARi are any number of constants or variables that match the format string. `printf` cannot print out vector, matrix, or struct objects as a whole. Valid print objects are strings, constants, and scalars.
+VARi 为任意数量与格式字符串匹配的常量或变量。`printf` 无法将向量、矩阵或结构体对象作为一个整体打印输出。有效的打印对象为字符串、常量和标量。
 
-**Example**
+**示例**
 
-The following shows how one might print out the annotated contents of a matrix.
+以下示例展示了如何打印带标注的矩阵内容。
 ```msf
 a = rand(2,3);
 a_size = size(a);
@@ -44,7 +44,7 @@ for(i = 1 : a_size(1))
   end
 end
 ```
-Result:
+结果：
 ```msf
 a[1;1] = 0.110975
 a[1;2] = 0.773031
@@ -54,10 +54,10 @@ a[2;2] = 0.956544
 a[2;3] = 0.228156
 
 ```     
-However, it would be more efficient to use:
+不过，使用以下命令会更高效：
 ```msf
 print(a);
 ```
 
-**See also**
+**另见**
 [`fprintf`](fprintf-zh.md), [`sprintf`](sprintf-zh.md), [`write`](write-zh.md), [`fread`](fread-zh.md)

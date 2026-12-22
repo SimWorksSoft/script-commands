@@ -15,13 +15,13 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addresultvariable
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Adds a new result variable to the selected analysis group.
+**描述**
+向所选分析组添加一个新的结果变量。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`addresultvariable('value_name');`|Adds a new result variable named *'value_name'* to the selected analysis group.|
+|`addresultvariable('value_name');`|向所选分析组添加一个名为 *'value_name'* 的新结果变量。|
 
-**See also**
+**另见**
 [`addsetupvariable`](addsetupvariable-zh.md)

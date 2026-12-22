@@ -14,9 +14,9 @@ dateCreated: 2022-06-14T08:41:08.154Z
 
 # 数据可视化
 
-**This section introduces the functions providing various kinds of methods to visualize  data.**
+**本节介绍提供多种数据可视化方法的函数。**
 
-## Graphics
+## 图形绘制
 
 - [`visualize`](visualize-zh.md)
 - [`add2visualizer`](add2visualizer-zh.md)
@@ -30,7 +30,7 @@ dateCreated: 2022-06-14T08:41:08.154Z
 - [`smithchart`](smithchart-zh.md)
 - [`surfsph`](surfsph-zh.md)
 
-## Graphics Formatting
+## 图形格式化
 
 - [`figure`](figure-zh.md)
 - [`subplot`](subplot-zh.md)

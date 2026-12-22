@@ -15,17 +15,18 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # cos
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Computes the cosine.
 
-The trigonometric functions are scalar functions. The return value is the result of the trigonometric operation performed on the input, element by element.
+**描述**
+计算余弦值。
 
-All the trigonometric functions use the C language math library functions, so details about the ranges and error conditions can be found by examining the appropriate manual pages on your system.
+三角函数均为标量函数，返回值为对输入逐元素执行三角运算的结果。
 
-**Syntax**
-|Code| Function|
+所有三角函数均调用 C 语言数学库函数，因此关于取值范围和错误条件的详细信息，请查阅系统对应的手册页。
+
+**语法**
+|代码| 功能|
 |:---|:---|
-|`out = cos( A );`| Computes the cosine.|
+|`out = cos( A );`|计算余弦值。|
 
-**See also**
+**另见**
 [`sin`](sin-zh.md)

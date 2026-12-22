@@ -15,17 +15,17 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # squeeze
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Removes singleton dimensions.
+**描述**
+删除长度为 1 的维度（单一维度）。
 
-**Syntax**
-|Code| Function|
-|:---|:---
-|`squeeze(A)`| Returns an array with the same elements as A, but with all singleton dimensions removed.|
+**语法**
+|代码| 功能|
+|:---|:---|
+|`squeeze(A)`| 返回一个与 A 包含相同元素的数组，但删除了所有长度为 1 的维度。|
 
-**Example**
+**示例**
 
-code: 
+代码：
 
 ``` msf
 a=[1,2,3]
@@ -33,7 +33,7 @@ a(:,:,2) = [4,5,6]  # matrix size is 1-3-2
 b=squeeze(a)        # matrix size is 3-2
 ```
 
-Result:
+结果：
 ```msf
 a =
              1             2             3

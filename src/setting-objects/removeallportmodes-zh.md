@@ -15,18 +15,19 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # removeallportmodes
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`EME`](https://simworks.net/solver/EME)
-**Description**
-Removes all Port×Mode rows from an S-matrix sweep, which is the *Remove All PortModes* action in the GUI.
 
-**Syntax**
-|Code|Function|
-|:---|:---|
-|`removeallportmodes('name');`|Removes all Port×Mode rows from an S-matrix sweep.|
+**描述**
+从 S 矩阵扫描中移除所有端口×模式（Port×Mode）行，对应 GUI 中的 *Remove All PortModes* 操作。
 
-**Example**
+**语法**
+| 代码 | 功能 |
+| :--- | :--- |
+| `removeallportmodes('name');` | 从 S 矩阵扫描中移除所有端口×模式行。 |
+
+**示例**
 ```msf
 removeallportmodes('sparams');
 ```
 
-**See also**
+**另见**
 [`loadfullportmodes`](loadfullportmodes-zh.md), [`removesweepparameter`](removesweepparameter-zh.md)

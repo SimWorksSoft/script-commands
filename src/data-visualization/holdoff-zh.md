@@ -15,13 +15,14 @@ dateCreated: 2022-06-14T08:41:08.154Z
 # holdoff
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Clears the plot in the current figure and reset the figure properties so that the new plot can be shown in the current figure alone.
 
-**Syntax**
-|Code| Function |
+**描述**
+清除当前图形中的绘图并重置图形属性，使新绘图能够单独显示在当前图形中。
+
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`holdoff;`|Set the axes hold state off. Clears the existing plot in the current figure and resets the figure properties when drawing the new plot so that the new plot can be shown in the current figure alone.|
+|`holdoff;`|关闭坐标轴的保持状态。在绘制新图形时清除当前图形中的已有绘图并重置图形属性，使新绘图单独显示在当前图形中。|
 
-**See also**
+**另见**
 [`holdon`](holdon-zh.md)

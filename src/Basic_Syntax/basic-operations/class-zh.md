@@ -15,16 +15,16 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # class
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns a string which identifies the type of the object that A represents. Valid classes are num, string, struct, cell, and function.
+**描述**
+返回一个用于标识对象 A 类型的字符串。有效的类别包括 num、string、struct、cell 和 function。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = class( A );`|Identifies the class of *A*.|
-|`out = A.class;`|Identifies the class of *A*.|
+|`out = class( A );`|标识 *A* 的类别。|
+|`out = A.class;`|标识 *A* 的类别。|
 
-**Example**
+**示例**
 
 ```msf
 m = 1;
@@ -36,12 +36,12 @@ end
 m
 ```
 
-Result:
+结果：
 
 ```msf
 m =
              2
 ```
 
-**See also**
+**另见**
 [`show`](show-zh.md), [`type`](type-zh.md)

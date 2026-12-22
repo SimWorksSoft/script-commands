@@ -15,13 +15,13 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # show
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Shows information about a variable.
+**描述**
+显示变量的相关信息。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`show( A );`|`show` takes a single argument and returns a brief description of the argument, it's class, name, and any other pertinent characteristics. Note that all the information provided by `show()` can be obtained by other means: `class()`, `type()`, and `size()`. Additionally, direct member reference will provide the same information as `show`.|
+|`show( A );`|`show` 接受单个参数并返回该参数的简要描述，包括其类别、名称及其他相关特征。请注意，`show()` 提供的所有信息也可以通过其他方式获取：`class()`、`type()` 和 `size()`。此外，直接引用成员也可以获得与 `show` 相同的信息。|
 
-**See also**
+**另见**
 [`class`](class-zh.md), [`size`](../basic-maths/size-zh.md), [`type`](type-zh.md)

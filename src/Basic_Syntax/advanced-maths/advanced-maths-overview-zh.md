@@ -14,7 +14,7 @@ dateCreated: 2024-01-05T07:43:53.430Z
 
 # 高等数学
 
-**This section introduces the functions used in the numerical integration & difference, interpolation, and Fourier analysis.**
+**本节介绍用于数值积分与差分、插值以及傅里叶分析的函数。**
 
 - [`diff`](diff-zh.md)
 - [`integrate`](integrate-zh.md)

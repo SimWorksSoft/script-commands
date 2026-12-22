@@ -15,14 +15,14 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addtimemonitor
 
 [`FDTD`](https://simworks.net/solver/FDTD)
-**Description**
-Adds a time monitor to the simulation environment.
+**描述**
+向仿真环境中添加一个时间监视器。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`addtimemonitor;`|Adds a time monitor to the simulation environment.|
-|`addtimemonitor(x_pos, y_pos, z_pos);`|Adds a time monitor with designated center position *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment.|
+|`addtimemonitor;`|向仿真环境中添加一个时间监视器。|
+|`addtimemonitor(x_pos, y_pos, z_pos);`|向仿真环境中添加一个指定中心位置为 *x_pos*、*y_pos*、*z_pos*（单位：m）的时间监视器。|
 
-**See also**
+**另见**
 [`addpowermonitor`](addpowermonitor-zh.md), [`addfieldmonitor`](addfieldmonitor-zh.md), [`addindexmonitor`](addindexmonitor-zh.md)

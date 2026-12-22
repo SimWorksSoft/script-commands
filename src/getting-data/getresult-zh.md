@@ -15,39 +15,39 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getresult
 
 [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Gets result data from the specified element. Called without any argument, it lists the elements that contain results; called with an element name, it lists the results of that element. When a result name is also given, the result itself is returned in its original structure: a dataset remains a dataset, and a matrix remains a matrix.
+**描述**
+从指定元件获取结果数据。不带参数调用时，列出包含结果的元件；传入元件名称调用时，列出该元件的结果；同时传入结果名称时，以其原始结构返回结果本身：数据集仍为数据集，矩阵仍为矩阵。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`getresult`|Lists the names of all elements that contain results in the current group scope and its nested elements. The names are returned as strings.|
-|`getresult("element_name")`|Lists all the results of the element named *element_name*. The hierarchy of each result is separated by "/". The names are returned as strings. |
-|`getresult("element_name", "result_name")`|Gets the result named *result_name* of the element named *element_name*. The result is returned in its original structure: a dataset remains a dataset, and a matrix remains a matrix.|
+|`getresult`|列出当前组作用域及其嵌套元件中所有包含结果的元件名称。名称以字符串形式返回。|
+|`getresult("element_name")`|列出名为 *element_name* 的元件的所有结果。各结果的层级以 "/" 分隔。名称以字符串形式返回。|
+|`getresult("element_name", "result_name")`|获取名为 *element_name* 的元件中名为 *result_name* 的结果。结果以其原始结构返回：数据集仍为数据集，矩阵仍为矩阵。|
 
-**Example 1**
-List all elements that contain results.
+**示例 1**
+列出所有包含结果的元件。
 
 ```msf
 getresult
 ```
-Result:
+结果：
 ```msf
 val =
 Optical Network Analyzer
 ```
 
-**Example 2**
-Gets the result named *input 1/mode 1/transmission* of the element named *Optical Network Analyzer*.
+**示例 2**
+获取名为 *Optical Network Analyzer* 的元件中名为 *input 1/mode 1/transmission* 的结果。
 
 ```msf
 T = getresult("Optical Network Analyzer", "input 1/mode 1/transmission")
 ```
-Result:
+结果：
 ```msf
 T =
 TE transmission vs frequency/wavelength
 ```
 
-**See also**
+**另见**
 [`getdata`](getdata-zh.md), [`getresultdata`](getresultdata-zh.md)

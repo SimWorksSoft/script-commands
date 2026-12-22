@@ -15,13 +15,13 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # readb
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Reads designated file in binary mode.
+**描述**
+以二进制模式读取指定文件。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`readb('file_path');`|Reads designated file in binary mode.|
+|`readb('file_path');`|以二进制模式读取指定文件。|
 
-**See also**
+**另见**
 [`readascii`](readascii-zh.md)

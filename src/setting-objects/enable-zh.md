@@ -15,14 +15,14 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # enable
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Enables the selected object.
+**描述**
+启用所选对象。
 
-**Syntax**
-|Code	|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`enable;`|Enables the selected object.|
-|`enable('object_name');`|Enables the object named "object_name".|
+|`enable;`|启用所选对象。|
+|`enable('object_name');`|启用名为 "object_name" 的对象。|
 
-**See also**
+**另见**
 [`disable`](disable-zh.md)

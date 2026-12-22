@@ -15,14 +15,14 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # disable
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Disables the selected object.
+**描述**
+禁用所选对象。
 
-**Syntax**
-|Code	|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`disable;`|Disables the selected object.|
-|`disable('object_name')`|Disables the object named 'object_name'.|
+|`disable;`|禁用所选对象。|
+|`disable('object_name')`|禁用名为 'object_name' 的对象。|
 
-**See also**
+**另见**
 [`enable`](enable-zh.md)

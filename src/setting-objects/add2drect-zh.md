@@ -15,15 +15,16 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # add2drect
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds a 2D rectangle into the simulation environment according to the current view plane in the composite viewer window.
-For example, if the current view plane in composite window is ZX plane, `add2drect` function will add a 2D rectangle parallel to the ZX plane.
 
-**Syntax**
-|Code|Function|
+**描述**
+根据复合视图窗口中的当前视图平面，向仿真环境中添加一个二维矩形。
+例如，如果复合视图窗口中的当前视图平面是 ZX 平面，`add2drect` 函数将添加一个平行于 ZX 平面的二维矩形。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`add2drect;`|Adds a 2D rectangle into the simulation environment according to the current view plane in the composite viewer window.|
-|`add2drect(x_pos, y_pos, z_pos);`|Adds a 2D rectangle with designated center position *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment.|
+|`add2drect;`|根据复合视图窗口中的当前视图平面，向仿真环境中添加一个二维矩形。|
+|`add2drect(x_pos, y_pos, z_pos);`|向仿真环境中添加一个具有指定中心位置 *x_pos*、*y_pos*、*z_pos*（单位：m）的二维矩形。|
 
-**See also**
+**另见**
 [`addrect`](addrect-zh.md)

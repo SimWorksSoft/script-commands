@@ -15,15 +15,15 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addsidewallarc
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds a partial ring with two curved sidewalls tilted at a specific angle to the simulation environment according to the current view plane in the composite viewer window.
-For example, if the current view plane is ZX plane, `addsidewallarc` function will constitute a partial ring structure whose top and bottom are parallel to the ZX plane. 
+**描述**
+根据复合视图窗口中的当前视图平面，向仿真环境中添加一个具有两个特定倾角弯曲侧壁的部分圆环结构。
+例如，如果当前视图平面为 ZX 平面，`addsidewallarc` 函数将构建一个顶面和底面均平行于 ZX 平面的部分圆环结构。
 
-**Syntax**
-|Code|Function |
+**语法**
+|代码|功能|
 |:---|:---|
-|`addsidewallarc;`|Adds a partial ring with two slanted and curved sidewalls to the simulation environment according to the current view plane in the composite viewer window.|
-|`addsidewallarc(x_pos, y_pos, z_pos);`|Adds a partial ring with two slanted and curved sidewalls to the simulation environment according to the current view plane in the composite viewer window and specifies the center position *x_pos*, *y_pos*, *z_pos*(unit: m).|
+|`addsidewallarc;`|根据复合视图窗口中的当前视图平面，向仿真环境中添加一个具有两个倾斜弯曲侧壁的部分圆环结构。|
+|`addsidewallarc(x_pos, y_pos, z_pos);`|根据复合视图窗口中的当前视图平面，向仿真环境中添加一个具有两个倾斜弯曲侧壁的部分圆环结构，并指定中心位置 *x_pos*、*y_pos*、*z_pos*（单位：m）。|
 
-**See also**
+**另见**
 [`addarcwaveguide`](addarcwaveguide-zh.md)

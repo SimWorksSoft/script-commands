@@ -16,18 +16,18 @@ dateCreated: 2024-01-05T08:20:59.367Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
 
-**Description**
-Removes the specified field of designated struct.
+**描述**
+移除指定结构体中的指定字段。
 
-Removes the specific fields from struct.
+从结构体中移除指定的字段。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`rmfield('struct_name', 'field_name');`|Removes the specified field of designated struct.|
-|`rmfield(s,field)`|  Removes the specified field or fields from structure array s. Specify multiple fields using a cell array of character vectors or a string array. |
+|`rmfield('struct_name', 'field_name');`|移除指定结构体中的指定字段。|
+|`rmfield(s,field)`|从结构体数组 *s* 中移除指定的一个或多个字段。可使用字符向量的元胞数组或字符串数组指定多个字段。|
 
-**Example**
+**示例**
 ```msf
 st = struct('var1':1, 'var2':2) # create a struct
 
@@ -35,7 +35,7 @@ rmfield(st, 'var1')
 
 ```
 
-Result :
+结果：
 ```msf
 st =
   struct with fields:
@@ -47,7 +47,7 @@ val =
 
 ```
 
-Remove the defined fields.
+移除指定的字段：
 ```msf
 s=struct(a=3,b=5,c=5,d=6)
           
@@ -55,7 +55,7 @@ s=rmfield(s,['a','b']) # This can also be written as "s=rmfield(s,{'a','b'})" .
            
 s    
 ```
-Result:
+结果：
 
 ```msf
 s =
@@ -75,5 +75,5 @@ s =
 
 ```
 
-**See also**
+**另见**
 [`struct`](struct-zh.md)

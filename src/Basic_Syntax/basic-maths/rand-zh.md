@@ -15,49 +15,49 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # rand
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Random number generator.
+**描述**
+随机数生成器。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = rand ( )`|Creates a random number.|
-|`out = rand ( M, N )`|Creates a random matrix with M rows and N columns.|
-|`out = rand ( DTYPE, ... )`|Changes the distribution used when generating random numbers. |
+|`out = rand ( )`|生成一个随机数。|
+|`out = rand ( M, N )`|生成一个 M 行 N 列的随机矩阵。|
+|`out = rand ( DTYPE, ... )`|更改生成随机数时使用的分布类型。|
 
-If the first input parameter of `rand()` function is *DTYPE* ,  the value of *DTYPE* determines the subsequent parameters, details can be seen as following:
+如果 `rand()` 函数的第一个输入参数为 *DTYPE*，则 *DTYPE* 的值决定后续参数，详情如下：
 
 - `rand ( 'beta', a, b )`
-Sets the generator to return a random deviate from the beta distribution with parameters a and b. The density of the beta is
+将生成器设置为返回参数为 a 和 b 的 Beta 分布随机变量。Beta 分布的概率密度函数为
  $$\frac{x^{(a-1)} * (1-x)^{(b-1)}} {B(a, b)} , for 0< x < 1$$
 
 - `rand ( 'chi', DF )`
-Sets the generator to return a random deviate from the distribution of a chi-square with DF degrees of freedom random variable.
+将生成器设置为返回自由度为 DF 的卡方分布（chi-square）随机变量。
 - `rand ( 'exp', AV )`
-Sets the generator to return a random deviate from an exponential distribution with mean AV.
+将生成器设置为返回均值为 AV 的指数分布（exponential）随机变量。
 - `rand ( 'f', DFN, DFD )`
-Sets the generator to return a random deviate from the F (variance ratio) distribution with DFN degrees of freedom in the numerator and DFD degrees of freedom in the denominator.
+将生成器设置为返回分子自由度为 DFN、分母自由度为 DFD 的 F 分布（方差比分布）随机变量。
 - `rand ( 'gamma', A, R )`
-Sets the generator to return a random deviate from the gamma distribution whose density is:
+将生成器设置为返回 Gamma 分布随机变量，其概率密度函数为：
 
 $$\frac{A^{R}}{\Gamma(R)} x^{R-1} e^{-Ax}$$
 
 - `rand ( 'nchi', DF, XNONC )`
-Sets the generator to return a random deviate from the distribution of a noncentral chi-square with DF degrees of freedom and noncentrality parameter XNONC.
+将生成器设置为返回自由度为 DF、非中心参数为 XNONC 的非中心卡方分布随机变量。
 - `rand ( 'nf', DFN, DFD, XNONC )`
-Sets the generator to return a random deviate from the noncentral F (variance ratio) distribution with DFN degrees of freedom in the numerator, and DFD degrees of freedom in the denominator, and noncentrality parameter XNONC.
+将生成器设置为返回分子自由度为 DFN、分母自由度为 DFD、非中心参数为 XNONC 的非中心 F 分布（方差比分布）随机变量。
 - `rand ( 'normal', AV, SD )`
-Sets the generator to return a random deviate from a normal distribution with mean, AV, and standard deviation, SD.
+将生成器设置为返回均值为 AV、标准差为 SD 的正态分布（normal）随机变量。
 - `rand ( 'uniform', LOW, HIGH )`
-Sets the generator to return a uniform double between LOW and HIGH.
+将生成器设置为返回位于 LOW 和 HIGH 之间的均匀分布双精度浮点数。
 - `rand ( 'bin', N, P )`
-Returns a single random deviate from a binomial distribution whose number of trials is N and whose probability of an event in each trial is P.
+返回来自二项分布（binomial）的单个随机变量，其中试验次数为 N，每次试验中事件发生的概率为 P。
 - `rand ( 'poisson', AV )`
-Sets the generator to return a random deviate from a Poisson distribution with mean AV.
+将生成器设置为返回均值为 AV 的泊松分布（Poisson）随机变量。
 - `rand ( 'default' )`
-Resets the random number generator to the default generator, which generates a distributed random variable in the interval (0, 1). The interval endpoints are not returned.
+将随机数生成器重置为默认生成器，生成区间 (0, 1) 内均匀分布的随机变量（不包含区间端点）。
 
-**Example**
+**示例**
 
 ```msf
 rand()
@@ -68,7 +68,7 @@ rand('normal', 0, 1);
 
 rand(1, 5)
 ```   
-Result:
+结果：
 
 ```msf
 val =
@@ -80,7 +80,7 @@ val =
 
 ```
 
-`rand` uses the RANLIB library, authored by B. W. Brown and J. Lovato under grant CA-16672 from the National Cancer Institute.
+`rand` 使用由 B. W. Brown 和 J. Lovato 在美国国家癌症研究所（National Cancer Institute）基金 CA-16672 资助下编写的 RANLIB 库。
 
-**See also**
+**另见**
 [`srand`](srand-zh.md)

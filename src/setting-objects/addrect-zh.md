@@ -15,24 +15,24 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addrect
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds a rectangle structure to the simulation environment.
+**描述**
+向仿真环境中添加一个长方体（rectangle）结构。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`addrect;`|Adds a rectangle structure to the simulation environment.|
-|`addrect(x_pos, y_pos, z_pos);`|Adds a rectangle structure to the simulation environment with designated center position *x_pos*, *y_pos*, and *z_pos*(unit: m).|
+|`addrect;`|向仿真环境中添加一个长方体结构。|
+|`addrect(x_pos, y_pos, z_pos);`|向仿真环境中添加一个指定中心位置为 *x_pos*、*y_pos* 和 *z_pos*（单位：m）的长方体结构。|
 
-**Example**
-The following script creates a rectangle structure with designated dimension and material at  specified position.
+**示例**
+以下脚本在指定位置创建一个具有指定尺寸和材料的长方体结构。
 
 ```msf
 addrect;                          # add a rectangle to the simulation environment
-set("name", "new_rectangle");      # set the name of rectangle
+set("name", "new_rectangle");     # set the name of rectangle
 
 # set the dimension and center position of rectangle
-set("x", 0);        # unit: m
+set("x", 0);          # unit: m
 set("x span", 6e-6);
 set("y", 1e-6);
 set("y span", 2e-6);
@@ -43,5 +43,5 @@ set("z span", 3e-6);
 set("material", "Ag (Silver) - CRC");  
 ```
 
-**See also**
+**另见**
 [`set`](set-zh.md), [`add2drect`](add2drect-zh.md)

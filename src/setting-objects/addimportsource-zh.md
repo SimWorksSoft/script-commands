@@ -15,14 +15,15 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addimportsource
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Adds an import source to the simulation environment.
 
-**Syntax**
-|Code|Function|
+**描述**
+向仿真环境中添加一个导入光源。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`addimportsource;`|Adds an import source to the simulation environment.|
-|`addimportsource(x_pos, y_pos, z_pos);`|Adds an import source with designated center position *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment.|
+|`addimportsource;`|向仿真环境中添加一个导入光源。|
+|`addimportsource(x_pos, y_pos, z_pos);`|向仿真环境中添加一个具有指定中心位置 *x_pos*、*y_pos*、*z_pos*（单位：m）的导入光源。|
 
-**See also**
+**另见**
 [`addportgroup`](addportgroup-zh.md)

@@ -15,24 +15,26 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addellipse
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds an ellipse structure to the simulation environment according to the current view plane in the composite viewer window.
-For example, if the current view plane is ZX plane, `addellipse` function will constitute an ellipse in ZX plane and extrude it along the y direction.
 
-**Syntax**
-|Code|Function|
+**描述**
+根据复合视图窗口中的当前视图平面，向仿真环境中添加一个椭圆形结构。
+例如，如果当前视图平面是 ZX 平面，`addellipse` 函数将在 ZX 平面中构建一个椭圆，并沿 y 方向拉伸。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`addellipse;`|Adds an ellipse structure to the simulation environment.|
-|`addellipse(x_pos, y_pos, z_pos);`|Adds an ellipse structure to the simulation environment with designated center position *x_pos*, *y_pos*, and *z_pos*(unit: m).|
+|`addellipse;`|向仿真环境中添加一个椭圆形结构。|
+|`addellipse(x_pos, y_pos, z_pos);`|向仿真环境中添加一个具有指定中心位置 *x_pos*、*y_pos* 和 *z_pos*（单位：m）的椭圆形结构。|
 
-**Example**
+**示例**
 
-Create an ellipse structure, then set its radius to 1 um and radius 2 to 0.5 um.
+创建一个椭圆形结构，然后将其半径设置为 1 um，半径 2 设置为 0.5 um。
 ```msf
 addellipse;              # create ellipse structure
 set('radius', 1e-6);     # set radius to 1 um
-set('radius 2', 0.5e-6); # set radius 2 to 0.5 um
+set('radius 2', 0.5e-6); # set radius 2 to 0.5 um 
 
 ```
-**See also**
+
+**另见**
 [`set`](set-zh.md), [`addcircle`](addcircle-zh.md)

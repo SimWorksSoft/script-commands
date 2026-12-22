@@ -15,15 +15,19 @@ dateCreated: 2022-06-14T08:40:58.420Z
 # runjobs
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`FDCharge`](https://simworks.net/solver/FDCharge)
-**Description**
-Runs simulation files in the current job manager queue.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+运行当前作业管理器队列中的仿真文件。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`runjobs;`|Runs the jobs of the activated solver in current simulation project. If there is no activated solver, runs the jobs of FDTD solver.|
-|`runjobs('solver_type');`|Runs simulation files of designated solver in the job manager queue.  |
-|`runjobs('solver_type', parallel_set)`|Runs simulation files of designated solver in  the job manager queue . If *parallel_set* is 0, runs jobs in single process mode. If *parallel_set* is 1, runs jobs using  parallel settings specified in the job manager.|
+|`runjobs;`|运行当前仿真工程中已激活求解器的作业。若没有已激活的求解器，则运行 FDTD 求解器的作业。|
+|`runjobs('solver_type');`|运行作业管理器队列中指定求解器的仿真文件。|
+|`runjobs('solver_type', parallel_set)`|运行作业管理器队列中指定求解器的仿真文件。若 *parallel_set* 为 0，则以单进程模式运行作业；若 *parallel_set* 为 1，则使用作业管理器中指定的并行设置运行作业。|
 
-**See also**
+**另见**
+
 [`addjob`](addjob-zh.md)

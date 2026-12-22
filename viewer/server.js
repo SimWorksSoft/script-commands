@@ -104,6 +104,19 @@ async function main() {
 		)
 	})
 
+	app.get('/knowledge-base/a2ItY2F0YWxvZy05ZjNjN2E4Yg', (req, res) => {
+		const catalogFile = path.resolve(
+			__dirname,
+			'..',
+			'a2ItY2F0YWxvZy05ZjNjN2E4Yg',
+		)
+		if (!fs.existsSync(catalogFile)) {
+			res.status(404).json({ error: 'Catalog not generated yet' })
+			return
+		}
+		res.type('application/json; charset=utf-8').sendFile(catalogFile)
+	})
+
 	app.get('/knowledge-base/:businessId', (req, res) => {
 		const businessId = req.params.businessId
 		const querySource =

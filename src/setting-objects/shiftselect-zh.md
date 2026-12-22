@@ -16,20 +16,20 @@ dateCreated: 2022-06-14T08:40:47.121Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
 
-**Description**
+**描述**
 
-Performs an additive multi‑selection of objects. Adds more objects to the current selection without deselecting existing ones.  
-Supports filtering by `name` or `type` with the same syntax as `select`.
+执行对象的追加多选操作。在不取消现有选中对象的前提下，将更多对象添加到当前选择中。  
+支持按 `name` 或 `type` 筛选，语法与 `select` 相同。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 | :--- | :--- |
-| `shiftselect;` | Extends selection based on default rules. |
-| `shiftselect('object_name');` | Adds the object named *'object_name'*. Equivalent to `shiftselect('name','object_name')`. |
-| `shiftselect('param1','param2');` | Parameters follow the same rules as in `select` (see `select` documentation). |
+| `shiftselect;` | 根据默认规则扩展选择。 |
+| `shiftselect('object_name');` | 追加选中名为 *'object_name'* 的对象。等效于 `shiftselect('name','object_name')`。 |
+| `shiftselect('param1','param2');` | 参数规则与 `select` 相同（参见 `select` 文档）。 |
 
-**Note** Can only multi‑select items within the same group.
+**注意** 仅可对同一组内的项目进行多选。
 
-**See also**
+**另见**
 [`select`](select-zh.md), [`shiftselectpartial`](shiftselectpartial-zh.md)

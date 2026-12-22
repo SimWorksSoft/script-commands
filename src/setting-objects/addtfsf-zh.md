@@ -15,14 +15,14 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addtfsf
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Adds a tfsf source to the simulation environment.
+**描述**
+向仿真环境中添加一个全场散射场（TFSF）光源。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`addtfsf;`|Adds a tfsf source to the simulation environment.|
-|`addtfsf(x_pos, y_pos, z_pos);`|Adds a tfsf source with center position *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment.|
+|`addtfsf;`|向仿真环境中添加一个全场散射场（TFSF）光源。|
+|`addtfsf(x_pos, y_pos, z_pos);`|向仿真环境中添加一个中心位置为 *x_pos*、*y_pos*、*z_pos*（单位：m）的全场散射场（TFSF）光源。|
 
-**See also**
+**另见**
 [`adddipole`](adddipole-zh.md), [`addplane`](addplane-zh.md), [`addmodesource`](addmodesource-zh.md), [`addgaussiansource`](addgaussiansource-zh.md)

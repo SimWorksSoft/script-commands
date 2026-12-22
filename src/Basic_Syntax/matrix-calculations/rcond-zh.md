@@ -15,12 +15,12 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # rcond
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Condition number.
+**描述**
+条件数。
 
-`rcond` computes an estimate of the condition number of the input matrix, A. `rcond()` uses the LAPACK routines DGECON, or ZGECON. Probably the most published way to compute the condition of a matrix is: Kcond = ||A|| * ||inv(A)||. Another method is to use the 1st and last singular values of *A*, Kcond=sigma(1)/sigma(n); `rcond` computes an ESTIMATE of the condition number without computing all of the columns of `inv(A)`. For more information see the LAPACK User's Guide.
+`rcond` 计算输入矩阵 A 的条件数估计值。`rcond()` 使用 LAPACK 子程序 DGECON 或 ZGECON。计算矩阵条件数最常见的方法是：Kcond = ||A|| * ||inv(A)||。另一种方法是使用 *A* 的第一个和最后一个奇异值：Kcond = sigma(1)/sigma(n)。`rcond` 无需计算 `inv(A)` 的所有列即可得到条件数的估计值。更多信息请参阅《LAPACK User's Guide》。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`C=rcond(A);`|Computes an estimate of the condition number of the input matrix *A*.|
+|`C=rcond(A);`|计算输入矩阵 *A* 的条件数估计值。|

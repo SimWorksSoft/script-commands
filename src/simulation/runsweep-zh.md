@@ -15,20 +15,25 @@ dateCreated: 2022-06-14T08:40:58.420Z
 # runsweep
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Runs the sweep.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+运行参数扫描。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`runsweep;`|Runs all parameter sweeps sequentially.|
-|`runsweep('name');`|Runs the sweep named 'name'.|
+|`runsweep;`|按顺序运行所有参数扫描。|
+|`runsweep('name');`|运行名为 `'name'` 的参数扫描。|
 
-**Example**
-Runs the parameter sweep named 'Sweep_Test' in FDTD.
+**示例**
+
+运行 FDTD 中名为 `'Sweep_Test'` 的参数扫描。
 ```msf
 runsweep('Sweep_Test');
 ```
 
-**See also**
+**另见**
+
 [`runanalysis`](runanalysis-zh.md)

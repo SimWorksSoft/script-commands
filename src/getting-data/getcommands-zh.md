@@ -15,13 +15,13 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getcommands
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Lists all the script commands available in the current script workspace.
+**描述**
+列出当前脚本工作区中所有可用的脚本命令。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`getcommands`|Lists all the script commands available in the current script workspace.|
+|`getcommands`|列出当前脚本工作区中所有可用的脚本命令。|
 
-**See also**
+**另见**
 [`get`](get-zh.md)

@@ -16,18 +16,18 @@ dateCreated: 2022-06-14T08:40:47.121Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
 
-**Description**
-Adds a photonic crystal structure to the simulation environment.
+**描述**
+向仿真环境中添加一个光子晶体结构。
 
-**Syntax**
+**语法**
 
-|Code|Function|
+|代码|功能|
 |:---|:---|
-|`addphotoniccrystal;`|Adds a photonic crystal structure to the simulation environment. |
-|`addphotoniccrystal(x_pos, y_pos, z_pos);`|Adds a photonic crystal structure with designated center position *x_pos*, *y_pos*, *z_pos*(unit: m). |
+|`addphotoniccrystal;`|向仿真环境中添加一个光子晶体结构。|
+|`addphotoniccrystal(x_pos, y_pos, z_pos);`|向仿真环境中添加一个具有指定中心位置 *x_pos*、*y_pos*、*z_pos*（单位：m）的光子晶体结构。|
 
-**Example**
-This example shows how to create a photonic crystal structure with designated properties.
+**示例**
+本示例演示如何创建具有指定属性的光子晶体结构。
 
 ```msf
 # switch view plane to ZX plane
@@ -43,5 +43,5 @@ set('cells z', 4);
 
 ```
 
-**See also**
+**另见**
 [`addstructuregroup`](addstructuregroup-zh.md)

@@ -15,17 +15,17 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getnumber
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-Returns the number of selected objects in object tree.
+**描述**
+返回对象树中选中对象的数量。
 
-**Syntax**
-|Code|	Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`getnumber`|Returns the number of selected objects in object tree.|
+|`getnumber`|返回对象树中选中对象的数量。|
 
-**Example**
+**示例**
 
-Add three objects and select them.
+添加三个对象并选中它们。
 ```msf
 addpoly;
 addrect;
@@ -37,12 +37,12 @@ getnumber
 
 ```
 
-Result :
+结果：
 ```msf
 val =
              3
 
 ```
 
-**See also**
+**另见**
 [`select`](../setting-objects/select-zh.md)

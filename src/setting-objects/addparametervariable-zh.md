@@ -15,13 +15,14 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addparametervariable
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Adds a new parameter variable to the selected analysis group.
 
-**Syntax**
-|Code|Function|
+**描述**
+向所选的分析组中添加一个新的参数变量。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`addparametervariable('value_name', 'value_type', value_data);`|Adds a new parameter variable named *'value_name'* to the selected analysis group. The *'value_type'* can be 'number', 'text', 'length', 'time', 'frequency', 'material', and 'global variable'.|
+|`addparametervariable('value_name', 'value_type', value_data);`|向所选分析组中添加一个名为 *'value_name'* 的新参数变量。*'value_type'* 可以为 'number'、'text'、'length'、'time'、'frequency'、'material' 或 'global variable'。|
 
-**See also**
+**另见**
 [`addsetupvariable`](addsetupvariable-zh.md), [`addresultvariable`](addresultvariable-zh.md)

@@ -15,19 +15,19 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getnamed
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Gets the specific property value from named object.
+**描述**
+获取指定名称对象的特定属性值。
 
-**Syntax**
-|Code|	Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`getnamed('obj_name')`|Lists all the properties that can be gained from the object named *'obj_name'* . |
-|`getnamed('obj_name', 'prop_name');`|Gets the value of property *'prop_name'* from the object named *'obj_name'* . |
+|`getnamed('obj_name')`|列出可从名为 *'obj_name'* 的对象获取的所有属性。|
+|`getnamed('obj_name', 'prop_name');`|从名为 *'obj_name'* 的对象获取属性 *'prop_name'* 的值。|
 
-**Example**
-Example 1:
+**示例**
+示例 1：
 
-Add a rectangle in current simulation project and list all the names of properties that can be gained from it.
+在当前仿真项目中添加一个矩形，并列出可从该矩形获取的所有属性名称。
 
 ```msf
 addrect;
@@ -37,7 +37,7 @@ getnamed('new_rectangle')
 
 ```
 
-Result :
+结果：
 ```msf
 val =
 first rotation                 
@@ -71,7 +71,7 @@ z pos
 z span             
 ```
 
-Example 2:
+示例 2：
 ```msf
 addrect;
 set('name', 'new_rectangle');
@@ -79,11 +79,11 @@ set('name', 'new_rectangle');
 getnamed('new_rectangle', 'x')    # get x pos (m) of new_rectangle
 ```
 
-Result :
+结果：
 ```msf
 val =
              0
 ```
 
-**See also**
+**另见**
 [`get`](get-zh.md)

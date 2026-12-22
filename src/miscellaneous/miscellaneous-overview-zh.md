@@ -14,41 +14,41 @@ dateCreated: 2022-06-14T08:40:38.464Z
 
 # 杂项
 
-**This section introduces important operations in the script workspace. In the script workspace, the existing variables are displayed and some basic operations can be performed on these variables.**
+**本节介绍脚本工作区中的重要操作。在脚本工作区中，会显示当前已存在的变量，并可对这些变量执行一些基本操作。**
 
-## operation menu
+## 操作菜单
 
-Right-click to show the operation menu in the script workspace.
+在脚本工作区中右键单击以显示操作菜单。
 
 ![ScriptWorkspace_BkgMenu](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/ScriptWorkspace_BkgMenu_250424_5.png)
 
-There are many operations that can be executed on variables in the workspace.
+可以对工作区中的变量执行多种操作：
 
-- print: print the selected variable in *Script Console* .
-- Data Visualizer: visualizing the selected variable.
-- plot: plot the selected variable.
-- Save as..: save the selected variable in a `.mdf` file.
-- Open / Edit: Open or edit the selected variable.
-- Rename: rename the  selected variable.
-- Delete: delete the  selected variable.
+- print：在 *Script Console* 中打印所选变量。
+- Data Visualizer：可视化所选变量。
+- plot：绘制所选变量的图形。
+- Save as..：将所选变量保存为 `.mdf` 文件。
+- Open / Edit：打开或编辑所选变量。
+- Rename：重命名所选变量。
+- Delete：删除所选变量。
 
-The following part is  the introduction of some important operations in the operation menu:
+以下部分介绍操作菜单中的一些重要操作：
 - [`print`](print-zh.md)
 
 ### Data Visualizer
 
-Right-click to show the operation menu, then left-click the Data Visualizer option.
+右键单击打开操作菜单，然后左键单击 Data Visualizer 选项。
 ![ScriptWorkspace_DataVisualizer](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/ScriptWorkspace_DataVisualizer_250424_5.png)
 
-Result:
+结果：
 
 ![ScriptWorkspace_DataVisualizer_Result](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/ScriptWorkspace_DataVisualizer_Result_250424_5.png)
 
 ### Open / Edit
 
-Right-click to show the operation menu, then left-click the Open / Edit option.
+右键单击打开操作菜单，然后左键单击 Open / Edit 选项。
 ![ScriptWorkspace_OpenEdit](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/ScriptWorkspace_OpenEdit_250424_5.png)
 
-Result:
+结果：
 
 ![ScriptWorkspace_OpenEdit_Result](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/ScriptWorkspace_OpenEdit_Result_250424_5.png)

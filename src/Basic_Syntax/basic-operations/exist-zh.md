@@ -15,19 +15,19 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # exist
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Checks the existence of a variable.
+**描述**
+检查变量是否存在。
 
-The `exist` function returns TRUE (1) if VAR exists, and FALSE (0), if VAR does not exist. VAR is any valid variable name.
+如果 VAR 存在，`exist` 函数返回 TRUE（1）；如果 VAR 不存在，则返回 FALSE（0）。VAR 可以是任意有效的变量名。
 
-If you need to know if a variable exists, and if it is a function or data, then use the `exist` function in conjunction with the class or type functions.
+如果您需要判断某个变量是否存在，以及它是函数还是数据，可以将 `exist` 函数与 `class` 或 `type` 函数结合使用。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = exist( 'var_name' );`|Checks the existence of a variable named 'var_name'.|
+|`out = exist( 'var_name' );`|检查名为 `'var_name'` 的变量是否存在。|
 
-**Example**
+**示例**
 ```msf
 a = 3;
         
@@ -35,12 +35,12 @@ a = 3;
 exist('a')
             
 ```
-Result:
+结果：
 ```msf
 val =
              1
 
 ```
 
-**See also**
+**另见**
 [`class`](class-zh.md), [`type`](type-zh.md), [`who`](who-zh.md), [`what`](what-zh.md)

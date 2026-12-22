@@ -15,14 +15,14 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addvertex
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds a vertex to the selected polygon structure.
+**描述**
+向所选多边形结构添加一个顶点。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`addvertex(cord_1, cord_2, order_num);`|Adds a vertex to the selected polygon structure. The first and second input numbers are the first and second coordinates of the new vertex respectively. The new vertex  is specified as *(order_num + 1)* th vertex in all vertices.|
-|`addvertex(cord_1, cord_2, order_num, k);`|Adds a vertex to the *k* th selected polygon structure. The first and second input numbers are the first and second coordinates of the new vertex respectively. The new vertex is specified as *(order_num + 1)* th vertex in all vertices. The objects are ordered by their location in the object tree. The uppermost selected object is given the index 1, and the index numbers increase as you go down the tree. |
+|`addvertex(cord_1, cord_2, order_num);`|向所选多边形结构添加一个顶点。第一个和第二个输入数值分别为新顶点的第一和第二坐标。新顶点在所有顶点中被指定为第 *(order_num + 1)* 个顶点。|
+|`addvertex(cord_1, cord_2, order_num, k);`|向第 *k* 个所选多边形结构添加一个顶点。第一个和第二个输入数值分别为新顶点的第一和第二坐标。新顶点在所有顶点中被指定为第 *(order_num + 1)* 个顶点。对象按其在对象树中的位置排序：最上方的所选对象索引为 1，沿对象树向下索引依次递增。|
 
-**See also**
+**另见**
 [`delvertex`](delvertex-zh.md)

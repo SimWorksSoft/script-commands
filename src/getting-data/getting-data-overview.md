@@ -56,5 +56,6 @@ dateCreated: 2022-06-14T08:40:10.224Z
 ## Accessing data in Interconnect
 
 - [`getports`](getports.md)
+- [`getrectangle`](getrectangle.md)
 - [`getresult`](getresult.md)
 - [`getresultdata`](getresultdata.md)

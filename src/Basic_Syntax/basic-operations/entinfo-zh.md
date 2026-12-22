@@ -15,15 +15,15 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # entinfo
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns entity information.
+**描述**
+返回实体信息。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = entinfo(VAR);`|Returns the internal address and reference count of *VAR*. |
+|`out = entinfo(VAR);`|返回 *VAR* 的内部地址和引用计数。|
 
-This function is not intended for general use, so no explanation of the function's purpose, or guarantees regarding its future availability will be made.
+此函数不适用于常规用途，因此不对其用途做进一步说明，也不保证其未来的可用性。
 
-**See also**
+**另见**
 [`class`](class-zh.md)

@@ -15,15 +15,15 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # real
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns the real part of the input.
+**描述**
+返回输入参数的实部。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = real(A);`|Returns the real part of the input. If the argument is a matrix, then the real operation is performed on an element-by-element basis.|
+|`out = real(A);`|返回输入参数的实部。如果参数是矩阵，则按元素执行取实部运算。|
 
-**Example**
+**示例**
 ```msf
 X = [1+2j, 1+3j; 2, 1-2j ]
 
@@ -31,7 +31,7 @@ out = real(X)
 
 ```
 
-Result:
+结果：
 ```msf
 X =
               1 +           2i              1 +           3i
@@ -42,5 +42,5 @@ out =
 
 ```
 
-**See also**
+**另见**
 [`conj`](conj-zh.md), [`imag`](imag-zh.md)

@@ -15,25 +15,27 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # all
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Checks if all elements are non-zero.
 
-**Syntax**
-|Code| Function |
+**描述**
+检查是否所有元素均为非零值。
+
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = all( A);`|When A is a vector (row or column), returns 1 if all elements of A are non-zeros, otherwise returns 0. When A is a matrix, `all` function will operate on each column of A respectively, returning a row-vector of ones and zeros.|
+|`out = all( A);`|当 A 为向量（行向量或列向量）时，如果 A 的所有元素均为非零值则返回 1，否则返回 0。当 A 为矩阵时，`all` 函数将分别对 A 的每一列进行操作，返回一个由 1 和 0 组成的行向量。|
 
-**Example**
+**示例**
 ```msf
 A = [1, 2, 3; 4, 0, 5];
 
 out = all(A)
 ```
-Result:
+
+结果：
 ```msf
 out =
              1             0             1
 ```
 
-**See also**
+**另见**
 [`any`](any-zh.md)

@@ -14,9 +14,9 @@ dateCreated: 2024-01-05T07:45:04.364Z
 
 # 矩阵运算
 
-**The section introduces the functions used in linear algebra and solving equations.**
+**本节介绍用于线性代数和求解方程的函数。**
 
-## Linear Algebra
+## 线性代数
 
 - [`inv`](inv-zh.md)
 - [`pinv`](pinv-zh.md)
@@ -45,7 +45,7 @@ dateCreated: 2024-01-05T07:45:04.364Z
 - [`vpnorm`](vpnorm-zh.md)
 - [`norm`](norm-zh.md)
 
-## Solving Equations
+## 求解方程
 
 - [`solve`](solve-zh.md)
 - [`sylv`](sylv-zh.md)

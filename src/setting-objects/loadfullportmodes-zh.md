@@ -15,20 +15,21 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # loadfullportmodes
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`EME`](https://simworks.net/solver/EME)
-**Description**
-Adds every available Port×Mode combination to an S-matrix sweep, which is the *Load Full PortModes* action in the GUI. Existing rows are replaced. An error is raised if 'name' is not an S-matrix sweep, or if there is no port.
 
-**Syntax**
-|Code|Function|
-|:---|:---|
-|`loadfullportmodes('name');`|Adds every available Port×Mode combination to an S-matrix sweep.|
+**描述**
+将所有可用的端口×模式（Port×Mode）组合添加到 S 矩阵扫描中，对应 GUI 中的 *Load Full PortModes* 操作。已有行将被替换。如果 `'name'` 不是 S 矩阵扫描，或不存在端口，则会报错。
 
-**Example**
+**语法**
+| 代码 | 功能 |
+| :--- | :--- |
+| `loadfullportmodes('name');` | 将所有可用的端口×模式组合添加到 S 矩阵扫描中。 |
+
+**示例**
 ```msf
 addsweep(2);
 setsweep('s-matrix sweep', 'name', 'sparams');
 loadfullportmodes('sparams');
 ```
 
-**See also**
+**另见**
 [`removeallportmodes`](removeallportmodes-zh.md), [`addsweepparameter`](addsweepparameter-zh.md)

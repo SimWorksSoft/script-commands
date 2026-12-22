@@ -15,17 +15,17 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getattribute
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Can get a list of all attributes and the value of a specified attribute. Supports both matrixdataset and unstructureddataset.
+**描述**
+获取所有属性列表或指定属性的值。同时支持矩阵数据集（matrixdataset）和非结构化数据集（unstructureddataset）。
 
-**Syntax**
+**语法**
 
-|Code	|Function|
+|代码|功能|
 |:---|:---|
-|`getattribute(dataset)` or `dataset.getattribute()`| Get a list of all attributes. |
-|`getattribute(dataset,'attr')` or `dataset.getattribute('attr')`|Get the value of the specified attribute. |
+|`getattribute(dataset)` 或 `dataset.getattribute()`|获取所有属性列表。|
+|`getattribute(dataset,'attr')` 或 `dataset.getattribute('attr')`|获取指定属性的值。|
 
-**Example**
+**示例**
 ```msf
 x = [-1;1;1;-1];
 y = [-1;-1;1;1];
@@ -49,5 +49,5 @@ uds.getattribute()
 uds.getattribute('Result')
 ```
 
-**See also**
+**另见**
 [`addattribute`](../Basic_Syntax/script-variables/addattribute-zh.md), [`getparameter`](getparameter-zh.md)

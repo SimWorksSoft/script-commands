@@ -15,22 +15,22 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getemesweep
 
 [`EME`](https://simworks.net/solver/EME)
-**Description**
+**描述**
 
-Obtains the sweep result data (e.g., S‑parameters) after running an emesweep task.
+在运行 emesweep 任务后获取扫描结果数据（例如 S 参数）。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 | :--- | :--- |
-| `getemesweep('dataset_name');` | Returns the dataset named 'dataset_name' from the most recent emesweep execution.|
+| `getemesweep('dataset_name');` | 返回最近一次 emesweep 执行中名为 'dataset_name' 的数据集。 |
 
-**Example**
+**示例**
 
 ```msf
 S = getemesweep('S');
 S_lambda = getemesweep('S_wavelength_sweep');
 ```
 
-**See also**
+**另见**
 [`emesweep`](../simulation/emesweep-zh.md), [`get`](get-zh.md)

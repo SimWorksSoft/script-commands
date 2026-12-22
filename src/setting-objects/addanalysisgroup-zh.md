@@ -15,14 +15,15 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addanalysisgroup
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Adds an analysis group into the simulation environment.
 
-**Syntax**
-|Code|Function|
+**描述**
+向仿真环境中添加一个分析组。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`addanalysisgroup;`|Adds an analysis group into the simulation environment.|
-|`addanalysisgroup(x_pos, y_pos, z_pos);`|Adds an analysis group with designated center position(also the origin of the local coordinate system) *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment.|
+|`addanalysisgroup;`|向仿真环境中添加一个分析组。|
+|`addanalysisgroup(x_pos, y_pos, z_pos);`|向仿真环境中添加一个具有指定中心位置（同时也是局部坐标系原点）*x_pos*、*y_pos*、*z_pos*（单位：m）的分析组。|
 
-**See also**
+**另见**
 [`group`](setting-objects-overview-zh.md#group), [`addgroup`](addgroup-zh.md)

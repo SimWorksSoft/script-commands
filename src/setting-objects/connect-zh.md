@@ -15,20 +15,20 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # connect
 
 [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Connects one element to another via the specified ports.
+**描述**
+通过指定端口将一个元件连接到另一个元件。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`connect("element1", "port1", "element2", "port2");`|Connects *port1* of *element1* to *port2* of *element2*.|
+|`connect("element1", "port1", "element2", "port2");`|将 *element1* 的 *port1* 连接到 *element2* 的 *port2*。|
 
-**Example**
-Connect the port 1 of *straight waveguide_1* to the port 2 of *coupler_1*.
+**示例**
+将 *straight waveguide_1* 的 port 1 连接到 *coupler_1* 的 port 2。
 
 ```msf
 connect("straight waveguide_1", "port 1", "coupler_1", "port 2");
 ```
 
-**See also**
+**另见**
 [`disconnect`](disconnect-zh.md)

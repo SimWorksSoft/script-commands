@@ -16,15 +16,15 @@ dateCreated: 2022-06-14T08:40:47.121Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
 
-**Description**
-Adds an assembly group into the simulation environment.
+**描述**
+向仿真环境中添加一个装配组。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 | :--- | :--- |
-| `addassemblygroup;` | Adds an assembly group into the simulation environment. |
-| `addassemblygroup(x_pos, y_pos, z_pos);` | Adds an assembly group with designated center position (also the origin of the local coordinate system) *x_pos*, *y_pos*, *z_pos* (unit: m) to the simulation environment. |
+| `addassemblygroup;` | 向仿真环境中添加一个装配组。 |
+| `addassemblygroup(x_pos, y_pos, z_pos);` | 向仿真环境中添加一个具有指定中心位置（同时也是局部坐标系原点）*x_pos*、*y_pos*、*z_pos*（单位：m）的装配组。 |
 
-**See also**
+**另见**
 [`addgroup`](addgroup-zh.md), [`addtogroup`](addtogroup-zh.md)

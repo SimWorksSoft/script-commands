@@ -16,17 +16,17 @@ dateCreated: 2022-06-14T08:40:47.121Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
 
-**Description**
+**描述**
 
-Imports refractive index data into the currently selected (n,k) material structure using direct array input.
+通过直接数组输入将折射率数据导入到当前选中的 (n,k) 材料结构中。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 | :--- | :--- |
-| `importnk2(n, x, y, z);` |  Imports refractive index data from arrays. `n`: Required. Refractive index array. For a 3D structure, dimensions are $N\times M\times P$ (isotropic) or $N\times M\times P\times 3$ (anisotropic). `x`/`y`/`z`: Required. Coordinate vectors for each axis. Their lengths must match the dimensions of `n` (e.g., `length(x) = N`). Coordinates must be uniformly spaced. |
+| `importnk2(n, x, y, z);` | 从数组导入折射率数据。`n`：必需，折射率数组。对于三维结构，维度为 $N\times M\times P$（各向同性）或 $N\times M\times P\times 3$（各向异性）。`x`/`y`/`z`：必需，各坐标轴的坐标向量，其长度必须与 `n` 的对应维度一致（例如 `length(x) = N`），且坐标必须均匀分布。 |
 
-**Example**
+**示例**
 
 ```msf
 # Generate a volume of refractive index data
@@ -48,5 +48,5 @@ addimportnk
 importnk2(n,x,y,z);
 ```
 
-**See also**
+**另见**
 [`importnk`](importnk-zh.md)

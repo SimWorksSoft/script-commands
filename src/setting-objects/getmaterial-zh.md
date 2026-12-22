@@ -15,18 +15,18 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # getmaterial
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-Returns desired property of designated material. 
+**描述**
+返回指定材料的所需属性。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:------|
-|`getmaterial`|Lists all the materials in the current material library.|
-|`getmaterial('material_name')`|Lists all property names of the specific material that can be gained.|
-|`mtprop=getmaterial('mt_name', 'p_name');`|Returns the property *'p_name'* of the material *'mt_name'*. The returned variable is either a matrix or a string, depending on the property in the query.|
+|`getmaterial`|列出当前材料库中的所有材料。|
+|`getmaterial('material_name')`|列出指定材料所有可获取的属性名称。|
+|`mtprop=getmaterial('mt_name', 'p_name');`|返回材料 *'mt_name'* 的属性 *'p_name'*。返回变量为矩阵或字符串，具体取决于所查询的属性。|
 
-**Examples**
-- List all properties available of a material
+**示例**
+- 列出某种材料的所有可用属性
 
   ```msf
   # add new graphene material 
@@ -35,12 +35,12 @@ Returns desired property of designated material.
   # list all property names that can be gained
   getmaterial('new_graphene')  
   ```
-  Result:
+  结果：
   ```msf
   val =
   name                     
-  color 
-  type                   
+  color                    
+  type                     
   tolerance type           
   tolerance                
   max coefficients         
@@ -53,11 +53,11 @@ Returns desired property of designated material.
   scattering rate (eV)     
   chemical potential (eV)  
   temperature (K)          
-  conductivity scaling
+  conductivity scaling 
   ```
 
-- This example shows how to get property in the form of string.  
-  Add a graphene material named 'new_graphene' and get the value of property 'type '.
+- 以下示例展示如何以字符串形式获取属性。
+  添加一个名为 'new_graphene' 的石墨烯材料并获取属性 'type' 的值。
   ```msf
   # add new material
   output=addmaterial('graphene', 'new_graphene');
@@ -66,22 +66,21 @@ Returns desired property of designated material.
   gra_tp=getmaterial('new_graphene', 'type');
   ```
 
-  Result:
+  结果：
   ```msf
   gra_tp =
           'Graphene'  
   ```
 
-- Sampled material: This example shows how to get sampled data (matrix) of a sampled material.
+- 采样材料：以下示例展示如何获取采样材料的采样数据（矩阵）。
 
-  The returned sampled data (matrix) has 2 or 4 columns:
-  - For isotropic sampled materials, the shape of **sampled data matrix** is n * 2: the first column is lambda(m), the second column is complex permittivity epsr.
-  - For anisotropic sampled materials, the shape of **sampled data matrix** is n * 4: the first column is lambda(m), the next three columns are epsr_xx, epsr_yy, epsr_zz.
+  返回的采样数据（矩阵）包含 2 列或 4 列：
+  - 对于各向同性采样材料，**采样数据矩阵**的形状为 n * 2：第 1 列为波长 lambda（m），第 2 列为复介电常数 epsr。
+  - 对于各向异性采样材料，**采样数据矩阵**的形状为 n * 4：第 1 列为波长 lambda（m），后 3 列分别为 epsr_xx、epsr_yy、epsr_zz。
 
   ```msf
   Ag_sd=getmaterial('Ag (Silver) - CRC', 'sampled data');   # get sampled data 
-
   ```
 
-**See also** 
+**另见**
 [`addmaterial`](addmaterial-zh.md), [`setmaterial`](setmaterial-zh.md)

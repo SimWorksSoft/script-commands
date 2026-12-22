@@ -15,20 +15,25 @@ dateCreated: 2022-06-14T08:40:58.420Z
 # addjob
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`FDCharge`](https://simworks.net/solver/FDCharge)
-**Description**
-Adds simulation file to the job manager queue.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+将仿真文件添加到作业管理器队列中。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`addjob('file_path', 'solver_type');`|Adds simulation file specified by *'file_path'* to the job manager queue.|
+|`addjob('file_path', 'solver_type');`|将由 *'file_path'* 指定的仿真文件添加到作业管理器队列中。|
 
-**Example**
-Adds simulation file to job manager.
+**示例**
+
+将仿真文件添加到作业管理器。
 ```msf
 addjob('D:\test_file.mpps', 'FDTD');
 
 ```
 
-**See also**
+**另见**
+
 [`runjobs`](runjobs-zh.md)

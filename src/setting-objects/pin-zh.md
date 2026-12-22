@@ -15,14 +15,15 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # pin
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Pins the selected object.
 
-**Syntax**
-|Code	|Function|
-|:---|:---|
-|`pin;`|Pins the selected object.|
-|`pin('object_name');`|Pins the object named "object_name".|
+**描述**
+固定（锁定）选中的对象。
 
-**See also**
+**语法**
+| 代码 | 功能 |
+| :--- | :--- |
+| `pin;` | 固定选中的对象。 |
+| `pin('object_name');` | 固定名为 `"object_name"` 的对象。 |
+
+**另见**
 [`unpin`](unpin-zh.md)

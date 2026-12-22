@@ -15,16 +15,17 @@ dateCreated: 2024-01-05T08:20:59.367Z
 # addparameter
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Adds the specific parameters to the defined dataset.
 
-**Syntax**
-|Code| Function|
+**描述**
+向已定义的数据集添加指定参数。
+
+**语法**
+|代码| 功能|
 |:---|:---|
-|`R.addparameter('p_name', p);`|Adds the parameter named *'p_name'*  to dataset *R*, whose value is *p*.|
-|`R.addparameter('p1_name', p1, 'p2_name', p2, ...);`|Adds interdependent parameters *p1_name*, *p2_name*, ... to the dataset *R*. |
+|`R.addparameter('p_name', p);`|向数据集 *R* 添加名为 *'p_name'*、值为 *p* 的参数。|
+|`R.addparameter('p1_name', p1, 'p2_name', p2, ...);`|向数据集 *R* 添加相互关联的参数 *p1_name*、*p2_name* 等。|
 
-**Example**
+**示例**
 ```msf
 x = 3;
 y = 4;
@@ -35,5 +36,5 @@ dataset.addparameter('x', 1:x);
 dataset.addparameter('y', 1:y);
 dataset.addparameter('p1', p1, 'p2', p2);
 ```
-**See also**
+**另见**
 [`dataset`](script-variables-overview-zh.md#dataset), [`matrixdataset`](matrixdataset-zh.md), [`unstructureddataset`](unstructureddataset-zh.md), [`addattribute`](addattribute-zh.md)

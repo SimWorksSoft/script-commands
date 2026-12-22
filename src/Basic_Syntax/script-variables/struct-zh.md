@@ -15,26 +15,27 @@ dateCreated: 2024-01-05T08:20:59.367Z
 # struct
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-`struct` uses filed-value pairs to group related data.
 
-**Syntax**
-|Code|Function|
+**描述**
+`struct` 使用字段-值对将相关数据组织在一起。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`st= struct();`|Creates an empty struct.|
-|`st = struct('field_name_1' : value_1, ... , 'field_name_n' : value_n);`|Creates a struct having n fields. The nth field is named *'field_name_n'* and its value is *value_n*.|
-|`st = struct('field_name_1' : value_1; ... ; 'field_name_n' : value_n);`|Creates a struct having n fields. The nth field is named *'field_name_n'* and its value is *value_n*.|
-|`st = struct('field_name_1' , value_1 , ... , 'field_name_n' : value_n);`|Creates a struct having n fields. The nth field is named *'field_name_n'* and its value is *value_n*.|
-|`st = struct(field_name_1 = value_1, ... , field_name_n = value_n);`|Creates a struct having n fields. The nth field is named *'field_name_n'* and its value is *value_n*.|
-|`st = struct(field_name_1 = value_1; ... ; field_name_n = value_n);`|Creates a struct having n fields. The nth field is named *'field_name_n'* and its value is *value_n*.|
-|`v = struct_name.['field_name'];`|Gets the value of field named *'field_name'* in struct named  *'struct_name'*.|
-|`v = struct_name.('field_name');`|Gets the value of field named *'field_name'* in struct named  *'struct_name'*.|
-|`v = struct_name.field_name;`|Gets the value of field named *'field_name'* in struct named *'struct_name'*.|
-|`struct_name.['field_name'] = new_value;`|Changes the value of the field named  *field_name* to *new_value*.|
-|`struct_name.('field_name') = new_value;`|Changes the value of the  field named *field_name* to *new_value*.|
-|`struct_name.field_name = new_value`|Changes the value of the field named *field_name* to *new_value*.|
+|`st= struct();`|创建一个空结构体。|
+|`st = struct('field_name_1' : value_1, ... , 'field_name_n' : value_n);`|创建一个包含 n 个字段的结构体。第 n 个字段名为 *'field_name_n'*，其值为 *value_n*。|
+|`st = struct('field_name_1' : value_1; ... ; 'field_name_n' : value_n);`|创建一个包含 n 个字段的结构体。第 n 个字段名为 *'field_name_n'*，其值为 *value_n*。|
+|`st = struct('field_name_1' , value_1 , ... , 'field_name_n' : value_n);`|创建一个包含 n 个字段的结构体。第 n 个字段名为 *'field_name_n'*，其值为 *value_n*。|
+|`st = struct(field_name_1 = value_1, ... , field_name_n = value_n);`|创建一个包含 n 个字段的结构体。第 n 个字段名为 *'field_name_n'*，其值为 *value_n*。|
+|`st = struct(field_name_1 = value_1; ... ; field_name_n = value_n);`|创建一个包含 n 个字段的结构体。第 n 个字段名为 *'field_name_n'*，其值为 *value_n*。|
+|`v = struct_name.['field_name'];`|获取名为 *'struct_name'* 的结构体中字段 *'field_name'* 的值。|
+|`v = struct_name.('field_name');`|获取名为 *'struct_name'* 的结构体中字段 *'field_name'* 的值。|
+|`v = struct_name.field_name;`|获取名为 *'struct_name'* 的结构体中字段 *'field_name'* 的值。|
+|`struct_name.['field_name'] = new_value;`|将字段 *field_name* 的值更改为 *new_value*。|
+|`struct_name.('field_name') = new_value;`|将字段 *field_name* 的值更改为 *new_value*。|
+|`struct_name.field_name = new_value`|将字段 *field_name* 的值更改为 *new_value*。|
 
-**Example**
+**示例**
 ```msf
 E = struct('name' : 'E_struct' ; Ex = 1 ; Ey = 0, Ez = 0);
 
@@ -43,11 +44,11 @@ printf("E.['Ex'] = %f", E.['Ex']);
 
 ```
 
-Result :
+结果：
 ```msf
 E.name = 'E_struct' 
 E.['Ex'] = 1.000000
 ```
 
-**See also**
+**另见**
 [`matrix`](matrix-zh.md), [`cell`](cell-zh.md)

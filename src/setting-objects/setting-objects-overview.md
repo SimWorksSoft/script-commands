@@ -66,6 +66,7 @@ dateCreated: 2022-06-14T08:40:47.121Z
 
 - [`addelement`](addelement.md)
 - [`setposition`](setposition.md)
+- [`setrectangle`](setrectangle.md)
 - [`flipelement`](flipelement.md)
 - [`rotateelement`](rotateelement.md)
 - [`connect`](connect.md)

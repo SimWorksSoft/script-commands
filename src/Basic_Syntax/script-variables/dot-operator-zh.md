@@ -15,29 +15,30 @@ dateCreated: 2024-01-05T08:20:59.367Z
 # .
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Views attributes of the specified variable.
 
-**Syntax**
-|Code| Function|
+**描述**
+查看指定变量的属性。
+
+**语法**
+|代码| 功能|
 |:---|:---|
-|`s = var.attr;`|Views attribute *attr* of the specified variable *var*.|
+|`s = var.attr;`|查看指定变量 *var* 的属性 *attr*。|
 
-The following list lists the meaning of  default attributes:
-|Attribute|Meaning|
+下表列出了默认属性的含义：
+|属性|含义|
 |:---|:---|
-|nr|number of rows of matrix|
-|nc|number of columns of matrix|
-|ndims|dimensions count(multidimensional matrix)|
-|dims|dimension size(multidimensional matrix)|
-|n|total number of matrix elements|
-|nnz|number of non-zero elements(sparse matrix)|
-|class|class of variable|
-|type|type of variable|
-|storage|storage mode of matrix|
-|file|file path(user-function)|
+|nr|矩阵的行数|
+|nc|矩阵的列数|
+|ndims|维度数量（多维矩阵）|
+|dims|各维度大小（多维矩阵）|
+|n|矩阵元素总数|
+|nnz|非零元素数量（稀疏矩阵）|
+|class|变量的类|
+|type|变量的类型|
+|storage|矩阵的存储模式|
+|file|文件路径（用户函数）|
 
-**Example**
+**示例**
 ```msf
 b = ones(3,4);
 members( b )
@@ -45,12 +46,12 @@ b.nr # view rows of a
 
 ```
 
-Result :
+结果：
 ```msf
 val =
 nr  nc  n  class  type  storage  
 val =
              3
 ```
-**See also**
+**另见**
 [`members`](members-zh.md)

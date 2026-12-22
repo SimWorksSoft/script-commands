@@ -15,16 +15,16 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # qr
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-QR decomposition.
+**描述**
+QR 分解。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`[Q,R]=qr(A);` |Computes the QR decomposition of the input matrix A such that: A=Q * R.|
-|`[Q,R,P]=qr(A,'p');` |Produces unitary Q, upper triangular R and a permutation matrix P so that A * P = Q * R.|
+|`[Q,R]=qr(A);` |计算输入矩阵 A 的 QR 分解，使得 A = Q * R。|
+|`[Q,R,P]=qr(A,'p');` |生成酉矩阵 Q、上三角矩阵 R 和置换矩阵 P，使得 A * P = Q * R。|
 
-**Example**
+**示例**
 
 ```msf
 a=[1, 2, 1, 1; 1, 1, 1, 1; 11, 10, 1, 1; 10, 11, 1, 1]
@@ -32,7 +32,7 @@ a=[1, 2, 1, 1; 1, 1, 1, 1; 11, 10, 1, 1; 10, 11, 1, 1]
 
 q*r
 ```
-Result:
+结果：
 ```msf
 a =
              1             2             1             1

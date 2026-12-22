@@ -15,14 +15,14 @@ dateCreated: 2024-01-05T07:43:53.430Z
 # diff
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-1-order nD difference.
+**描述**
+一阶多维差分。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`v = diff(D);`|If *D* is a vector, returns the vector whose elements are the  difference between the adjacent element of *D*. If *D* is a matrix, returns a matrix whose elements are the differences between the rows of *D*.|
-|`v = diff(D, N);`|Returns a vector or matrix containing the *N* th difference of *D* by applying the `diff(D)` operation for *N* times.|
+|`v = diff(D);`|如果 *D* 是向量，则返回一个向量，其元素为 *D* 中相邻元素之差。如果 *D* 是矩阵，则返回一个矩阵，其元素为 *D* 中相邻行之差。|
+|`v = diff(D, N);`|通过应用 *N* 次 `diff(D)` 运算，返回包含 *D* 的 *N* 阶差分的向量或矩阵。|
 
-**See also**
+**另见**
 [`integrate`](integrate-zh.md)

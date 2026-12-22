@@ -15,13 +15,14 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # intersection
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Finds the intersection-set of the two vector sets A, B.
 
-**Syntax**
-|Code|Function|
+**描述**
+求两个向量集合 A、B 的交集。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`ret = intersection( A , B );`|Finds the intersection-set of the two vector sets A, B.|
+|`ret = intersection( A , B );`|求两个向量集合 A、B 的交集。|
 
-**See also** 
+**另见**
 [`union`](union-zh.md), [`complement`](complement-zh.md)

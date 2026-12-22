@@ -15,13 +15,13 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # selectparent
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Selects the parent object of current object.
+**描述**
+选中当前对象的父对象。
 
-**Syntax**
-|Code	|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`selectparent; `|Selects the parent object of current object. The function can only be used in analysis group or analysis data which has parent object. |
+|`selectparent;`|选中当前对象的父对象。该函数仅可用于具有父对象的分析组或分析数据中。|
 
-**See also**
+**另见**
 [`getparentdata`](getparentdata-zh.md)

@@ -15,13 +15,14 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # isrow
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Determines whether a vector is a row vector.
 
-**Syntax**
-|Code|Function|
+**描述**
+判断向量是否为行向量。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = isrow(a);`|Determines whether a vector is a row vector. If the input *a* is a row vector, returns 1.|
+|`out = isrow(a);`|判断向量是否为行向量。如果输入 *a* 是行向量，则返回 1。|
 
-**See also**
+**另见**
 [`iscolumn`](iscolumn-zh.md)

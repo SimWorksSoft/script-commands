@@ -15,16 +15,16 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addsweepresult
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds a result to a parameter sweep, or a figure-of-merit row to an optimization. It is invalid on an S-matrix sweep.
+**描述**
+向参数扫描添加一个结果，或向优化添加一个品质因数（figure-of-merit）行。此命令对 S 矩阵扫描无效。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`addsweepresult('name', 'result_path');`|String form: with the default operations.|
-|`addsweepresult('name', result);`|Struct form: the fields are listed in the result struct section.|
+|`addsweepresult('name', 'result_path');`|字符串形式：使用默认运算操作。|
+|`addsweepresult('name', result);`|结构体形式：各字段参见结果结构体说明。|
 
-**Example 1**
+**示例 1**
 ```msf
 # parameter sweep
 res = struct;
@@ -34,7 +34,7 @@ res.['Vector operation'] = 'None';
 addsweepresult('width_sweep', res);
 ```
 
-**Example 2**
+**示例 2**
 ```msf
 # optimization
 fom = struct;
@@ -46,5 +46,5 @@ fom.['Vector operation'] = 'None';
 addsweepresult('optimization', fom);
 ```
 
-**See also**
+**另见**
 [`removesweepresult`](removesweepresult-zh.md), [`setsweep`](setsweep-zh.md), [`getsweepoptdata`](../getting-data/getsweepoptdata-zh.md)

@@ -15,15 +15,16 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # dot
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Calculates the dot product of the input vectors or matrices.
 
-**Syntax**
-|Code| Function |
+**描述**
+计算输入向量或矩阵的点积。
+
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = dot(A, B)`| *A*, *B* must be 3 \* n matrices. Calculates dot product between column vector *A(:,i)* and the corresponding column vector *B(:,i)*.|
+|`out = dot(A, B)`|*A*、*B* 必须为 3 \* n 矩阵。计算列向量 *A(:,i)* 与对应列向量 *B(:,i)* 之间的点积。|
 
-**Example**
+**示例**
 
 ```msf
 A = [1, 0; 0, 1; 0 , 0]
@@ -33,7 +34,7 @@ dot(A, B)
 
 ```
 
-Result:
+结果：
 
 ```msf
 A =
@@ -48,5 +49,6 @@ val =
              1             2
 
 ```
-**See also**
+
+**另见**
 [`cross`](cross-zh.md)

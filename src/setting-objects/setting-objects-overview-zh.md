@@ -14,9 +14,9 @@ dateCreated: 2022-06-14T08:40:47.121Z
 
 # 对象设置
 
-**This section introduces the functions that can be used to add and manipulate objects such as structures, sources, monitors, groups, materials, and variables.**
+**本节介绍用于添加和操作结构、光源、监视器、组、材料及变量等对象的函数。**
 
-## Structure
+## 结构
 
 - [`addpoly`](addpoly-zh.md)
 - [`addrect`](addrect-zh.md)
@@ -43,13 +43,13 @@ dateCreated: 2022-06-14T08:40:47.121Z
 - [`addphotoniccrystal`](addphotoniccrystal-zh.md)
 - [`addplanarsolid`](addplanarsolid-zh.md)
 
-### (n,k) Material Import
+### (n,k) 材料导入
 
 - [`addimportnk`](addimportnk-zh.md)
 - [`importnk`](importnk-zh.md)
 - [`importnk2`](importnk2-zh.md)
 
-## Group
+## 组
 
 - [`addgroup`](addgroup-zh.md)
 - [`addstructuregroup`](addstructuregroup-zh.md)
@@ -62,10 +62,11 @@ dateCreated: 2022-06-14T08:40:47.121Z
 - [`addresultvariable`](addresultvariable-zh.md)
 - [`addobject`](addobject-zh.md)
 
-## Element
+## 元件
 
 - [`addelement`](addelement-zh.md)
 - [`setposition`](setposition-zh.md)
+- [`setrectangle`](setrectangle-zh.md)
 - [`flipelement`](flipelement-zh.md)
 - [`rotateelement`](rotateelement-zh.md)
 - [`connect`](connect-zh.md)
@@ -75,7 +76,7 @@ dateCreated: 2022-06-14T08:40:47.121Z
 - [`setexpression`](setexpression-zh.md)
 - [`addport (Interconnect)`](addport-interconnect-zh.md)
 
-## Source
+## 光源
 
 - [`adddipole`](adddipole-zh.md)
 - [`addplane`](addplane-zh.md)
@@ -90,7 +91,7 @@ dateCreated: 2022-06-14T08:40:47.121Z
 - [`setsourcesignal`](setsourcesignal-zh.md)
 - [`addimportgeneration`](addimportgeneration-zh.md)
 
-## Monitor
+## 监视器
 
 - [`addpowermonitor`](addpowermonitor-zh.md)
 - [`addfieldmonitor`](addfieldmonitor-zh.md)
@@ -101,14 +102,14 @@ dateCreated: 2022-06-14T08:40:47.121Z
 - [`updateindexmonitor`](updateindexmonitor-zh.md)
 - [`addmonitor2dataset`](addmonitor2dataset-zh.md)
 
-## Material
+## 材料
 
 - [`addmaterial`](addmaterial-zh.md)
 - [`setmaterial`](setmaterial-zh.md)
 - [`getmaterial`](getmaterial-zh.md)
 - [`getmaterialmodel`](getmaterialmodel-zh.md)
 
-## Optimizations and Sweeps
+## 优化与扫描
 
 - [`addsweep`](addsweep-zh.md)
 - [`insertsweep`](insertsweep-zh.md)
@@ -122,7 +123,7 @@ dateCreated: 2022-06-14T08:40:47.121Z
 - [`loadfullportmodes`](loadfullportmodes-zh.md)
 - [`removeallportmodes`](removeallportmodes-zh.md)
 
-## Common Manipulation
+## 常用操作
 
 - [`set`](set-zh.md)
 - [`setnamed`](setnamed-zh.md)
@@ -138,7 +139,7 @@ dateCreated: 2022-06-14T08:40:47.121Z
 - [`enable`](enable-zh.md)
 - [`copy`](copy-zh.md)
 
-## View 
+## 视图
 
 - [`switchtotopview`](switchtotopview-zh.md)
 - [`switchtobottomview`](switchtobottomview-zh.md)

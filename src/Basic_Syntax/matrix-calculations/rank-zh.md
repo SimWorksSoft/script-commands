@@ -15,16 +15,16 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # rank
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Rank of matrix.
+**描述**
+矩阵的秩。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`k=rank(A);`| Returns the rank of matrix *A*.|
-|`k=rank(A,tol);`|Specifies a different tolerance to use in the rank computation. The rank is computed as the number of singular values of *A* that are larger than *tol*.|
+|`k=rank(A);`| 返回矩阵 *A* 的秩。|
+|`k=rank(A,tol);`|指定用于秩计算的不同容差。秩按矩阵 *A* 中大于 *tol* 的奇异值个数计算。|
 
-**Example**
+**示例**
 
 ```msf
 a=[1 ,   2 ,  4;
@@ -32,7 +32,7 @@ a=[1 ,   2 ,  4;
    2 ,   3 ,  9];
 k=rank(a) 
 ```
-Result:
+结果：
 ```msf
 k =
              3  

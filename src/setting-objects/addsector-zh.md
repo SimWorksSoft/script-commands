@@ -15,18 +15,18 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addsector
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds a sector structure which can be seen as part of a circle structure to the simulation environment according to the current view plane in the composite viewer window.
-For example, if the current view plane is ZX plane, `addsector` function will constitute a sector in ZX plane and extrude it along the y direction.
+**描述**
+根据复合视图窗口中的当前视图平面，向仿真环境中添加一个扇形（sector）结构（可视为圆形结构的一部分）。
+例如，如果当前视图平面为 ZX 平面，`addsector` 函数将在 ZX 平面内构建一个扇形，并沿 y 方向拉伸。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`addsector;`|Adds a sector structure to the simulation environment according to the current view plane in the composite viewer window.|
-|`addsector(x_pos, y_pos, z_pos);`|Adds a sector structure with designated center position *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment according to the current view plane in the composite viewer window.|
+|`addsector;`|根据复合视图窗口中的当前视图平面，向仿真环境中添加一个扇形结构。|
+|`addsector(x_pos, y_pos, z_pos);`|根据复合视图窗口中的当前视图平面，向仿真环境中添加一个指定中心位置为 *x_pos*、*y_pos*、*z_pos*（单位：m）的扇形结构。|
 
-**Example**
-Create a sector structure, then set its radius, start angle, and angle span.
+**示例**
+创建一个扇形结构，然后设置其半径、起始角度和张角。
 ```msf
 addsector;
 set('radius', 1e-6);   # unit: m
@@ -34,5 +34,5 @@ set('start angle', 0); # unit: degree
 set('span angle', 90);
 
 ```
-**See also**
+**另见**
 [`set`](set-zh.md), [`addcircle`](addcircle-zh.md)

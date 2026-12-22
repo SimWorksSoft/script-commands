@@ -15,18 +15,19 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # selectpartial
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Selects all the objects with a common partial name.
 
-**Syntax**
-|Code	|Function|
-|:---|:---|
-|`selectpartial('partialname');`|Selects any objects where '*partialname*' can be found in the object name provided the object is not in a group or solver.|
-|`selectpartial('slovername::partialname');`|Selects any objects where '*partialname*' can be found in the object name provided the object is in a solver.|
-|`selectpartial('partialgroupname::partialname');`|Selects any objects where '*partialgroupname*' can be found in the group name and '*partialname*' can be found in the object name.|
+**描述**
+选中名称中包含相同部分字符串的所有对象。
 
-**Example**
-Select all 2D structures and move them to a new group
+**语法**
+| 代码 | 功能 |
+| :--- | :--- |
+| `selectpartial('partialname');` | 选中名称中包含 '*partialname*' 且不在任何组或求解器中的所有对象。 |
+| `selectpartial('slovername::partialname');` | 选中位于指定求解器内且名称中包含 '*partialname*' 的所有对象。 |
+| `selectpartial('partialgroupname::partialname');` | 选中所在组名包含 '*partialgroupname*' 且对象名称包含 '*partialname*' 的所有对象。 |
+
+**示例**
+选中所有二维结构并将它们移动到一个新组中。
 ```msf
 addrect;      #name: Rectangle
 add2drect;    #name: 2D Rectangle
@@ -37,5 +38,5 @@ selectpartial('New::2D');   #the group name also can be partial
 copy();   #both 2D Rectangle and 2D Polygon will be copied
 ```
 
-**see also**
+**另见**
 [`select`](select-zh.md), [`selectall`](selectall-zh.md)

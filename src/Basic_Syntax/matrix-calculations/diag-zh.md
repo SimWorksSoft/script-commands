@@ -15,28 +15,28 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # diag
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Constructs diagonal matrix using input argument.
+**描述**
+使用输入参数构造对角矩阵或提取对角线元素。
 
-If the 1st argument A is a 1xN matrix, constructs a diagonal matrix from the input. Optionally if K (scalar) is specified then create a matrix with the vector as the Kth diagonal.
+如果第一个参数 A 是 1xN 矩阵，则根据输入构造对角矩阵。如果指定了可选参数 K（标量），则创建一个以该向量作为第 K 条对角线的矩阵。
 
->K = 0, the elements of input are arranged on the main diagonal.
->K < 0, the elements of input are arranged below the main diagonal.
->K > 0, the elements of input are arranged above the main diagonal.
+>K = 0，输入元素排列在主对角线上。
+>K < 0，输入元素排列在主对角线下方。
+>K > 0，输入元素排列在主对角线上方。
 
-If the 1st argument is a MxN matrix, constructs a 1xN matrix from the diagonal elements of the input matrix. Optionally if K is specified return the vector from the Kth diagonal of the input matrix.
+如果第一个参数是 MxN 矩阵，则从输入矩阵的对角线元素构造一个 1xN 矩阵。如果指定了可选参数 K，则返回输入矩阵第 K 条对角线上的向量。
 
->K = 0, the elements of the newly constructed vector are from the main diagonal of the input.
->K < 0, the elements of the newly constructed vector are from the diagonal below the main diagonal of the input.
->K > 0, the elements of the newly constructed vector are from the diagonal above the main diagonal of the input.
+>K = 0，新构造向量的元素来自输入矩阵的主对角线。
+>K < 0，新构造向量的元素来自输入矩阵主对角线下方的对角线。
+>K > 0，新构造向量的元素来自输入矩阵主对角线上方的对角线。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = diag( A );`|If the 1st argument, A is a 1xN matrix, constructs a diagonal matrix from the input. If the 1st argument is a MxN matrix, constructs a 1xN matrix from the diagonal elements of the input matrix.|
-|`out = diag( A, K );`|If the 1st argument, A is a 1xN matrix, constructs a diagonal matrix from the input with the vector as the Kth diagonal. If the 1st argument is a MxN matrix, constructs a 1xN matrix from the diagonal elements of the input matrix from the Kth diagonal of the input matrix.|
+|`out = diag( A );`|如果第一个参数 A 是 1xN 矩阵，则根据输入构造对角矩阵。如果第一个参数是 MxN 矩阵，则从输入矩阵的对角线元素构造 1xN 矩阵。|
+|`out = diag( A, K );`|如果第一个参数 A 是 1xN 矩阵，则构造一个以该向量作为第 K 条对角线的矩阵。如果第一个参数是 MxN 矩阵，则从输入矩阵的第 K 条对角线元素构造 1xN 矩阵。|
 
-**Example**
+**示例**
 
 ```msf
 # create matrix A
@@ -55,7 +55,7 @@ B_aboveMainDialog = diag(A, 1)
 B_belowMainDialog = diag(A, -2)
 ```
 
-Result:
+结果：
 
 ```msf
 B_onMainDiag =
@@ -75,5 +75,5 @@ B_belowMainDialog =
              0             0             3             0             0
 ```
 
-**See also**
+**另见**
 [`tril`](tril-zh.md), [`triu`](triu-zh.md)

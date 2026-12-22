@@ -15,11 +15,12 @@ dateCreated: 2022-12-27T07:25:22.150Z
 # farfieldeqlprepareneardata
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-Returns the near field data prepared for far field projection. The data is returned as `struct` data type containing *dS, lambda0, nv, aMesh, J, M*.
-where *dS* is the integration element, *lambda0* is the wavelength of the monitor, *nv* is the surface normal of the monitor, aMesh is the monitor coordinate matrix, *J* is the equivalent surface electric current, and *M* is the equivalent surface magnetic current. This function can be used both in 2D and 3D simulation.
 
-According to the equivalence principle, in the far field regime, $E^{ff}_r \equiv 0$, and $E^{ff}$ is:
+**描述**
+
+返回为远场投影准备的近场数据。数据以 `struct` 数据类型返回，包含 *dS, lambda0, nv, aMesh, J, M*。其中 *dS* 为积分微元，*lambda0* 为监视器波长，*nv* 为监视器表面法向量，*aMesh* 为监视器坐标矩阵，*J* 为等效表面电流，*M* 为等效表面磁流。该函数可用于二维和三维仿真。
+
+根据等效原理，在远场区 $E^{ff}_r \equiv 0$，且 $E^{ff}$ 为：
 
 $$
  \tag{1} \begin{cases}     
@@ -28,7 +29,7 @@ $$
  \end{cases} 
 $$
 
-where $N$, $L$ are auxiliary functions, defined as:
+其中 $N$、$L$ 为辅助函数，定义为：
 
 $$
  \tag{2} \begin{cases}     
@@ -37,7 +38,7 @@ $$
  \end{cases} 
 $$
 
-where $J_s$, $M_s$ are surface currents and surface magnetic currents, defined as:
+其中 $J_s$、$M_s$ 为表面电流和表面磁流，定义为：
 $$
  \tag{3} \begin{cases}     
     \vec{J_s}  = \hat{n}\times \vec{H_1}\\
@@ -45,23 +46,26 @@ $$
  \end{cases} 
 $$
 
-where $\vec{E_1}$, $\vec{H_1}$ are got from monitor or user-defined.
+其中 $\vec{E_1}$、$\vec{H_1}$ 来自监视器或用户自定义。
 
-**Reference**
+**参考文献**
+
 C. A. Balanis, Antenna Theory and Design, 4th Edition. John Wiley & Sons , 2016.
 
-**Syntax**
-|Code|Function|
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`nearfield = farfieldeqlprepareneardata(myname,nlambda);`|Returns the near field data from FDTD monitor or dataset named "myname". The result is returned in form of the `struct` data type. |
+|`nearfield = farfieldeqlprepareneardata(myname,nlambda);`|返回来自名为 "myname" 的 FDTD 监视器或数据集的近场数据。结果以 `struct` 数据类型返回。|
 
-The meanings of the parameters in the above tabulation are illustrated as following:
+上表中各参数的含义说明如下：
 
-|name|type|default|description|
+|名称|类型|默认值|描述|
 |:---|:---|:---|:---|
-|myname|string|-|The name of the monitor from which far field is calculated.|
-|myname|dataset|-|The name of the dataset from which far field is calculated.|
-|nlambda|number|1(optional)|The index of the desired lambda point.|
+|myname|string|-|用于计算远场的监视器名称。|
+|myname|dataset|-|用于计算远场的数据集名称。|
+|nlambda|number|1（可选）|所需波长点的索引。|
 
-**See also**
+**另见**
+
 [`farfieldeql`](farfieldeql-zh.md), [`farfieldeql2d`](farfieldeql2d-zh.md)

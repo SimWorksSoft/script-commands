@@ -15,24 +15,24 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # pow
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Calculates the power of a specified number.
+**描述**
+计算指定数字的幂。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`pow(base, exponent);`|Calculates the power of the input number *base*. The second input number is exponent.|
+|`pow(base, exponent);`|计算输入数字 *base* 的幂。第二个输入数字为指数 *exponent*。|
 
-**Example**
+**示例**
 ```msf
 pow(2,3)
 ```
 
-Result:
+结果：
 ```msf
 val =
              8
 ```
 
-**See also**
+**另见**
 [`sqrt`](sqrt-zh.md)

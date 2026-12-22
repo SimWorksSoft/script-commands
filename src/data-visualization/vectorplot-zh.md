@@ -15,30 +15,31 @@ dateCreated: 2022-06-14T08:41:08.154Z
 # vectorplot
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Creates a vector plot by axis and data (like E field).
 
-**Syntax**
-|Code|Function|
+**描述**
+根据坐标轴和数据（如电场 E）创建矢量图。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`vectorplot(x, y, z, Ex, Ey, Ez)`|Creates a vector plot. The parameters *x, y, z*  are coordinate vector arrays to set coordinate axis range respectively. The parameters *Ex, Ey, Ez* are field component matrices, whose dimensions are the same as ndgrid (*x, y, z*). |
+|`vectorplot(x, y, z, Ex, Ey, Ez)`|创建矢量图。参数 *x、y、z* 为坐标向量数组，分别用于设置各坐标轴的范围。参数 *Ex、Ey、Ez* 为场分量矩阵，其维度与 `ndgrid(x, y, z)` 相同。|
 
-**Example**
+**示例**
 ```msf
 x = linspace(1, 8, 30);
 y = linspace(1, 9, 40);
 z = linspace(1, 10, 50);
 [Ex, Ey, Ez] = ndgrid(x, y, z); # x,y,z determine the dimensions of Ex, Ey, EZ
 
-Ez = Ex.^2+Ey.^2;             # set E field
+Ez = Ex.^2+Ey.^2;               # set E field
 
 figure; 
 vectorplot(x, y, z, Ex, Ey, Ez);
 
 ```
-Result:
+结果：
 
 ![vectorplot_example.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/vectorplot_example.png)
 
-**See also**
+**另见**
 [`surf`](surf-zh.md), [`mesh`](mesh-zh.md), [`surfsph`](surfsph-zh.md)

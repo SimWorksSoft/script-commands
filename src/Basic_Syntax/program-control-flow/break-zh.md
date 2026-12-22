@@ -15,16 +15,16 @@ dateCreated: 2022-12-13T07:15:13.580Z
 # break
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Breaks the `for` or `while` loop, the code after `break` sentence will not be executed.
+**描述**
+跳出 `for` 或 `while` 循环，`break` 语句之后的代码将不再执行。
 
-**Syntax**
-Breaks the `for` or `while` loop.
+**语法**
+跳出 `for` 或 `while` 循环。
 ```msf
 break;
 ```
 
-**Example**  
+**示例**  
 ```msf
 for  i = 1:100
     
@@ -35,11 +35,11 @@ for  i = 1:100
 end
 ```
 
-Result:
+结果：
 ```msf
 i = 1
 i = 2
 ```
 
-**See also**
+**另见**
 [`continue`](continue-zh.md)

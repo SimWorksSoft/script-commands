@@ -15,25 +15,25 @@ dateCreated: 2022-12-13T07:15:13.580Z
 # if
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-If the condition is true, executes statements.
+**描述**
+如果条件为真，则执行语句。
 
-**Syntax**
-(1) If the expression is true, executes statements.
+**语法**
+(1) 如果 `expression` 为真，则执行 `statements`。
 ```msf
 if expression
     statements
 end
 ```
 
-or
+或
 ```msf
 if (expression){
     statements
 }
 ```
 
-(2) If the expression is true, executes statements_1. Otherwise, executes statements_2.
+(2) 如果 `expression` 为真，则执行 `statements_1`；否则，执行 `statements_2`。
 ```msf
 if  expression
     statements_1
@@ -42,7 +42,7 @@ else
 end
 ```
 
-or
+或
 
 ```msf
 if (expression){
@@ -53,7 +53,7 @@ else{
 }
 ```
 
-(3)If the expression_k is true, executes the statements_k.
+(3) 如果 `expression_k` 为真，则执行 `statements_k`。
 
 ```msf
 if expression_1
@@ -68,7 +68,7 @@ else
 end
 ```
 
-or
+或
 
 ```msf
 if (expression_1){
@@ -86,7 +86,7 @@ else{
 }
 ```
 
-**Example**  
+**示例**  
 ```msf
 if  0
     'true-1'
@@ -99,7 +99,7 @@ else
 end 
 ```
 
-or
+或
 
 ```msf
 if  (0){
@@ -116,11 +116,11 @@ else{
 }
 ```
 
-Result:
+结果：
 
 ```msf
 val =
 true-3
 ```
-**See also**
+**另见**
 [`while`](while-zh.md), [`for`](for-zh.md)

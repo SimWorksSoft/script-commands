@@ -15,24 +15,24 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # svd
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Singular Value Decomposition.
+**描述**
+奇异值分解。
 
-The output is a struct containing the three afore-mentioned objects (u, sigma, v).  Various forms of the right and left singular vectors can be computed, depending upon the value of the second, optional, string argument. 
+输出包含上述三个对象（u、sigma、v）。根据第二个可选字符串参数的取值，可以计算不同形式的左、右奇异向量。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`[u,sigma,v]=svd(A)`|Computes the singular values of the input matrix A, along with the right and left singular vectors in their minimal form. Where, A = U * sigma* V'.|
-|`[u, sigma, v]=svd(A, 'TYPE');`|Computes the singular vectors in designated form. 'TYPE' can be *'S'* (a minimal version of U, and V are returned, this is the default), *'A'* (the full U, and V are returned) or *'N'* (U and V are not computed, empty U and V are returned).|
+|`[u,sigma,v]=svd(A)`|计算输入矩阵 A 的奇异值，以及精简形式的左、右奇异向量，满足 A = U * sigma * V'。|
+|`[u, sigma, v]=svd(A, 'TYPE');`|以指定形式计算奇异向量。'TYPE' 可以是 *'S'*（返回精简版本的 U 和 V，此为默认选项）、*'A'*（返回完整的 U 和 V）或 *'N'*（不计算 U 和 V，返回空的 U 和 V）。|
 
-**Example**
+**示例**
 
 ```msf
 A = [0.96, 1.72; 2.28, 0.96];
 [u,sigma,v] = svd(A)
 ```
-Result:
+结果：
 ```msf
 u =
           -0.6          -0.8

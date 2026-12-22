@@ -15,23 +15,25 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addimportgeneration
 
 [`FDCharge`](https://simworks.net/solver/FDCharge)
-**Description**
 
-This command adds an import generation object to the _FD Charge Transport (FDCharge) Solver_ to introduce the optically generated carrier generation rate as a source term.
+**描述**
 
-**Syntax**
+此命令向 *FD 电荷输运（FDCharge）求解器* 添加一个导入产生率对象，用于将光生载流子产生率作为源项引入。
 
-|Code|Function|
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`addimportgeneration;`| Adds an import generation object with default properties. A FDCharge solver must exist in the simulation before using this command.|
-|`addimportgeneration(x_pos, y_pos, z_pos);`|Adds an import generation object with designated center position *x_pos*, *y_pos*, *z_pos*(unit: m). A FDCharge solver must exist in the simulation before using this command.|
+|`addimportgeneration;`| 添加一个具有默认属性的导入产生率对象。使用此命令前，仿真环境中必须已存在 FDCharge 求解器。|
+|`addimportgeneration(x_pos, y_pos, z_pos);`|添加一个具有指定中心位置 *x_pos*、*y_pos*、*z_pos*（单位：m）的导入产生率对象。使用此命令前，仿真环境中必须已存在 FDCharge 求解器。|
 
-**Example**
+**示例**
 
 ```msf
 addfdcharge
 # Add an import generation object
 addimportgeneration;
 ```
-**See also**
+
+**另见**
 [`addfdcharge`](../simulation/addfdcharge-zh.md)

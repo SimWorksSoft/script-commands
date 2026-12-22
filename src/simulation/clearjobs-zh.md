@@ -15,21 +15,26 @@ dateCreated: 2022-06-14T08:40:58.420Z
 # clearjobs
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`FDCharge`](https://simworks.net/solver/FDCharge)
-**Description**
-Clears simulation files in the job manager.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+清除作业管理器中的仿真文件。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`clearjobs;`|Clears all simulation files in the job manager.|
-|`clearjobs('solver_type');`|Clears  simulation files of designated solver in the job manager.|
+|`clearjobs;`|清除作业管理器中的所有仿真文件。|
+|`clearjobs('solver_type');`|清除作业管理器中指定求解器的仿真文件。|
 
-**Example**
-Clears  simulation files of FDE solver in the job manager.
+**示例**
+
+清除作业管理器中 FDE 求解器的仿真文件。
 
 ```msf
 clearjobs('fde');
 ```
 
-**See also**
+**另见**
+
 [`addjob`](addjob-zh.md)

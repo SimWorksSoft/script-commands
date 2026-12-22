@@ -15,16 +15,17 @@ dateCreated: 2022-06-14T08:41:08.154Z
 # plotyy
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Creates 2D line plots with two y-axes.
 
-**Syntax**
-|Code|Function|
+**描述**
+创建带有两个 y 轴的二维折线图。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`plotyy(x1, y1, x2, y2);`|Plots y1 versus x1 with y-axis labeling on the left and plots y2 versus x2 with y-axis labeling on the right. |
-|`plotyy(x1, y1, x2, y2, 'line_type_1', 'line_type_2');`|Plots y1 versus x1 with y-axis labeling on the left and plots y2 versus x2 with y-axis labeling on the right with designated line type. |
+|`plotyy(x1, y1, x2, y2);`|绘制 y1 关于 x1 的曲线（y 轴刻度在左侧），以及 y2 关于 x2 的曲线（y 轴刻度在右侧）。|
+|`plotyy(x1, y1, x2, y2, 'line_type_1', 'line_type_2');`|使用指定的线型，绘制 y1 关于 x1 的曲线（y 轴刻度在左侧）以及 y2 关于 x2 的曲线（y 轴刻度在右侧）。|
 
-**Example**
+**示例**
 
 ```msf
 x=linspace(pi, 3*pi);
@@ -38,7 +39,8 @@ ylabel('y1');
 ylabel2('y2');
 ```
 
-Result:
+结果：
 ![plotyy_example_label_y1_y2.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/plotyy_example_label_y1_y2.png)
- **See also**
- [`plot`](plot-zh.md)
+
+**另见**
+[`plot`](plot-zh.md)

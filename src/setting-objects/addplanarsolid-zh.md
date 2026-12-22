@@ -15,20 +15,21 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addplanarsolid
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
 
-Adds a planar solid structure to the solver.
+**描述**
 
-**Syntax**
+向求解器中添加一个平面实体结构。
 
-|Code|Function|
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`addplanarsolid;`|Adds a default planar solid structure (a rectangle) at the origin (0,0,0).|
-|`addplanarsolid(x, y, z);`|Adds a default planar solid structure at the specified coordinates (x, y, z).|
-|`addplanarsolid(vertices, facets);`| Adds a custom planar solid structure at the origin based on the provided vertex and facet data. `vertices` is a matrix of vertex coordinates, where each row represents the (x, y, z) coordinates of a vertex. `facets` defines the faces and can be a matrix or a cell array, containing the vertex indices for each face (connected in right-hand rule order). |
-|`addplanarsolid(x, y, z, vertices, facets);`|Adds a custom planar solid structure at the specified coordinates (x, y, z) using the provided vertex and facet data.|
+|`addplanarsolid;`|在原点 (0,0,0) 处添加一个默认的平面实体结构（矩形）。|
+|`addplanarsolid(x, y, z);`|在指定坐标 (x, y, z) 处添加一个默认的平面实体结构。|
+|`addplanarsolid(vertices, facets);`|根据提供的顶点和面片数据，在原点处添加一个自定义平面实体结构。`vertices` 是顶点坐标矩阵，每行表示一个顶点的 (x, y, z) 坐标。`facets` 定义各个面，可以是矩阵或元胞数组，包含每个面的顶点索引（按右手定则顺序连接）。|
+|`addplanarsolid(x, y, z, vertices, facets);`|使用提供的顶点和面片数据，在指定坐标 (x, y, z) 处添加一个自定义平面实体结构。|
 
-**Example**
+**示例**
 ```msf
 # Define the 8 vertex coordinates for a polyhedron (in microns)
 vtx=[0,0,0;1,0,0;1,1,0;0,1,0;0,0,2;1,0,2;1,1,2;0,1,2]*1e-6;
@@ -50,5 +51,5 @@ a{7}{1}=[5,6,8];
 addplanarsolid(vtx,a);
 ```
 
-**See also**
+**另见**
 [`addpoly`](addpoly-zh.md)

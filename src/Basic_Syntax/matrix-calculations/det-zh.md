@@ -15,17 +15,17 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # det
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Matrix determinant.
+**描述**
+矩阵行列式。
 
-`det` computes the determinant of the matrix argument. `det` uses the LAPACK functions to factor the input, and the LINPACK algorithm to calculate the determinant.
+`det` 计算矩阵参数的行列式。`det` 使用 LAPACK 函数对输入矩阵进行分解，并使用 LINPACK 算法计算行列式。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`D=det(A);`|Computes the determinant of the matrix *A*.|
+|`D=det(A);`|计算矩阵 *A* 的行列式。|
 
-**Example**
+**示例**
 
 ```msf
 a=[1 ,   2 ,  4;
@@ -33,7 +33,7 @@ a=[1 ,   2 ,  4;
    2 ,   3 ,  9];
 d=det(a) 
 ```
-Result:
+结果：
 ```msf
 d =
            -30 

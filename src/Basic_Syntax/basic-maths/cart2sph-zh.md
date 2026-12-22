@@ -15,14 +15,15 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # cart2sph
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Converts the Cartesian coordinate system to the spherical coordinate system.
 
-**Syntax**
-|Code|Function|
+**描述**
+将笛卡尔坐标系转换为球坐标系。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`[r, elevation, azimuth] = cart2sph(x, y, z);`|Converts the Cartesian coordinate *(x, y, z)* to the spherical coordinate *(r, elevation, azimuth)* . The inputs *x, y, z* can be numbers or vectors. When *x, y, z* are vectors, this function will convert *(x(i), y(i), z(i))* to spherical coordinate.|
-|`[r, elevation, azimuth] = cart2sph(x, y, z, val);`|Converts the Cartesian coordinate *(x, y, z)* to the spherical coordinate *(r, elevation, azimuth)*. The inputs *x, y, z* can be numbers or vectors. *val* controls the direction of the conversion.|
+|`[r, elevation, azimuth] = cart2sph(x, y, z);`|将笛卡尔坐标 *(x, y, z)* 转换为球坐标 *(r, elevation, azimuth)*。输入 *x, y, z* 可以是数值或向量。当 *x, y, z* 为向量时，该函数会将 *(x(i), y(i), z(i))* 转换为球坐标。|
+|`[r, elevation, azimuth] = cart2sph(x, y, z, val);`|将笛卡尔坐标 *(x, y, z)* 转换为球坐标 *(r, elevation, azimuth)*。输入 *x, y, z* 可以是数值或向量。*val* 用于控制转换方向。|
 
-**See also**
+**另见**
 [`cart2cyl`](cart2cyl-zh.md)

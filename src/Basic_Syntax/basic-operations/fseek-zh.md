@@ -15,19 +15,19 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # fseek
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Reposition a stream.
+**描述**
+重新定位文件流的位置。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`out = fseek ('file_name', offset )`|Sets the current position in file named 'file_name', a subsequent read will access data beginning at the new position. The new position is the location shifted by the specified number of characters relative to the beginning of file. The *offset* is the number of characters used to shift.|
-|`out = fseek('file_name', offset, origin)`|Sets the current position in file named 'file_name', a subsequent read will access data beginning at the new position. The new position is the location shifted by the specified number of characters relative to the position *origin*. The *offset* is the number of characters used to shift.|
+|`out = fseek ('file_name', offset )`|设置名为 `'file_name'` 的文件中的当前位置，后续读取操作将从新位置开始访问数据。新位置是相对于文件开头偏移指定字符数后的位置。*offset* 表示偏移的字符数。|
+|`out = fseek('file_name', offset, origin)`|设置名为 `'file_name'` 的文件中的当前位置，后续读取操作将从新位置开始访问数据。新位置是相对于基准位置 *origin* 偏移指定字符数后的位置。*offset* 表示偏移的字符数。|
 
-The *origin* can be:
-- 'SEEK_SET' beginning of file (default)
-- 'SEEK_CUR' current position
-- 'SEEK_END' end of file
+*origin* 可取以下值：
+- `'SEEK_SET'` 文件开头（默认）
+- `'SEEK_CUR'` 当前位置
+- `'SEEK_END'` 文件末尾
 
-**See also**
+**另见**
 [`fread`](../data-input-and-output/fread-zh.md), [`fopen`](../data-input-and-output/fopen-zh.md), [`fclose`](../data-input-and-output/fclose-zh.md)

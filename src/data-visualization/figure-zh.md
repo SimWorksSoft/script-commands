@@ -15,14 +15,15 @@ dateCreated: 2022-06-14T08:41:08.154Z
 # figure
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Creates a new figure window.
 
-**Syntax**
-|Code|Function|
+**描述**
+创建一个新的图形窗口。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`figure;`|Creates a new figure window using default property values. The resulting figure is the current figure. |
-|`figure(id);`|Make the figure window whose id number is *id* as the current figure window and display it on the top of all other figures. If the designated figure window doesn't exist, then create a new window with the specified id number. |
+|`figure;`|使用默认属性值创建一个新的图形窗口。新创建的图形窗口将成为当前图形窗口。|
+|`figure(id);`|将编号为 *id* 的图形窗口设为当前图形窗口，并将其置顶显示在所有其他图形窗口之上。如果指定的图形窗口不存在，则创建一个具有该编号的新窗口。|
 
-**See also**
+**另见**
 [`plot`](plot-zh.md)

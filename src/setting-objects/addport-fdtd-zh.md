@@ -15,14 +15,14 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addport (FDTD)
 
 [`FDTD`](https://simworks.net/solver/FDTD)
-**Description**
-Adds a port to the port group in the simulation environment. If no port group exists, a port group is created at the same time.
+**描述**
+向仿真环境中的端口组添加一个端口。如果尚不存在端口组，则会同时创建一个端口组。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`addport;`|Adds a port to the port group in the simulation environment. If no port group exists, a port group is created at the same time.|
-|`addport(x_pos, y_pos, z_pos);`|Adds a port with center position *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment.|
+|`addport;`|向仿真环境中的端口组添加一个端口。如果尚不存在端口组，则会同时创建一个端口组。|
+|`addport(x_pos, y_pos, z_pos);`|在仿真环境中添加一个中心位置为 *x_pos*、*y_pos*、*z_pos*（单位：m）的端口。|
 
-**See also**
+**另见**
 [`addportgroup`](addportgroup-zh.md), [`addmodeport`](addmodeport-zh.md), [`addemeport`](addemeport-zh.md)

@@ -15,20 +15,21 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # rotateelement
 
 [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Rotates the specified element by 90 degrees clockwise, equivalent to the Rotate button in the schematic editor.
 
-**Syntax**
-|Code|Function|
-|:---|:---|
-|`rotateelement("element");`|Rotates the element named *element* by 90 degrees clockwise.|
+**描述**
+将指定元件顺时针旋转 90 度，等效于原理图编辑器中的旋转（Rotate）按钮。
 
-**Example**
-Rotate the element named *straight waveguide_1*.
+**语法**
+| 代码 | 功能 |
+| :--- | :--- |
+| `rotateelement("element");` | 将名为 *element* 的元件顺时针旋转 90 度。 |
+
+**示例**
+旋转名为 *straight waveguide_1* 的元件。
 
 ```msf
 rotateelement("straight waveguide_1");
 ```
 
-**See also**
+**另见**
 [`flipelement`](flipelement-zh.md)

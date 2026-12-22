@@ -15,16 +15,16 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # loaddatafile
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Loads MaxCloud Data ( .mdf data) into workspace.
+**描述**
+将 MaxCloud Data（.mdf 数据）加载到工作区。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`loaddatafile('file_path');`|Loads the data of the specified .mdf file to the workspace.|
-|`loaddatafile('file_path', var);`| Loads the data in the specified .mdf file into defined variable *var* . If *var* is a struct variable, it will be attached to *var* , otherwise *var* will be assigned as a struct variable.|
+|`loaddatafile('file_path');`|将指定 .mdf 文件中的数据加载到工作区。|
+|`loaddatafile('file_path', var);`| 将指定 .mdf 文件中的数据加载到已定义的变量 *var* 中。如果 *var* 是结构体变量，数据将附加到 *var*；否则 *var* 将被赋值为一个结构体变量。|
 
-**Example**  
+**示例**  
 ```msf
 # The data in data.mdf will be loaded into workspace.
 loaddatafile('data.mdf');

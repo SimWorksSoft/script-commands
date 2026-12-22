@@ -14,9 +14,9 @@ dateCreated: 2022-12-13T07:23:18.418Z
 
 # 数据的导入和导出
 
-**This section describes the functions about the data initialization, import and export.**
+**本节介绍与数据初始化、导入和导出相关的函数。**
 
-## Initialization
+## 初始化
 
 - [`clear`](clear-zh.md)
 - [`clearall`](clearall-zh.md)
@@ -27,7 +27,7 @@ dateCreated: 2022-12-13T07:23:18.418Z
 - [`clearallglobalvariable`](clearallglobalvariable-zh.md)
 - [`newproject`](newproject-zh.md)
 
-## Export
+## 导出
 
 - [`save`](save-zh.md)
 - [`savedatafile`](savedatafile-zh.md)
@@ -46,7 +46,7 @@ dateCreated: 2022-12-13T07:23:18.418Z
 - [`sprintf`](sprintf-zh.md)
 - [`exportsweep`](exportsweep-zh.md)
 
-## Import
+## 导入
 
 - [`load`](load-zh.md)
 - [`loaddatafile`](loaddatafile-zh.md)

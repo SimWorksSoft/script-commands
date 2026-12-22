@@ -15,20 +15,20 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # srand
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Sets the seed for the random number generator.
+**描述**
+设置随机数生成器的种子。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`srand()`|Sets the seed to the original value (the last value given to srand, or the default value, 1).|
-|`srand(seed)`|Sets the random number seed to the designated value *seed* . |
-|`srand("clock")`|Sets the seed based upon the machine clock value. This provides users a way of picking a unique seed each time.|
+|`srand()`|将种子设置为原始值（上次传递给 srand 的值，或默认值 1）。|
+|`srand(seed)`|将随机数种子设置为指定的值 *seed*。|
+|`srand("clock")`|根据机器时钟值设置种子。这为用户提供了一种每次选取唯一种子的方法。|
 
->Note: 
->`srand` uses the RANLIB subroutine SETALL.
+>注意：
+>`srand` 使用 RANLIB 子程序 SETALL。
 
-**Example**
+**示例**
 
 ```msf
 # Case 1: use different random number seed
@@ -49,7 +49,7 @@ rand_num_new = rand(1, 2)
 
 ```
 
-Result:
+结果：
 
 ```msf
 rand_num =
@@ -63,5 +63,5 @@ rand_num_new =
  0.00227290671   0.935245633
 ```
 
-**See also**
+**另见**
 [`rand`](rand-zh.md)

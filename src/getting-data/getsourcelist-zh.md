@@ -16,23 +16,23 @@ dateCreated: 2022-06-14T08:40:10.224Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`EME`](https://simworks.net/solver/EME)
 
-**Description**
+**描述**
 
-Gets the information of sources in current simulation project.
+获取当前仿真项目中光源的信息。
 
-**Syntax**
+**语法**
 
-|Code|Function|
+|代码|功能|
 |:---|:---|
-|`ids = getsourcelist( 'id' );`|Returns a 1 * N matrix named *ids* containing all the ids of sources in current simulation project. N is the number of sources. |
-|`names = getsourcelist( 'name' );`|Returns a 1 * N matrix named *names* containing all the names of sources in current simulation project. N is the number of sources. |
-|`sourceInfo = getsourcelist();`|Returns a 1 * N cell named *sourceInfo* consisting of structs. For each source, its information(id, name, visibility) will be stored in an independent struct as the element of the cell *sourceInfo* . N is the number of sources. For a specific source, if it is enabled, its visibility will be 1, otherwise its visibility will be 0. |
+|`ids = getsourcelist( 'id' );`|返回一个名为 *ids* 的 1 × N 矩阵，包含当前仿真项目中所有光源的 id。N 为光源数量。|
+|`names = getsourcelist( 'name' );`|返回一个名为 *names* 的 1 × N 矩阵，包含当前仿真项目中所有光源的名称。N 为光源数量。|
+|`sourceInfo = getsourcelist();`|返回一个由结构体组成的 1 × N 元胞数组 *sourceInfo*。每个光源的信息（id、name、visibility）将存储在独立的结构体中作为元胞数组 *sourceInfo* 的元素。N 为光源数量。对于特定光源，若已启用则其 visibility 为 1，否则为 0。|
 
-**Example**
+**示例**
 
-Example 1:
+示例 1：
 
-Gets all the information of sources in current simulation project.
+获取当前仿真项目中光源的所有信息。
 
 ```msf
 sourceInfo = getsourcelist();
@@ -43,16 +43,16 @@ printf( "source_id:%d\n", sourceInfo{1}.id );
 printf( "source_visibility:%d\n", sourceInfo{1}.visibility );
 ```
 
-Result: 
+结果：
 ```msf
 source_name:Plane
 source_id:3
 source_visibility:1
 ```
 
-Example 2:
+示例 2：
 
-Gets all the id numbers of sources in current simulation project.
+获取当前仿真项目中所有光源的 id 编号。
 
 ```msf
 ids = getsourcelist( 'id' );
@@ -60,12 +60,12 @@ ids = getsourcelist( 'id' );
 ids 
 ```
 
-Result:
+结果：
 ```msf 
 ids =
              8             3             2
 
 ```
 
-**See also**
+**另见**
 [`getsourcepower`](getsourcepower-zh.md), [`getsourceintensity`](getsourceintensity-zh.md), [`getsourcenorm`](getsourcenorm-zh.md)

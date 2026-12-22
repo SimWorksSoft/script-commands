@@ -15,25 +15,25 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # mod
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Returns the floating point remainder of the division of A by B. 
+**描述**
+返回 A 除以 B 的浮点余数。
 
-`mod(A, B)` returns A if B is zero or A/B would overflow, otherwise returns the number F with the same sign as B, such that A = k * B + F for some integer k, and |F| < |B|.
+如果 B 为零或 A/B 发生溢出，`mod(A, B)` 返回 A；否则返回与 B 同号的数 F，满足对某个整数 k 有 A = k * B + F，且 |F| < |B|。
 
-When the arguments for `mod` are two matrices, then an element-by-element mod operation is performed. `mod` works on complex number also.
+当 `mod` 的参数是两个矩阵时，将按元素执行取模运算。`mod` 也适用于复数。
 
-`mod(x,y)` is equivalent to:
+`mod(x,y)` 等价于：
 
 $$mod(x,y) = x - y * floor(x/y)$$
 
-The `mod` function follows the convention that `mod(x,0)` returns x.
+`mod` 函数遵循 `mod(x,0)` 返回 x 的约定。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = mod(A, B);`|Returns the floating point remainder of the division of A by B.|
+|`out = mod(A, B);`|返回 A 除以 B 的浮点余数。|
 
-**Example**
+**示例**
 ```msf
 x = 10;
 y = 3;
@@ -41,11 +41,11 @@ y = 3;
 z = mod(x, y)
 
 ```
-Result:
+结果：
 ```msf
 z =
              1
 ```
 
-**See also**
+**另见**
 [`rem`](rem-zh.md)

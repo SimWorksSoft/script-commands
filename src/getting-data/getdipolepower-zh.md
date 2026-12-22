@@ -15,14 +15,14 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getdipolepower
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Gets dipole power from the designated dipole source.
+**描述**
+获取指定偶极子光源的偶极子功率。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`getdipolepower(lambda);`|Gets dipole power at the specified wavelength *lambda* (unit: m) from all the dipole sources.|
-|`getdipolepower(lambda, 'dipole_source_name');`|Gets dipole power at the specified wavelength *lambda* (unit: m) from the designated dipole source.|
+|`getdipolepower(lambda);`|获取所有偶极子光源在指定波长 *lambda*（单位：m）处的偶极子功率。|
+|`getdipolepower(lambda, 'dipole_source_name');`|获取指定偶极子光源在指定波长 *lambda*（单位：m）处的偶极子功率。|
 
-**See also**
+**另见**
 [`getsourcepower`](getsourcepower-zh.md)

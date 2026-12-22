@@ -15,28 +15,28 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # eig
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Computes the eigenvectors and eigenvalues of the input matrix.
+**描述**
+计算输入矩阵的特征向量和特征值。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`[vec, val]=eig(A);`| Returns *val* and *vec* which are the eigenvalues and eigenvectors of matrix *A*. `eig` checks for symmetry in *A*, and uses the appropriate solver.|
-|`[vec, val]=eig(A, B);`|Computes the eigenvectors and eigenvalues of *A* and *B*. Where A * x=lambda * B * x. The eigenvalues and eigenvectors are returned in *val* and *vec*. `eig` checks for symmetry in *A* and *B* and uses the appropriate solver. Uses the LAPACK subroutines DSYEV/ZHEEV or DGEEV/ZGEEV.|
-|`e=eig(A);`|Returns a column vector containing the eigenvalues of matrix *A*.|
-|`e=eig(A, B);`|Returns a column vector containing the generalized eigenvalues of matrices *A* and *B*.|
+|`[vec, val]=eig(A);`| 返回矩阵 *A* 的特征值 *val* 和特征向量 *vec*。`eig` 会检查 *A* 的对称性，并选用合适的求解器。|
+|`[vec, val]=eig(A, B);`|计算 *A* 和 *B* 的特征向量和特征值，满足 A * x=lambda * B * x。特征值和特征向量分别返回在 *val* 和 *vec* 中。`eig` 会检查 *A* 和 *B* 的对称性并选用合适的求解器。使用 LAPACK 子程序 DSYEV/ZHEEV 或 DGEEV/ZGEEV。|
+|`e=eig(A);`|返回包含矩阵 *A* 特征值的列向量。|
+|`e=eig(A, B);`|返回包含矩阵 *A* 和 *B* 广义特征值的列向量。|
 
-**Example**
+**示例**
 
-The generalized eigenvalue problem arises quite regularly in structures. From the second order differential equations describing a lumped mass system arise $M$ and $K$, coefficient matrices representing the mass and stiffness of the various physical degrees of freedom. The equations are formulated as follows:
+广义特征值问题在结构力学中十分常见。描述集中质量系统的二阶微分方程会引出系数矩阵 $M$ 和 $K$，分别表示各物理自由度的质量和刚度。方程形式如下：
 
 $$ M * dx^2/dt^2 + K * x = F $$
 
-Which leads to the eigenvalue problem:
+由此可导出特征值问题：
 
 $$K*v = w^2 * M * v$$
 
-For a two degree of freedom system we might have:
+对于一个两自由度系统，我们可以有：
 
 ```msf
 m = eye(2,2);
@@ -49,7 +49,7 @@ k * vec[:,1]
 val[1] * m * vec[:,1]
 ``` 
 
-Result:
+结果：
 ```msf
 val =
    -2.82842712
@@ -59,7 +59,7 @@ val =
     2.82842712
 ```
 
-Show the properties of the solution.
+展示解的性质。
 ```msf
           
 # Properties of the solution
@@ -70,7 +70,7 @@ vec' * m * vec
 vec' * k * vec
 
 ```
-Result:
+结果：
 ```msf
 val =
              1             0
@@ -80,4 +80,4 @@ val =
              0             6
 ```
 
-The eigenvalues and eigenvectors are sometimes obtained by converting the generalized problem into a standard eigenvalue problem (this is only feasible under certain conditions).
+特征值和特征向量有时可通过将广义特征值问题转化为标准特征值问题来求解（这仅在特定条件下可行）。

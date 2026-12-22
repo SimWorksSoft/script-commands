@@ -16,17 +16,17 @@ dateCreated: 2022-12-13T07:15:13.580Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
 
-**Description**
+**描述**
 
-`or` is a logical operator that returns `true` if at least one operand is `true`; it returns `false` only when both operands are `false`. In the software, `true` is represented as `1` and `false` as `0`.
+`or` 是逻辑运算符，当至少有一个操作数为 `true` 时返回 `true`，仅当两个操作数均为 `false` 时返回 `false`。在软件中，`true` 表示为 `1`，`false` 表示为 `0`。
 
-**Syntax**
+**语法**
 
-| Code | Function |
+| 代码 | 功能 |
 |:---|:---|
-| `expr1 or expr2` | Logical OR. Returns `1` if at least one of `expr1` or `expr2` is `true`; returns `0` only if both are `false`. Equivalent to `expr1 \| expr2`. |
+| `expr1 or expr2` | 逻辑或。当 `expr1` 或 `expr2` 至少有一个为 `true` 时返回 `1`，仅当两者均为 `false` 时返回 `0`。等价于 `expr1 \| expr2`。 |
 
-**Example**
+**示例**
 
 ```msf
 a = 0;
@@ -37,7 +37,7 @@ c
 d
 ```
 
-Result:
+结果：
 
 ```msf
 c = 
@@ -46,5 +46,5 @@ d =
 0
 ```
 
-**See also**
+**另见**
 [`and`](and-zh.md)

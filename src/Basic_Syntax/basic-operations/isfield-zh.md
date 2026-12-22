@@ -15,15 +15,15 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # isfield
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Examines the struct to see if it includes the specified field. 
+**描述**
+检查结构体是否包含指定字段。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`tf=isfield(S,field_name)`|  Examines struct *S* to see if it includes the field specified by *field_name*. Output *tf* is set to logical 1 (true) if *S* contains the field, or logical 0 (false) if not. If *S* is not a struct, `isfield` returns false.|
+|`tf=isfield(S,field_name)`|检查结构体 *S* 是否包含由 *field_name* 指定的字段。如果 *S* 包含该字段，则输出 *tf* 为逻辑值 1（true）；否则为逻辑值 0（false）。如果 *S* 不是结构体，则 `isfield` 返回 false。|
 
-**Example**
+**示例**
 
 ``` msf
 s=struct(a=2,b=3)
@@ -36,7 +36,7 @@ isfield(2,'a')  # return 0 when first argument is not a struct
       
 ```
 
-Result:
+结果：
 
 ```msf
 s =

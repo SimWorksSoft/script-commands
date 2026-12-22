@@ -15,17 +15,18 @@ dateCreated: 2024-01-05T08:20:59.367Z
 # static variable
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Defines a variable whose scope is the current file.
-This keyword is used to define static variables, which only act in the current file. The static variables can even be used inside functions, but they cannot be accessed outside the current file.
 
-**Syntax**
+**描述**
+定义作用域为当前文件的变量。
+该关键字用于定义静态变量，静态变量仅在当前文件内有效。静态变量可以在函数内部使用，但无法在当前文件之外访问。
 
-|Code|Function|
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`static(var_1, var_2, ... , var_n);`|Defines the variables *var_1, var_2, ... , var_n* are static variables.|
+|`static(var_1, var_2, ... , var_n);`|将变量 *var_1, var_2, ... , var_n* 定义为静态变量。|
 
-**Example**
+**示例**
 
 ```msf
     static(a);            # define a static variable
@@ -45,7 +46,7 @@ This keyword is used to define static variables, which only act in the current f
     printf("a:%s\n",a);
 ```
 
-Result :
+结果：
 
 ```msf
     

@@ -15,15 +15,15 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # diary
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Logs commands (program statements) to a file.
+**描述**
+将命令（程序语句）记录到文件中。
 
-The `diary` function echoes all input commands and output to a diary file. If 'file_name' is not specified, then a file named *DIARY* is opened.
+`diary` 函数会将所有输入命令和输出回显到日志文件中。如果未指定 `'file_name'`，则会打开名为 *DIARY* 的文件。
 
-The `diary`, used without any arguments, will turn on statement logging, or turn off statement logging if a diary file is already open.
+不带任何参数调用 `diary` 时，如果尚未打开日志文件，则会开启语句记录；如果日志文件已经打开，则会关闭语句记录。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`out = diary( );`|Echoes all input commands and output to a diary file. |
-|`out = diary( 'file_name' );`|Echoes all input commands and output to the diary file named *'file_name'*. If 'file_name' is not specified, then a file named DIARY is opened. |
+|`out = diary( );`|将所有输入命令和输出回显到日志文件中。|
+|`out = diary( 'file_name' );`|将所有输入命令和输出回显到名为 *'file_name'* 的日志文件中。如果未指定 `'file_name'`，则会打开名为 DIARY 的文件。|

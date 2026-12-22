@@ -15,21 +15,22 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addmonitor2dataset
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Adds the field data *E, H* in the designated monitor to a dataset as the function of position and wavelength.
 
-**Syntax**
-|Code|Function|
+**描述**
+将指定监视器中的场数据 *E, H* 作为位置和波长的函数添加到数据集中。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`addmonitor2dataset('monitor_name')`|Returns a dataset containing all field data in the designated monitor. |
+|`addmonitor2dataset('monitor_name')`|返回一个包含指定监视器中所有场数据的数据集。|
 
-**Example**
-Add the field data *E, H* in the FDFP monitor named 'FDFP_Monitor' to a dataset.
+**示例**
+将名为 'FDFP_Monitor' 的 FDFP 监视器中的场数据 *E, H* 添加到数据集中。
 ```msf
 EM = addmonitor2dataset('FDTD::FDFP_Monitor')
 ```
 
-Result:
+结果：
 ```msf
 EM =
 E ,H vs x, y, z, lambda/f

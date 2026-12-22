@@ -15,15 +15,16 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addlineartaper
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds a linear taper structure to the simulation environment according to the current view plane in the composite viewer window.
-For example, if the current view plane is  ZX plane, `addlineartaper` function will constitute a trapezium in ZX plane and extrude it along the y direction.
 
-**Syntax**
-|Code|Function |
+**描述**
+根据复合视图窗口中的当前视图平面，向仿真环境中添加一个线性锥形结构。
+例如，如果当前视图平面是 ZX 平面，`addlineartaper` 函数将在 ZX 平面中构建一个梯形，并沿 y 方向拉伸。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`addlineartaper;`|Adds a linear taper structure to the simulation environment according to the current view plane in the composite viewer window.|
-|`addlineartaper(x_pos, y_pos, z_pos);`|Adds a linear taper structure to the simulation environment with designated center position *x_pos*, *y_pos*, *z_pos*(unit: m) according to the current view plane in the composite viewer window.|
+|`addlineartaper;`|根据复合视图窗口中的当前视图平面，向仿真环境中添加一个线性锥形结构。|
+|`addlineartaper(x_pos, y_pos, z_pos);`|根据复合视图窗口中的当前视图平面，向仿真环境中添加一个具有指定中心位置 *x_pos*、*y_pos*、*z_pos*（单位：m）的线性锥形结构。|
 
-**See also**
+**另见**
 [`addlinearwaveguide`](addlinearwaveguide-zh.md)

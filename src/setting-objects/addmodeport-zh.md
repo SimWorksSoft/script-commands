@@ -15,14 +15,15 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addmodeport
 
 [`FDTD`](https://simworks.net/solver/FDTD)
-**Description**
-Adds a mode port to the activated port group.
 
-**Syntax**
-|Code|Function|
+**描述**
+向当前激活的端口组中添加一个模式端口。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`addmodeport;`|Adds a mode port to the activated mode group.|
-|`addmodeport(x_pos, y_pos, z_pos);`|Adds a mode port with center position *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment.|
+|`addmodeport;`|向当前激活的端口组中添加一个模式端口。|
+|`addmodeport(x_pos, y_pos, z_pos);`|向仿真环境中添加一个具有中心位置 *x_pos*、*y_pos*、*z_pos*（单位：m）的模式端口。|
 
-**See also**
+**另见**
 [`addportgroup`](addportgroup-zh.md)

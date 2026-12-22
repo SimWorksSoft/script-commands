@@ -15,15 +15,15 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # disp
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Displays a matrix.
+**描述**
+显示矩阵。
 
-The `disp` function prints the matrix without the variable label to *Script Console* window.
+`disp` 函数将矩阵（不带变量标签）打印到 *Script Console* 窗口中。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`disp( S );`|Displays the matrix *S*.|
+|`disp( S );`|显示矩阵 *S*。|
 
-**See also**
+**另见**
 [`show`](show-zh.md)

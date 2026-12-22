@@ -16,19 +16,19 @@ dateCreated: 2022-12-13T07:23:18.418Z
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
 
-**Description**
+**描述**
 
-Saves data to HDF5 ( .h5) file.
+将数据保存到 HDF5（.h5）文件中。
 
-**Syntax**
+**语法**
 
-|Code|Function|
+|代码|功能|
 |:---|:---|
-|`saveh5file( file_path, var_1, var_2, ..., var_N )`| Saves the specified variables *var_1* , *var_2* , ... , *var_N* to the HDF5 file. |
+|`saveh5file( file_path, var_1, var_2, ..., var_N )`| 将指定的变量 *var_1*、*var_2*、...、*var_N* 保存到 HDF5 文件中。 |
 
-**Example**
+**示例**
 
-Saves variables to an HDF5 file.
+将变量保存到 HDF5 文件中。
 
 ```msf
 file_path = 'D:\H5\example.h5';
@@ -40,5 +40,5 @@ b = 'str';
 saveh5file( file_path, a, b );
 ```
 
-**See also**
+**另见**
 [`loadh5file`](loadh5file-zh.md)

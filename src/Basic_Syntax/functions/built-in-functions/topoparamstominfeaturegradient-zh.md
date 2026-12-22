@@ -15,15 +15,18 @@ dateCreated: 2022-12-27T07:25:22.150Z
 # topoparamstominfeaturegradient
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-`topoparamstominfeaturegradient` is a low-level function in topology optimization used to compute the gradient of the minimum feature size constraint. It works in conjunction with `topoparamstominfeaturesizeindicator` to provide gradient‑based optimizers with sensitivity information, guiding the design toward satisfying manufacturability constraints while optimizing performance.
 
-**Syntax** 
-| Code | Function |
+**描述**
+
+`topoparamstominfeaturegradient` 是拓扑优化中的底层函数，用于计算最小特征尺寸约束的梯度。它与 `topoparamstominfeaturesizeindicator` 配合使用，为基于梯度的优化器提供灵敏度信息，在优化性能的同时引导设计满足可制造性约束。
+
+**语法**
+
+| 代码 | 功能 |
 | :--- | :--- |
-| `grad = topoparamstominfeaturegradient(params, rho);` | `params` is a structure controlling the feature size constraint and filtering parameters (same as in `topoparamstominfeaturesizeindicator`). `rho` is the design variable matrix. `grad` is a matrix of the same size as `rho` containing the gradient of the constraint indicator with respect to each design variable. |
+| `grad = topoparamstominfeaturegradient(params, rho);` | `params` 为控制特征尺寸约束和滤波参数的结构体（与 `topoparamstominfeaturesizeindicator` 中相同）；`rho` 为设计变量矩阵；`grad` 为与 `rho` 尺寸相同的矩阵，包含约束指标相对于每个设计变量的梯度。 |
 
-**Example**  
+**示例**
 
 ```msf
 clearall;
@@ -53,5 +56,6 @@ figure;
 image(dI_drho)
 ```
 
-**See also**
+**另见**
+
 [`topoparamstominfeaturesizeindicator`](topoparamstominfeaturesizeindicator-zh.md)

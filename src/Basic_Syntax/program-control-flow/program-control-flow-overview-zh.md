@@ -14,9 +14,9 @@ dateCreated: 2022-12-13T07:15:13.580Z
 
 # 程序控制流程
 
-**This section describes the functions to control the program flow.**
+**本节介绍用于控制程序流程的函数和关键字。**
 
-## Control Flow
+## 控制流
 
 - [`if`](if-zh.md)
 - [`while`](while-zh.md)
@@ -25,7 +25,7 @@ dateCreated: 2022-12-13T07:15:13.580Z
 - [`continue`](continue-zh.md)
 - [`try, catch`](try-catch-zh.md)
 
-## Logic and Boolean Values
+## 逻辑与布尔值
 
 - [`and`](and-zh.md)
 - [`or`](or-zh.md)

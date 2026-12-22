@@ -15,13 +15,13 @@ dateCreated: 2022-06-14T08:40:10.224Z
 # getprogrampath
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-Gets the current program path.
+**描述**
+获取当前程序路径。
 
-**Syntax**
-|Code|	Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`getprogrampath`|Gets the current program path.|
+|`getprogrampath`|获取当前程序路径。|
 
-**See also**
+**另见**
 [`getworkpath`](getworkpath-zh.md)

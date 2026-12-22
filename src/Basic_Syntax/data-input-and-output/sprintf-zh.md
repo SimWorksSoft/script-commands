@@ -15,23 +15,23 @@ dateCreated: 2022-12-13T07:23:18.418Z
 # sprintf
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Formatted printing to a string.
+**描述**
+格式化打印输出到字符串。
 
-This `sprintf` function is a limited implementation of the C-language `sprintf()`, and does not support all C-language data types.
+此 `sprintf` 函数是 C 语言 `sprintf()` 的受限实现，不支持所有 C 语言数据类型。
 
-**Syntax**
-|Code| Function |
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`out = sprintf( stringvar, formatstr, VARi ... )`|Formatted printing to a string.|
+|`out = sprintf( stringvar, formatstr, VARi ... )`|格式化打印输出到字符串。|
 
-The meanings of the input parameters are as follows: 
+输入参数的含义如下：
 - stringvar
-The output of `sprintf` is written to this variable.
+`sprintf` 的输出结果将写入该变量。
 - formatstr
-A valid `sprintf` format string.
+有效的 `sprintf` 格式字符串。
 - VARi
-Are any number of constants or variables that match the format string. `sprintf` cannot print out vector, matrix, or struct objects as a whole. Valid print objects are strings, constants, and scalars.
+任意数量与格式字符串匹配的常量或变量。`sprintf` 无法将向量、矩阵或结构体对象作为一个整体打印输出。有效的打印对象为字符串、常量和标量。
 
-**See also**
+**另见**
 [`printf`](printf-zh.md), [`fprintf`](fprintf-zh.md), [`write`](write-zh.md), [`fread`](fread-zh.md)

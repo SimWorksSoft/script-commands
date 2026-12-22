@@ -15,15 +15,16 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # flip
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Reverses the order of elements in designated vector or matrix.
 
-**Syntax**
-|Code| Function |
+**描述**
+反转指定向量或矩阵中元素的顺序。
+
+**语法**
+|代码| 功能 |
 |:---|:---|
-|`flip(V)`|Reverses the order of elements in designated vector *V*. If the input *V* is a matrix, flip operation will be performed on each column of matrix *V* respectively.|
+|`flip(V)`|反转指定向量 *V* 中元素的顺序。如果输入 *V* 是矩阵，则分别对矩阵 *V* 的每一列执行反转操作。|
 
-**Example**
+**示例**
 
 ```msf
 V = [1, 3, 5, 7, 3]
@@ -32,7 +33,7 @@ R = flip(V)
 
 ```
 
-Result:
+结果：
 ```msf
 V =
              1             3             5             7             3
@@ -41,5 +42,5 @@ R =
 
 ```
 
-**See also**
+**另见**
 [`sort`](sort-zh.md), [`sort2`](sort2-zh.md)

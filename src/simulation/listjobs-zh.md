@@ -15,16 +15,19 @@ dateCreated: 2022-06-14T08:40:58.420Z
 # listjobs
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`FDCharge`](https://simworks.net/solver/FDCharge)
-**Description**
-Lists simulation files in the job manager queue.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+列出作业管理器队列中的仿真文件。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`L = listjobs;`|Lists all simulation files in the job manager queue.|
-|`L = listjobs('solver_type');`|Lists all simulation files of designated solver in the job manager queue.|
+|`L = listjobs;`|列出作业管理器队列中的所有仿真文件。|
+|`L = listjobs('solver_type');`|列出作业管理器队列中指定求解器的所有仿真文件。|
 
-**Example**
+**示例**
 
 ```msf
 L = listjobs('fdtd');
@@ -32,12 +35,13 @@ L = listjobs('fdtd');
 L
 
 ```
-Result :
+结果：
 ```msf
 L =
 fdtd:                      
 F:/fdtd_project_test.mpps
 ```
 
-**See also**
+**另见**
+
 [`clearjobs`](clearjobs-zh.md), [`addjob`](addjob-zh.md)

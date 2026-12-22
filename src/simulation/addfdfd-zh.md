@@ -15,14 +15,18 @@ dateCreated: 2022-06-14T08:40:58.420Z
 # addfdfd
 
 [`FDFD`](https://simworks.net/solver/FDFD)
-**Description**
-Adds a FDFD solver into the current simulation project.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+在当前仿真工程中添加一个 FDFD 求解器。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`addfdfd;`|Adds a FDFD solver into the current simulation project.|
-|`addfdfd(x_pos, y_pos, z_pos);`|Adds a FDFD solver into the current simulation project. The *x_pos*, *y_pos*, *z_pos*(unit: m) are the center position of the FDFD simulation region.|
+|`addfdfd;`|在当前仿真工程中添加一个 FDFD 求解器。|
+|`addfdfd(x_pos, y_pos, z_pos);`|在当前仿真工程中添加一个 FDFD 求解器。*x_pos*、*y_pos*、*z_pos*（单位：m）为 FDFD 仿真区域的中心位置。|
 
-**See also**
+**另见**
+
 [`addfdtd`](addfdtd-zh.md), [`addfde`](addfde-zh.md)

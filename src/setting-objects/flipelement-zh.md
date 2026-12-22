@@ -15,20 +15,20 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # flipelement
 
 [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Flips the specified element horizontally, equivalent to the Horizontal Flip button in the schematic editor.
+**描述**
+水平翻转指定元件，等效于原理图编辑器中的水平翻转（Horizontal Flip）按钮。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`flipelement("element");`|Flips the element named *element* horizontally.|
+|`flipelement("element");`|水平翻转名为 *element* 的元件。|
 
-**Example**
-Flip the element named *straight waveguide_1*.
+**示例**
+翻转名为 *straight waveguide_1* 的元件。
 
 ```msf
 flipelement("straight waveguide_1");
 ```
 
-**See also**
+**另见**
 [`rotateelement`](rotateelement-zh.md)

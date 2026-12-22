@@ -15,13 +15,13 @@ dateCreated: 2024-01-05T07:46:39.145Z
 # tand
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Computes the tangent, the input argument's unit is degree.
+**描述**
+计算正切值，输入参数的单位为度。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`out = tand( A );`|Computes the tangent of an input argument in degrees. The function supports scalar and matrix arguments.|
+|`out = tand( A );`|计算以度为单位的输入参数的正切值。该函数支持标量和矩阵参数。|
 
-**See also**
+**另见**
 [`sind`](sind-zh.md), [`cosd`](cosd-zh.md)

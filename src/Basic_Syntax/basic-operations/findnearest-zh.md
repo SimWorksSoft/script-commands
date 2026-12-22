@@ -15,22 +15,22 @@ dateCreated: 2022-12-27T02:32:51.069Z
 # findnearest
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Finds the element that nearest the input data.
-`findnearest` returns a vector that contains the index of the element that is nearest to the input data, and the difference *Delta_data* between the data and the elements.
+**描述**
+查找最接近输入数据的元素。
+`findnearest` 返回一个向量，其中包含最接近输入数据的元素索引，以及该数据与各元素之间的差值 *Delta_data*。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`[Ind, Delta_data] = findnearest(data, point);`|Returns a vector *Ind* that contains the index of the element that is nearest to the input data *data*, and the difference *Delta_data* between the data and the elements.|
+|`[Ind, Delta_data] = findnearest(data, point);`|返回一个向量 *Ind*（包含输入数据 *data* 中最接近目标值的元素索引），以及目标值与各元素之间的差值 *Delta_data*。|
 
-**Example**
+**示例**
 ```msf
 a = [-1, 4, 1.5, 0.2, -0.2]
 [ind, delta] = findnearest(a,0.5)
 
 ```
-Result:
+结果：
 ```msf
 a =
             -1             4           1.5           0.2          -0.2

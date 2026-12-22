@@ -15,18 +15,18 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # deletesweep
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Deletes the parameter sweep, optimization, or S-matrix sweep named 'name', including its nested children.
+**描述**
+删除名为 'name' 的参数扫描、优化或 S 矩阵扫描，包括其嵌套的子项。
 
-**Syntax**
-|Code|Function|
+**语法**
+|代码|功能|
 |:---|:---|
-|`deletesweep('name');`|Deletes the sweep, optimization, or S-matrix sweep with the specified name.|
+|`deletesweep('name');`|删除指定名称的参数扫描、优化或 S 矩阵扫描。|
 
-**Example**
+**示例**
 ```msf
 deletesweep('width_sweep');
 ```
 
-**See also**
+**另见**
 [`addsweep`](addsweep-zh.md), [`insertsweep`](insertsweep-zh.md)

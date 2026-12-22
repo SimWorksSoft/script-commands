@@ -15,38 +15,41 @@ dateCreated: 2022-12-27T07:25:22.150Z
 # farfieldeql
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-`farfieldeql` projects any surface fields from the pre-defined monitors to a series of points defined by vector lists. The X/Y/Z coordinates of each evaluation point are taken element-by-element from the vector lists. This command returns three electric field components $E_{x}^{ff}, E_{y}^{ff}, E_{z}^{ff}$ in Cartesian coordinate system. This function can be used both in 2D and 3D simulation.
 
-**Syntax**
-|Code|Function|
+**描述**
+
+`farfieldeql` 将预定义监视器上的任意表面场投影到由向量列表定义的一系列点上。每个计算点的 X/Y/Z 坐标按元素逐一取自向量列表。该命令返回直角坐标系下的三个电场分量 $E_{x}^{ff}, E_{y}^{ff}, E_{z}^{ff}$。该函数可用于二维和三维仿真。
+
+**语法**
+
+|代码|功能|
 |:---|:---|
-|`[Ex, Ey, Ez] = farfieldeql(z, x, 0, nearfield, index_n2f);`|Returns the far field projection including three electric field components $E_{x}^{ff}, E_{y}^{ff}, E_{z}^{ff}$ in Cartesian coordinate system, which can be used in 2D simulation. The size of each component is determined by the length of *z*, *x* vector. |
-|`[Ex, Ey, Ez] = farfieldeql(x, y, z, nearfield, index_n2f);`|Returns the far field projection including three electric field components $E_{x}^{ff}, E_{y}^{ff}, E_{z}^{ff}$ in Cartesian coordinate system, which can be used in 3D simulation. The size of each component is determined by the length of *x*, *y*, *z* vector.|
+|`[Ex, Ey, Ez] = farfieldeql(z, x, 0, nearfield, index_n2f);`|返回直角坐标系下的远场投影，包含三个电场分量 $E_{x}^{ff}, E_{y}^{ff}, E_{z}^{ff}$，可用于二维仿真。每个分量的大小由 *z*、*x* 向量的长度决定。|
+|`[Ex, Ey, Ez] = farfieldeql(x, y, z, nearfield, index_n2f);`|返回直角坐标系下的远场投影，包含三个电场分量 $E_{x}^{ff}, E_{y}^{ff}, E_{z}^{ff}$，可用于三维仿真。每个分量的大小由 *x*、*y*、*z* 向量的长度决定。|
 
-The meanings of the parameters in the above tabulation are illustrated as following:
+上表中各参数的含义说明如下：
 
-|name|type|default|description|
+|名称|类型|默认值|描述|
 |:---|:---|:---|:---|
-|x|vector|-|The x coordinates of the grid points where far field is calculated. Column vector is recommended. The length of X is L or 1.|
-|y|vector|-|The y coordinates of the grid points where far field is calculated. Column vector is recommended. The length of Y is L or 1.|
-|z|vector|-|The z coordinates of the grid points where far field is calculated. Column vector is recommended. The length of Z is L or 1.|
-|nearfield|struct|-|The near field data prepared for far field projection  from the `farfieldeqlprepareneardata` function.|
-|index_n2f|num|1 (optional)|The background refractive index of the transmission process from near-field to far-field.|
+|x|vector|-|计算远场的网格点 x 坐标。建议使用列向量。X 的长度为 L 或 1。|
+|y|vector|-|计算远场的网格点 y 坐标。建议使用列向量。Y 的长度为 L 或 1。|
+|z|vector|-|计算远场的网格点 z 坐标。建议使用列向量。Z 的长度为 L 或 1。|
+|nearfield|struct|-|由 `farfieldeqlprepareneardata` 函数准备的用于远场投影的近场数据。|
+|index_n2f|num|1（可选）|近场到远场传输过程的背景折射率。|
 
-**Compare between farfieldeql and farfieldeql2d**
+**farfieldeql 与 farfieldeql2d 的对比**
 
-Definition of far-field projection space and selection of simulation space:
+远场投影空间的定义与仿真空间的选择：
 
-|-|2D simulation|3D simulation|
+|-|二维仿真|三维仿真|
 |:-:|:-:|:-:|
-|1D projection|`farfieldeql`|`farfieldeql`|
-|2D projection|`farfieldeql2d`|`farfieldeql2d`|
-|3D projection|-|`farfieldeql`|
+|一维投影|`farfieldeql`|`farfieldeql`|
+|二维投影|`farfieldeql2d`|`farfieldeql2d`|
+|三维投影|-|`farfieldeql`|
 
-> Notice: the $E^{ff}(E_{x}^{ff}, E_{y}^{ff}, E_{z}^{ff})$ is the exact result, but the scatter's far field should sum all monitors' projections over the "closed box" or far field analysis group.  
+> 注意：$E^{ff}(E_{x}^{ff}, E_{y}^{ff}, E_{z}^{ff})$ 为精确结果，但散射体的远场应将“闭合盒（closed box）”或远场分析组上所有监视器的投影相加。
 
-**Example**
+**示例**
 
 ```msf
 # define phi in dashboard
@@ -69,15 +72,16 @@ figure;
 polar(phi*pi/180, abs(Ez_xp),'b');
 ```
 
-Result:
-abs(Ex_xp):
+结果：
+abs(Ex_xp)：
 ![](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/farfield_example_Ex.png)
 
-abs(Ey_xp):
+abs(Ey_xp)：
 ![](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/farfield_example_Ey.png)
 
-abs(Ez_xp):
+abs(Ez_xp)：
 ![](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/farfield_example_Ez.png)
 
-**See also**
+**另见**
+
 [`farfieldeqlprepareneardata`](farfieldeqlprepareneardata-zh.md), [`farfieldeql2d`](farfieldeql2d-zh.md)

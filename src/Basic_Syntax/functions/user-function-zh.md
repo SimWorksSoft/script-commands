@@ -15,21 +15,21 @@ dateCreated: 2022-12-27T07:25:22.150Z
 # user function
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK)
-**Description**
-Use the `function` command to create your own script functions, which allows you to write more reusable, maintainable, and understandable code. User-defined functions support arbitrary input and output variables.
+**描述**
+使用 `function` 命令可以创建自定义脚本函数，从而编写出更具复用性、可维护性和可读性的代码。自定义函数支持任意数量的输入和输出变量。
 
-**Syntax**
-*Declaration:*
+**语法**
+*声明：*
 
-|Code|Function|
+|代码|功能|
 |:---|:---|
-|`function [y_1, y_2, ... , y_n ] = usr_func(x_1, x_2, ... , x_m)`|Declares a function named *'usr_func'* . The *x_1, x_2, ..., x_m* are input variables and *y_1, y_2, ..., y_n* are output variables.|
-|`function usr_func(x)`|If there is no output, this format can be used.|
-|`function [] = usr_func(x)`|If there is no output, this format can be used.|
+|`function [y_1, y_2, ... , y_n ] = usr_func(x_1, x_2, ... , x_m)`|声明一个名为 *'usr_func'* 的函数。*x_1, x_2, ..., x_m* 为输入变量，*y_1, y_2, ..., y_n* 为输出变量。|
+|`function usr_func(x)`|如果没有输出，可以使用此格式。|
+|`function [] = usr_func(x)`|如果没有输出，也可以使用此格式。|
 
-*Definition:*
+*定义：*
 
-The detailed definition of the user function is as follows. The *x_1, x_2, ..., x_m* are input variables and *y_1, y_2, ..., y_n* are output variables. 
+自定义函数的详细定义如下。*x_1, x_2, ..., x_m* 为输入变量，*y_1, y_2, ..., y_n* 为输出变量。
 ```msf
 function [y_1, y_2, ... , y_n ] = usr_func(x_1, x_2, ..., x_m)
     
@@ -38,30 +38,30 @@ function [y_1, y_2, ... , y_n ] = usr_func(x_1, x_2, ..., x_m)
 end
 ```
 
-> **Name** Valid function names follow the same rules as variable names. They must consist of letters, digits, or underscore characters(_). The function's name is arbitrary, but it cannot be the same name as the built-in functions.
+> **名称** 有效的函数名遵循与变量名相同的规则。函数名必须由字母、数字或下划线（`_`）组成。函数名可以任意指定，但不能与内置函数重名。
 
-*Call:* 
-When calling the function, use the function's name.
-*Scope:* 
-The scope of the user function is global generally; when defining a static function, the function's scope is limited to the file.
-*Save:*
-When saving the function, the file's name and function's name are independent (recommended to be consistent), which is different from MATLAB.
-*Load:*
-When using `load` to load the function, use the full path of the file.
+*调用：*
+调用函数时，直接使用函数名即可。
+*作用域：*
+自定义函数的作用域通常为全局；定义静态函数时，函数的作用域仅限于当前文件。
+*保存：*
+保存函数时，文件名和函数名相互独立（建议保持一致），这一点与 MATLAB 不同。
+*加载：*
+使用 `load` 加载函数时，需要使用文件的完整路径。
 
-**Example**
+**示例**
 
-Example 1:
-Define a function to add two numbers.
+示例 1：
+定义一个用于将两个数相加的函数。
 
 ```msf
 function y=add(a,b)
     y=a+b;
 end
 ```
-Example 2:
+示例 2：
 
-Functions can also be nested into other function definitions. The following example shows using an add function to create another add function with 4 input arguments:
+函数也可以在其他函数定义中被调用。以下示例展示了如何使用一个加法函数创建另一个带有 4 个输入参数的加法函数：
 ```msf
 function y=add(a,b)
     y=a+b;
@@ -71,7 +71,7 @@ function y=add4(a,b,c,d)
 end
 ```
 
-Note that the function "add" needs to be defined in the global scope, and it won't be recognized if it is defined inside the "add4" function. The following definitions of the functions will give an error:
+注意，函数 `add` 需要在全局作用域中定义；如果将其定义在 `add4` 函数内部，则无法被识别。以下函数定义将会报错：
 
 ```msf
 function y=add4(a,b,c,d)
@@ -81,21 +81,21 @@ function y=add4(a,b,c,d)
     y=add(add(a,b),add(c,d));
 end
 ```
-Result:
+结果：
 ```msf
 function decl not allowed inside function 
 on line: 2,
 ```
 
-Example 3:
-Save and load user function.
-Step 1: Suppose the following function is saved in 'D:/myfunction.msf'.
+示例 3：
+保存并加载自定义函数。
+步骤 1：假设以下函数保存在 `'D:/myfunction.msf'` 中。
 ```msf
 function y=add(a,b)
     y=a+b;
 end;
 ```
-Step 2: Load the file that contains the functions to add your functions into the script interpreter. Once the functions are added, they can be used in subsequent commands.
+步骤 2：加载包含该函数的文件，将其添加到脚本解释器中。添加完成后，即可在后续命令中调用该函数。
 ```msf
 load('D:/myfunction.msf');
 a = 1;
@@ -103,12 +103,12 @@ b = 3;
 add(a,b)
 
 ```
-Result: 
+结果：
 ```msf
 val =
              4
 
 ```
 
-**See also**
+**另见**
 [`load`](../data-input-and-output/load-zh.md), [`save`](../data-input-and-output/save-zh.md), [`nargin`](nargin-zh.md), [`nargout`](nargout-zh.md)

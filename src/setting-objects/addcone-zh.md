@@ -15,25 +15,26 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addcone
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds a cone structure to the simulation according to the current view plane in the composite viewer window.
-For example, if the current view plane is  ZX plane, `addcone` function will constitute a cone whose bottom is perpendicular to Y axis.
 
-**Syntax**
-|Code|Function|
+**描述**
+根据复合视图窗口中的当前视图平面，向仿真环境中添加一个圆锥结构。
+例如，如果当前视图平面是 ZX 平面，`addcone` 函数将构建一个底面垂直于 Y 轴的圆锥。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`addcone;`|Adds a cone structure to the simulation environment according to the current view plane in the composite viewer window.|
-|`addcone(x_pos, y_pos, z_pos);`|Adds a cone structure with designated center position *x_pos*, *y_pos*, *z_pos*(unit: m) to the simulation environment according to the current view plane in the composite viewer window.|
+|`addcone;`|根据复合视图窗口中的当前视图平面，向仿真环境中添加一个圆锥结构。|
+|`addcone(x_pos, y_pos, z_pos);`|根据复合视图窗口中的当前视图平面，向仿真环境中添加一个具有指定中心位置 *x_pos*、*y_pos*、*z_pos*（单位：m）的圆锥结构。|
 
-**Example**
-Switch to ZX view. Create a cone, then set its top dimension, bottom dimension and height.
+**示例**
+切换到 ZX 视图。创建一个圆锥，然后设置其顶面尺寸、底面尺寸和高度。
 ```msf
 addcone;
 
 # set top and bottom dimension
 set('name', 'new_cone');
 set('top make ellipse', 1);
-set('top radius', 1e-6);    # unit: m
+set('top radius', 1e-6);       # unit: m
 set('top radius 2', 2e-6);
 set('bottom make ellipse', 1);
 set('bottom radius', 2e-6);
@@ -43,5 +44,5 @@ set('bottom radius 2', 4e-6);
 set('y span', 2.7e-6);
 ```
 
-**See also**
+**另见**
 [`set`](set-zh.md), [`addpyramid`](addpyramid-zh.md)

@@ -15,14 +15,15 @@ dateCreated: 2022-06-14T08:40:47.121Z
 # addlinearwaveguide
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA)
-**Description**
-Adds a linear waveguide to the simulation environment according to the current view plane in the composite viewer window.
 
-**Syntax**
-|Code|Function |
+**描述**
+根据复合视图窗口中的当前视图平面，向仿真环境中添加一个直波导。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`addlinearwaveguide;`|Adds a linear waveguide to the simulation environment according to the current view plane in the composite viewer window. |
-|`addlinearwaveguide(x_pos, y_pos, z_pos);`|Adds a linear waveguide to the simulation environment with designated center position *x_pos*, *y_pos*, *z_pos*(unit: m) according to the current view plane in the composite viewer window.|
+|`addlinearwaveguide;`|根据复合视图窗口中的当前视图平面，向仿真环境中添加一个直波导。|
+|`addlinearwaveguide(x_pos, y_pos, z_pos);`|根据复合视图窗口中的当前视图平面，向仿真环境中添加一个具有指定中心位置 *x_pos*、*y_pos*、*z_pos*（单位：m）的直波导。|
 
-**See also**
+**另见**
 [`addarcwaveguide`](addarcwaveguide-zh.md)

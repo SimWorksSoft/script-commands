@@ -15,17 +15,17 @@ dateCreated: 2024-01-05T07:45:04.364Z
 # lu
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Computes the L and U factors of the matrix A.
+**描述**
+计算矩阵 A 的 L 和 U 分解因子。
 
-The function `lu` is a user-function that utilizes the built-in function `factor`. `factor` does the factorization using the LAPACK functions DGETRF/ZGETRF, and DGECON/ZGECON.
+`lu` 函数是一个用户函数，它调用内置函数 `factor`。`factor` 使用 LAPACK 函数 DGETRF/ZGETRF 和 DGECON/ZGECON 执行分解。
 
-**Syntax**
-|Code| Function|
+**语法**
+|代码| 功能|
 |:---|:---|
-|`[L, U, P] = lu (A)`|Computes the "LU" factors of the input matrix *A*. The input matrix must be square. `lu()` returns L, U, P. The factorization has the form: A = P'\*L\*U.|
+|`[L, U, P] = lu (A)`|计算输入矩阵 *A* 的 "LU" 分解因子。输入矩阵必须为方阵。`lu()` 返回 L、U、P。分解形式为：A = P'\*L\*U。|
 
-**Example**
+**示例**
 
 ```msf
 A = [17    24     1     8    15
@@ -38,7 +38,7 @@ A = [17    24     1     8    15
 
 P.' * L * U
 ```
-Result:
+结果：
 
 ```msf
 A =

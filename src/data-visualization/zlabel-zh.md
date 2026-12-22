@@ -15,16 +15,17 @@ dateCreated: 2022-06-14T08:41:08.154Z
 # zlabel
 
 [`FDTD`](https://simworks.net/solver/FDTD) · [`FDFD`](https://simworks.net/solver/FDFD) · [`FDE`](https://simworks.net/solver/FDE) · [`EME`](https://simworks.net/solver/EME) · [`FDCharge`](https://simworks.net/solver/FDCharge) · [`RCWA`](https://simworks.net/solver/RCWA) · [`STACK`](https://simworks.net/solver/STACK) · [`INTERCONNECT`](https://simworks.net/solver/INTERCONNECT)
-**Description**
-Sets the z-axis label for `surf`, `surfsph`, `vectorplot` figure.
 
-**Syntax**
-|Code|Function|
+**描述**
+为 `surf`、`surfsph`、`vectorplot` 绘制的图形设置 z 轴标签。
+
+**语法**
+|代码|功能|
 |:---|:---|
-|`zlabel('z_label');`|Sets the z-axis label of current `surf`, `surfsph` or `vectorplot` figure as *z_label*. |
-|`zlabel(fig_id, 'z_label');`|Sets the z-axis label of `surf`, `surfsph` or `vectorplot` figure designated by *fig_id* as *z_label*. |
+|`zlabel('z_label');`|将当前 `surf`、`surfsph` 或 `vectorplot` 图形的 z 轴标签设置为 *z_label*。|
+|`zlabel(fig_id, 'z_label');`|将由 *fig_id* 指定的 `surf`、`surfsph` 或 `vectorplot` 图形的 z 轴标签设置为 *z_label*。|
 
-**Example**
+**示例**
 
 ```msf
 # prepare data
@@ -32,8 +33,8 @@ a = 2;
 b = 6*pi;
 c = 3*pi;
 
-u0 = linspace(0,b,300);
-v0 = linspace(0,c,300);
+u0 = linspace(0, b, 300);
+v0 = linspace(0, c, 300);
 [u,v] = meshgrid(u0,v0);
 
 X = a.*(exp(u./b)-1).*cos(u).*(cos(v/2)).^2;
@@ -46,9 +47,9 @@ surf(X, Y, Z, Z);
 zlabel('hight');
 title('sea shell');
 ```
-Result:
+结果：
 
 ![zlabel_example_sea_shell.png](https://simworksofficial-files.oss-cn-beijing.aliyuncs.com/mdfile/resources/img/zlabel_example_sea_shell.png)
 
-**See also**
+**另见**
 [`xlabel`](xlabel-zh.md), [`ylabel`](ylabel-zh.md)
